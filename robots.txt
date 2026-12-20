@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://good-delishop.github.io/sitemap.xml
