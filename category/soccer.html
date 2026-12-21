@@ -3,19 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>축구 정보 모음 | 스포츠 한눈정리</title>
-<meta name="description" content="축구 관련 일정·소식 정리 글 모음">
+<title>축구 소식 정리 - 국가대표·유럽파·K리그 이적 | 스포츠 한눈정리</title>
+<meta name="description" content="축구 국가대표, 유럽파 한국 선수, K리그 이적·경기 소식을 한눈에 정리합니다.">
 <meta name="naver-site-verification" content="8ac5b70d9f7ae8b140f23914d4a1119de3b208ac">
 <meta name="theme-color" content="#14213d">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="스포츠 한눈정리">
 <meta name="format-detection" content="telephone=no">
 <link rel="canonical" href="https://good-delishop.github.io/category/soccer.html">
 <link rel="alternate" type="application/rss+xml" title="스포츠 한눈정리" href="https://good-delishop.github.io/rss.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="스포츠 한눈정리">
-<meta property="og:title" content="축구 정보 모음 | 스포츠 한눈정리">
-<meta property="og:description" content="축구 관련 일정·소식 정리 글 모음">
+<meta property="og:title" content="축구 소식 정리 - 국가대표·유럽파·K리그 이적 | 스포츠 한눈정리">
+<meta property="og:description" content="축구 국가대표, 유럽파 한국 선수, K리그 이적·경기 소식을 한눈에 정리합니다.">
 <meta property="og:url" content="https://good-delishop.github.io/category/soccer.html">
-
+<meta property="og:image" content="https://good-delishop.github.io/images/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <style>:root{--main:#14213d;--accent:#e63946;--text:#1d1d1f;--sub:#5f6368;--line:#e6e8eb;--bg:#f5f6f8;--hd:52px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:110px}
@@ -43,6 +48,8 @@ body.menu{overflow:hidden}
 .drawer .ft{margin-top:auto;padding:20px;font-size:12px;color:#8a8f98}
 .logo{font-weight:800;font-size:19px;text-decoration:none;color:var(--main);padding:8px 0}
 .logo span{color:var(--accent)}
+.logo{display:flex;align-items:center;gap:7px}
+.logo img{width:24px;height:24px;border-radius:6px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .chips::-webkit-scrollbar{display:none}
 .chips a{flex:0 0 auto;display:flex;align-items:center;min-height:36px;padding:0 14px;border-radius:18px;background:var(--bg);color:var(--sub);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
@@ -108,6 +115,36 @@ article .hero{width:100%;height:auto;aspect-ratio:1200/630;border-radius:12px;ma
 .toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;font-size:14px;padding:10px 16px;border-radius:20px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30}
 .toast.show{opacity:1}
 footer{background:var(--bg);color:#8a8f98;font-size:13px;padding:24px 0 calc(24px + env(safe-area-inset-bottom));text-align:center}
+/* 종목 탭 */
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 14px;padding:2px 0}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;min-height:38px;padding:0 15px;border-radius:19px;border:1px solid var(--line);background:#fff;font:inherit;font-size:14px;font-weight:700;color:var(--sub);cursor:pointer}
+.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.tabs button small{font-weight:500;margin-left:3px;opacity:.8}
+/* 경기 일정 */
+.day{margin-bottom:18px}
+.day>h3{font-size:15px;color:var(--main);margin:0 0 8px;padding:6px 0;border-bottom:2px solid var(--main)}
+.g{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fff}
+.g .tm{flex:0 0 54px;font-weight:800;color:var(--main);font-size:16px;line-height:1.5}
+.g .bd{flex:1;min-width:0}
+.g .cp{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.g .mt{font-size:16px;font-weight:700;line-height:1.45;margin:2px 0}
+.g .vn{font-size:13px;color:#8a8f98}
+.g .vn a{color:#1a5fd0;text-decoration:none}
+.empty{padding:28px 16px;text-align:center;color:#8a8f98;background:var(--bg);border-radius:12px;font-size:14px}
+/* 스포츠 이슈 */
+.iss{padding:16px 0;border-bottom:1px solid var(--line)}
+.iss:last-child{border-bottom:0}
+.iss .hd{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.iss h2,.iss h3{font-size:17px;line-height:1.45;margin:2px 0 6px}
+.iss p{font-size:15px;color:#3c4043;line-height:1.7}
+.iss .lk{display:flex;gap:14px;margin-top:8px;font-size:14px}
+.iss .lk a{color:#1a5fd0;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.sec{margin:8px 0 26px}
+.sec .sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.sec .sh h2{font-size:18px;color:var(--main)}
+.sec .sh a{font-size:14px;color:var(--sub);text-decoration:none;min-height:36px;display:flex;align-items:center}
+.lead{font-size:13px;color:#8a8f98;margin:-8px 0 14px}
 /* 작은 휴대폰: 표를 카드형으로 세로 배치 (좌우 스크롤 없이 읽기) */
 @media(max-width:600px){
  .stack,.stack tbody,.stack tr,.stack td{display:block;width:100%}
@@ -140,18 +177,18 @@ footer{background:var(--bg);color:#8a8f98;font-size:13px;padding:24px 0 calc(24p
 
 </head>
 <body>
-<header><div class="wrap in"><div class="top"><button class="burger" type="button" aria-label="카테고리 메뉴 열기" aria-controls="drawer" aria-expanded="false"><i></i><i></i><i></i></button><a class="logo" href="../index.html">스포츠 <span>한눈정리</span></a></div>
-<nav class="chips" aria-label="카테고리"><a href="../index.html">전체</a><a href="../category/soccer.html" class=on>축구</a><a href="../category/baseball.html">야구</a><a href="../category/basket-volley.html">농구·배구</a><a href="../category/schedule.html">경기 일정</a></nav></div></header>
+<header><div class="wrap in"><div class="top"><button class="burger" type="button" aria-label="카테고리 메뉴 열기" aria-controls="drawer" aria-expanded="false"><i></i><i></i><i></i></button><a class="logo" href="../index.html"><img src="../favicon-32.png" alt="" width="24" height="24">스포츠 <span>한눈정리</span></a></div>
+<nav class="chips" aria-label="카테고리"><a href="../index.html">전체</a><a href="../category/issues.html">스포츠 이슈</a><a href="../category/schedule.html">경기 일정</a><a href="../category/soccer.html" class=on>축구</a><a href="../category/baseball.html">야구</a><a href="../category/basket-volley.html">농구·배구</a></nav></div></header>
 <div class="dim" data-close></div>
 <nav class="drawer" id="drawer" aria-label="전체 메뉴">
 <div class="dh"><a class="logo" href="../index.html">스포츠 <span>한눈정리</span></a><button class="x" type="button" aria-label="메뉴 닫기" data-close>✕</button></div>
-<p class="lbl">카테고리</p>
-<a class="m" href="../index.html"><span>전체 글</span><small>3</small></a>
-<a class="m on" href="../category/soccer.html"><span><i class="dot" style="background:#1b7a43"></i>축구</span><small>1</small></a><a class="m" href="../category/baseball.html"><span><i class="dot" style="background:#1f4e9c"></i>야구</span><small>1</small></a><a class="m" href="../category/basket-volley.html"><span><i class="dot" style="background:#c2541b"></i>농구·배구</span><small>0</small></a><a class="m" href="../category/schedule.html"><span><i class="dot" style="background:#5b3c9e"></i>경기 일정</span><small>1</small></a>
+<p class="lbl">메뉴</p>
+<a class="m" href="../index.html"><span>홈 (전체 글)</span><small>3</small></a>
+<a class="m" href="../category/issues.html"><span><i class="dot" style="background:#e63946"></i>스포츠 이슈</span><small>4</small></a><a class="m" href="../category/schedule.html"><span><i class="dot" style="background:#5b3c9e"></i>경기 일정</span><small>3</small></a><a class="m on" href="../category/soccer.html"><span><i class="dot" style="background:#1b7a43"></i>축구</span><small>1</small></a><a class="m" href="../category/baseball.html"><span><i class="dot" style="background:#1f4e9c"></i>야구</span><small>1</small></a><a class="m" href="../category/basket-volley.html"><span><i class="dot" style="background:#c2541b"></i>농구·배구</span><small>0</small></a>
 <p class="ft">스포츠 한눈정리 · 관리자 good-delishop</p>
 </nav>
 <main><div class="wrap">
-<div class="intro"><h1>축구</h1><p>축구 관련 정리 글 모음</p></div><div class="list"><a class="row" href="../p/korean-players-europe-2026-27.html"><div class="tx">
+<div class="intro"><h1>축구 소식</h1><p>축구 국가대표, 유럽파 한국 선수, K리그 이적·경기 소식을 한눈에 정리합니다.</p></div><div class="list"><a class="row" href="../p/korean-players-europe-2026-27.html"><div class="tx">
 <span class="tag" style="background:#1b7a43">축구</span>
 <h2>2026-27 시즌 유럽파 한국 선수 소속팀·이적 정리 (이강인·김민재·황인범·설영우)</h2><p class="desc">이강인 아틀레티코 마드리드 이적, 황인범 포르투행, 설영우 아우크스부르크행 등 2026-27 시즌 유럽에서 뛰는 한국 선수들의 소속팀과 이적 내용을 정리했습니다.</p>
 <span class="meta">2026-12-21 업데이트</span></div>
@@ -170,6 +207,19 @@ function setMenu(o){document.body.classList.toggle('menu',o);if(b)b.setAttribute
 if(b)b.onclick=function(){setMenu(true)};
 document.querySelectorAll('[data-close]').forEach(function(e){e.onclick=function(){setMenu(false)}});
 addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+document.querySelectorAll('.tabs').forEach(function(tb){
+ var box=document.getElementById(tb.dataset.for);
+ tb.querySelectorAll('button').forEach(function(btn){btn.onclick=function(){
+  tb.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===btn)});
+  var f=btn.dataset.f;
+  box.querySelectorAll('[data-s]').forEach(function(it){it.hidden=!(f==='all'||it.dataset.s===f)});
+  box.querySelectorAll('.day').forEach(function(d){d.hidden=!d.querySelector('[data-s]:not([hidden])')});
+  var em=box.querySelector('.empty');if(em)em.hidden=!!box.querySelector('[data-s]:not([hidden])');
+ }});
+});
+var today=new Date();today.setHours(0,0,0,0);
+document.querySelectorAll('[data-date]').forEach(function(e){if(new Date(e.dataset.date+'T00:00:00')<today)e.remove()});
+document.querySelectorAll('.day').forEach(function(d){if(!d.querySelector('[data-s]'))d.remove()});
 var t=document.querySelector('.totop');
 if(t){addEventListener('scroll',function(){t.classList.toggle('show',scrollY>600)},{passive:true});
 t.onclick=function(){scrollTo({top:0,behavior:'smooth'})}}

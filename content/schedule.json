@@ -1,0 +1,8 @@
+{
+  "updated": "2026-12-21",
+  "games": [
+    {"sport": "soccer", "date": "2027-01-10", "time": "19:30", "comp": "AFC 아시안컵 E조 1차전", "match": "대한민국 vs 예멘", "venue": "제다 킹 압둘라 스포츠 시티 스타디움", "tv": "", "url": "https://www.mt.co.kr/sports/2026/10/27/2026102622134330245"},
+    {"sport": "soccer", "date": "2027-01-15", "time": "19:30", "comp": "AFC 아시안컵 E조 2차전", "match": "대한민국 vs 베트남", "venue": "", "tv": "", "url": "https://www.mt.co.kr/sports/2026/10/27/2026102622134330245"},
+    {"sport": "soccer", "date": "2027-01-20", "time": "22:30", "comp": "AFC 아시안컵 E조 3차전", "match": "대한민국 vs 아랍에미리트(UAE)", "venue": "리야드 이맘 무함마드 빈 사우드 대학교 스타디움", "tv": "", "url": "https://www.mt.co.kr/sports/2026/10/27/2026102622134330245"}
+  ]
+}

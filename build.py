@@ -14,13 +14,26 @@ from PIL import Image, ImageDraw, ImageFont
 # ───────── 사이트 설정 (여기만 바꾸면 전체 반영) ─────────
 SITE_URL = "https://good-delishop.github.io"   # 실제 주소로 교체
 SITE_NAME = "스포츠 한눈정리"
-SITE_DESC = "축구·야구·농구·배구 주요 일정과 이적·계약 소식을 한눈에 정리합니다."
+SITE_DESC = "오늘의 스포츠 이슈부터 종목별 경기 일정, 이적·FA 계약 현황까지. 축구·야구·농구·배구 소식을 매일 한눈에 정리합니다."
+HOME_TITLE = "스포츠 한눈정리 - 오늘의 스포츠 이슈·경기 일정·이적 소식"
+CAT_SEO = {         # 카테고리 페이지 검색용 제목·설명
+    "soccer": ("축구 소식 정리 - 국가대표·유럽파·K리그 이적", "축구 국가대표, 유럽파 한국 선수, K리그 이적·경기 소식을 한눈에 정리합니다."),
+    "baseball": ("야구 소식 정리 - KBO FA 계약·MLB 한국 선수", "프로야구 KBO FA 계약 현황, 트레이드, MLB 한국 선수 소식을 한눈에 정리합니다."),
+    "basket-volley": ("농구·배구 소식 정리 - KBL·V-리그 순위와 일정", "프로농구 KBL과 프로배구 V-리그 순위, 일정, 주요 소식을 한눈에 정리합니다."),
+}
 NAVER_VERIFY = "8ac5b70d9f7ae8b140f23914d4a1119de3b208ac"   # 서치어드바이저 소유확인 값 (받으면 입력)
 CATEGORIES = {      # id: (이름, 대표색)
     "soccer": ("축구", "#1b7a43"),
     "baseball": ("야구", "#1f4e9c"),
     "basket-volley": ("농구·배구", "#c2541b"),
     "schedule": ("경기 일정", "#5b3c9e"),
+}
+SPORTS = {          # 이슈·일정용 종목: id: (이름, 대표색)
+    "soccer": ("축구", "#1b7a43"),
+    "baseball": ("야구", "#1f4e9c"),
+    "basketball": ("농구", "#c2541b"),
+    "volleyball": ("배구", "#0e7c86"),
+    "etc": ("기타", "#555b66"),
 }
 # ────────────────────────────────────────────────────
 
@@ -30,9 +43,9 @@ FONT = "/System/Library/Fonts/AppleSDGothicNeo.ttc"
 esc = html.escape
 
 
-def read_posts():
+def read_posts(src=None):
     posts = []
-    for f in sorted(SRC.glob("*.html")):
+    for f in sorted((src or SRC).glob("*.html")):
         text = f.read_text(encoding="utf-8")
         m = re.match(r"\s*<!--(.*?)-->(.*)", text, re.S)
         meta = {}
@@ -119,6 +132,8 @@ body.menu{overflow:hidden}
 .drawer .ft{margin-top:auto;padding:20px;font-size:12px;color:#8a8f98}
 .logo{font-weight:800;font-size:19px;text-decoration:none;color:var(--main);padding:8px 0}
 .logo span{color:var(--accent)}
+.logo{display:flex;align-items:center;gap:7px}
+.logo img{width:24px;height:24px;border-radius:6px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .chips::-webkit-scrollbar{display:none}
 .chips a{flex:0 0 auto;display:flex;align-items:center;min-height:36px;padding:0 14px;border-radius:18px;background:var(--bg);color:var(--sub);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
@@ -184,6 +199,36 @@ article .hero{width:100%;height:auto;aspect-ratio:1200/630;border-radius:12px;ma
 .toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;font-size:14px;padding:10px 16px;border-radius:20px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30}
 .toast.show{opacity:1}
 footer{background:var(--bg);color:#8a8f98;font-size:13px;padding:24px 0 calc(24px + env(safe-area-inset-bottom));text-align:center}
+/* 종목 탭 */
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 14px;padding:2px 0}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;min-height:38px;padding:0 15px;border-radius:19px;border:1px solid var(--line);background:#fff;font:inherit;font-size:14px;font-weight:700;color:var(--sub);cursor:pointer}
+.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.tabs button small{font-weight:500;margin-left:3px;opacity:.8}
+/* 경기 일정 */
+.day{margin-bottom:18px}
+.day>h3{font-size:15px;color:var(--main);margin:0 0 8px;padding:6px 0;border-bottom:2px solid var(--main)}
+.g{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fff}
+.g .tm{flex:0 0 54px;font-weight:800;color:var(--main);font-size:16px;line-height:1.5}
+.g .bd{flex:1;min-width:0}
+.g .cp{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.g .mt{font-size:16px;font-weight:700;line-height:1.45;margin:2px 0}
+.g .vn{font-size:13px;color:#8a8f98}
+.g .vn a{color:#1a5fd0;text-decoration:none}
+.empty{padding:28px 16px;text-align:center;color:#8a8f98;background:var(--bg);border-radius:12px;font-size:14px}
+/* 스포츠 이슈 */
+.iss{padding:16px 0;border-bottom:1px solid var(--line)}
+.iss:last-child{border-bottom:0}
+.iss .hd{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.iss h2,.iss h3{font-size:17px;line-height:1.45;margin:2px 0 6px}
+.iss p{font-size:15px;color:#3c4043;line-height:1.7}
+.iss .lk{display:flex;gap:14px;margin-top:8px;font-size:14px}
+.iss .lk a{color:#1a5fd0;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.sec{margin:8px 0 26px}
+.sec .sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.sec .sh h2{font-size:18px;color:var(--main)}
+.sec .sh a{font-size:14px;color:var(--sub);text-decoration:none;min-height:36px;display:flex;align-items:center}
+.lead{font-size:13px;color:#8a8f98;margin:-8px 0 14px}
 /* 작은 휴대폰: 표를 카드형으로 세로 배치 (좌우 스크롤 없이 읽기) */
 @media(max-width:600px){
  .stack,.stack tbody,.stack tr,.stack td{display:block;width:100%}
@@ -223,6 +268,19 @@ function setMenu(o){document.body.classList.toggle('menu',o);if(b)b.setAttribute
 if(b)b.onclick=function(){setMenu(true)};
 document.querySelectorAll('[data-close]').forEach(function(e){e.onclick=function(){setMenu(false)}});
 addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+document.querySelectorAll('.tabs').forEach(function(tb){
+ var box=document.getElementById(tb.dataset.for);
+ tb.querySelectorAll('button').forEach(function(btn){btn.onclick=function(){
+  tb.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===btn)});
+  var f=btn.dataset.f;
+  box.querySelectorAll('[data-s]').forEach(function(it){it.hidden=!(f==='all'||it.dataset.s===f)});
+  box.querySelectorAll('.day').forEach(function(d){d.hidden=!d.querySelector('[data-s]:not([hidden])')});
+  var em=box.querySelector('.empty');if(em)em.hidden=!!box.querySelector('[data-s]:not([hidden])');
+ }});
+});
+var today=new Date();today.setHours(0,0,0,0);
+document.querySelectorAll('[data-date]').forEach(function(e){if(new Date(e.dataset.date+'T00:00:00')<today)e.remove()});
+document.querySelectorAll('.day').forEach(function(d){if(!d.querySelector('[data-s]'))d.remove()});
 var t=document.querySelector('.totop');
 if(t){addEventListener('scroll',function(){t.classList.toggle('show',scrollY>600)},{passive:true});
 t.onclick=function(){scrollTo({top:0,behavior:'smooth'})}}
@@ -239,14 +297,19 @@ if(s)s.onclick=function(){var d={title:document.title,url:location.href};
 def page(title, desc, path, body, cat=None, og_image=None, jsonld=None, ptype="website"):
     r = "../" if "/" in path else ""   # 상대경로(로컬 미리보기·하위 주소 모두 대응)
     url = f"{SITE_URL}/{path}".rstrip("/") + ("/" if path == "" else "")
+    navs = [("issues", "스포츠 이슈", "#e63946", COUNTS.get("_issues", 0)),
+            ("schedule", "경기 일정", "#5b3c9e", COUNTS.get("_games", 0))] + \
+           [(cid, n, c, COUNTS.get(cid, 0)) for cid, (n, c) in CATEGORIES.items() if cid != "schedule"]
     chips = f'<a href="{r}index.html"{" class=on" if cat is None and path == "" else ""}>전체</a>' + "".join(
-        f'<a href="{r}category/{cid}.html"{" class=on" if cid == cat else ""}>{n}</a>'
-        for cid, (n, _) in CATEGORIES.items())
+        f'<a href="{r}category/{cid}.html"{" class=on" if cid == cat else ""}>{n}</a>' for cid, n, _, _ in navs)
     menu = "".join(
-        f'<a class="m{" on" if cid == cat else ""}" href="{r}category/{cid}.html"><span><i class="dot" style="background:{c}"></i>{n}</span><small>{COUNTS.get(cid, 0)}</small></a>'
-        for cid, (n, c) in CATEGORIES.items())
+        f'<a class="m{" on" if cid == cat else ""}" href="{r}category/{cid}.html"><span><i class="dot" style="background:{c}"></i>{n}</span><small>{cnt}</small></a>'
+        for cid, n, c, cnt in navs)
     verify = f'<meta name="naver-site-verification" content="{esc(NAVER_VERIFY)}">' if NAVER_VERIFY else ""
-    og = f'<meta property="og:image" content="{SITE_URL}/{og_image}">' if og_image else ""
+    og_image = og_image or "images/og-default.png"
+    og = (f'<meta property="og:image" content="{SITE_URL}/{og_image}">'
+          '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+          '<meta name="twitter:card" content="summary_large_image">')
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
     return f"""<!DOCTYPE html>
 <html lang="ko">
@@ -257,6 +320,11 @@ def page(title, desc, path, body, cat=None, og_image=None, jsonld=None, ptype="w
 <meta name="description" content="{esc(desc)}">
 {verify}
 <meta name="theme-color" content="#14213d">
+<link rel="icon" href="{r}favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="{r}favicon-32.png">
+<link rel="apple-touch-icon" href="{r}apple-touch-icon.png">
+<link rel="manifest" href="{r}site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="{SITE_NAME}">
 <meta name="format-detection" content="telephone=no">
 <link rel="canonical" href="{url}">
 <link rel="alternate" type="application/rss+xml" title="{SITE_NAME}" href="{SITE_URL}/rss.xml">
@@ -270,13 +338,13 @@ def page(title, desc, path, body, cat=None, og_image=None, jsonld=None, ptype="w
 {ld}
 </head>
 <body>
-<header><div class="wrap in"><div class="top"><button class="burger" type="button" aria-label="카테고리 메뉴 열기" aria-controls="drawer" aria-expanded="false"><i></i><i></i><i></i></button><a class="logo" href="{r}index.html">스포츠 <span>한눈정리</span></a></div>
+<header><div class="wrap in"><div class="top"><button class="burger" type="button" aria-label="카테고리 메뉴 열기" aria-controls="drawer" aria-expanded="false"><i></i><i></i><i></i></button><a class="logo" href="{r}index.html"><img src="{r}favicon-32.png" alt="" width="24" height="24">스포츠 <span>한눈정리</span></a></div>
 <nav class="chips" aria-label="카테고리">{chips}</nav></div></header>
 <div class="dim" data-close></div>
 <nav class="drawer" id="drawer" aria-label="전체 메뉴">
 <div class="dh"><a class="logo" href="{r}index.html">스포츠 <span>한눈정리</span></a><button class="x" type="button" aria-label="메뉴 닫기" data-close>✕</button></div>
-<p class="lbl">카테고리</p>
-<a class="m{" on" if cat is None and path == "" else ""}" href="{r}index.html"><span>전체 글</span><small>{sum(COUNTS.values())}</small></a>
+<p class="lbl">메뉴</p>
+<a class="m{" on" if cat is None and path == "" else ""}" href="{r}index.html"><span>홈 (전체 글)</span><small>{COUNTS.get("_posts", 0)}</small></a>
 {menu}
 <p class="ft">{SITE_NAME} · 관리자 good-delishop</p>
 </nav>
@@ -313,6 +381,67 @@ def feat(p, r=""):
 <span class="meta">{p['updated']} 업데이트</span></div></a>"""
 
 
+WD = "월화수목금토일"
+
+
+def kdate(d):
+    dt = datetime.strptime(d, "%Y-%m-%d")
+    return f"{dt.month}월 {dt.day}일 ({WD[dt.weekday()]})"
+
+
+def load_json(data_dir, name, key):
+    fp = data_dir / name
+    if not fp.exists():
+        return [], ""
+    d = json.loads(fp.read_text(encoding="utf-8"))
+    return d.get(key, []), d.get("updated", "")
+
+
+def sport_tag(sid):
+    n, c = SPORTS.get(sid, SPORTS["etc"])
+    return f'<span class="tag" style="background:{c}">{n}</span>'
+
+
+def tabs(box_id, items):
+    cnt = {}
+    for it in items:
+        cnt[it.get("sport", "etc")] = cnt.get(it.get("sport", "etc"), 0) + 1
+    btns = f'<button type="button" class="on" data-f="all">전체<small>{len(items)}</small></button>' + "".join(
+        f'<button type="button" data-f="{sid}">{n}<small>{cnt.get(sid, 0)}</small></button>'
+        for sid, (n, _) in SPORTS.items() if sid != "etc" or cnt.get("etc"))
+    return f'<div class="tabs" role="tablist" data-for="{box_id}">{btns}</div>'
+
+
+def issue_html(it, r="../", tag="h2"):
+    rel = f'<a href="{r}p/{esc(it["related"])}.html">관련 정리글 ›</a>' if it.get("related") else ""
+    src = f'<a href="{esc(it["url"])}" rel="nofollow noopener" target="_blank">원문 보기 ({esc(it.get("source", "출처"))}) ›</a>' if it.get("url") else ""
+    return f"""<div class="iss" data-s="{esc(it.get('sport', 'etc'))}">
+<div class="hd">{sport_tag(it.get('sport', 'etc'))}<span class="meta">{kdate(it['date'])}</span></div>
+<{tag}>{esc(it['title'])}</{tag}><p>{esc(it['summary'])}</p><div class="lk">{src}{rel}</div></div>"""
+
+
+def games_html(games, today):
+    games = sorted([g for g in games if g["date"] >= today], key=lambda g: (g["date"], g.get("time", "")))
+    out, cur = [], None
+    for g in games:
+        if g["date"] != cur:
+            if cur:
+                out.append("</section>")
+            cur = g["date"]
+            out.append(f'<section class="day"><h3>{kdate(cur)}</h3>')
+        parts = [esc(x) for x in [g.get("venue", ""), g.get("tv", "")] if x]
+        if g.get("url"):
+            parts.append(f'<a href="{esc(g["url"])}" rel="nofollow noopener" target="_blank">출처</a>')
+        vn, src = " · ".join(parts), ""
+        out.append(f"""<div class="g" data-s="{esc(g.get('sport', 'etc'))}" data-date="{g['date']}">
+<div class="tm">{esc(g.get('time', '') or '미정')}</div>
+<div class="bd"><div class="cp">{sport_tag(g.get('sport', 'etc'))}{esc(g.get('comp', ''))}</div>
+<div class="mt">{esc(g['match'])}</div><div class="vn">{vn}</div></div></div>""")
+    if cur:
+        out.append("</section>")
+    return "".join(out), games
+
+
 def enhance(body):
     """본문 가공: h2에 목차용 id 부여, 표 칸에 모바일 카드형 라벨 부여."""
     heads = []
@@ -340,17 +469,27 @@ def enhance(body):
 COUNTS = {}
 
 
-def build():
-    posts = read_posts()
+def build(src=None, out=None, data=None):
+    out = out or ROOT
+    data = data or (ROOT / "content")
+    posts = read_posts(src)
+    today = datetime.now().strftime("%Y-%m-%d")
+    issues, iss_up = load_json(data, "issues.json", "items")
+    issues = sorted(issues, key=lambda x: x["date"], reverse=True)[:40]
+    games_all, gm_up = load_json(data, "schedule.json", "games")
+    games_block, games = games_html(games_all, today)
     COUNTS.clear()
+    COUNTS["_posts"] = len(posts)
+    COUNTS["_issues"] = len(issues)
+    COUNTS["_games"] = len(games)
     for p in posts:
         COUNTS[p["category"]] = COUNTS.get(p["category"], 0) + 1
-    (ROOT / "p").mkdir(exist_ok=True)
-    (ROOT / "category").mkdir(exist_ok=True)
+    (out / "p").mkdir(parents=True, exist_ok=True)
+    (out / "category").mkdir(parents=True, exist_ok=True)
 
     # 글 페이지
     for p in posts:
-        make_thumb(p, ROOT / "images" / f"{p['slug']}.png")
+        make_thumb(p, out / "images" / f"{p['slug']}.png")
         name, color = CATEGORIES[p["category"]]
         summary = "".join(f"<li>{esc(s)}</li>" for s in p["summary"])
         sources = "".join(
@@ -385,35 +524,65 @@ def build():
               "mainEntityOfPage": f"{SITE_URL}/p/{p['slug']}.html",
               "author": {"@type": "Organization", "name": SITE_NAME},
               "keywords": p.get("keywords", "")}
-        (ROOT / "p" / f"{p['slug']}.html").write_text(
+        (out / "p" / f"{p['slug']}.html").write_text(
             page(f"{p['title']} | {SITE_NAME}", p["description"], f"p/{p['slug']}.html", body,
                  cat=p["category"], og_image=f"images/{p['slug']}.png", jsonld=ld, ptype="article"),
             encoding="utf-8")
 
     # 메인
     intro = f'<div class="intro"><h1>{SITE_NAME}</h1><p>{SITE_DESC}</p></div>'
-    (ROOT / "index.html").write_text(
-        page(f"{SITE_NAME} - 축구·야구 일정과 이적 소식 정리", SITE_DESC, "",
-             intro + (feat(posts[0]) if posts else "") + '<div class="list">' + "".join(card(p, "", "h2") for p in posts[1:]) + "</div>",
-             og_image=f"images/{posts[0]['slug']}.png" if posts else None,
-             jsonld={"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME, "url": SITE_URL + "/"}),
+    home_secs = ""
+    if issues:
+        home_secs += ('<section class="sec"><div class="sh"><h2>🔥 오늘의 스포츠 이슈</h2><a href="category/issues.html">전체 보기 ›</a></div>'
+                      + "".join(issue_html(i, "", "h3") for i in issues[:3]) + "</section>")
+    if games:
+        nxt, _ = games_html(games[:4], today)
+        home_secs += ('<section class="sec"><div class="sh"><h2>📅 다가오는 경기</h2><a href="category/schedule.html">일정 전체 ›</a></div>'
+                      + nxt + "</section>")
+    (out / "index.html").write_text(
+        page(HOME_TITLE, SITE_DESC, "",
+             intro + home_secs + '<div class="sec"><div class="sh"><h2>📝 정리 글</h2></div></div>' + (feat(posts[0]) if posts else "") + '<div class="list">' + "".join(card(p, "", "h2") for p in posts[1:]) + "</div>",
+             jsonld={"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME,
+                     "alternateName": "스포츠한눈정리", "url": SITE_URL + "/", "description": SITE_DESC}),
         encoding="utf-8")
 
     # 카테고리
+    # 스포츠 이슈
+    iss_body = (f'<div class="intro"><h1>스포츠 이슈</h1><p>축구·야구·농구·배구 주요 소식을 짧게 정리했습니다.</p></div>'
+                + (f'<p class="lead">{kdate(iss_up)} 업데이트 · 자세한 내용은 원문 기사를 확인하세요.</p>' if iss_up else "")
+                + tabs("iss", issues) + '<div id="iss">' + "".join(issue_html(i) for i in issues)
+                + '<p class="empty" hidden>이 종목의 새 이슈를 준비 중입니다.</p></div>')
+    (out / "category" / "issues.html").write_text(
+        page(f"오늘의 스포츠 이슈 - 축구·야구·농구·배구 소식 | {SITE_NAME}",
+             "축구, 야구, 농구, 배구 주요 스포츠 이슈와 소식을 매일 짧게 정리합니다.", "category/issues.html",
+             iss_body, cat="issues"), encoding="utf-8")
+
     for cid, (name, _) in CATEGORIES.items():
         items = [p for p in posts if p["category"] == cid]
+        if cid == "schedule":
+            inner = "".join(card(p, "../", "h3") for p in items)
+            sch = (f'<div class="intro"><h1>경기 일정</h1><p>종목별로 다가오는 주요 경기 일정을 한국시간으로 정리했습니다.</p></div>'
+                   + (f'<p class="lead">{kdate(gm_up)} 업데이트 · 일정은 변동될 수 있습니다.</p>' if gm_up else "")
+                   + tabs("games", games) + f'<div id="games">{games_block}'
+                   + f'<p class="empty"{" hidden" if games else ""}>예정된 경기 정보를 준비 중입니다.</p></div>'
+                   + (f'<section class="related"><h2>일정 정리 글</h2><div class="list">{inner}</div></section>' if inner else ""))
+            (out / "category" / "schedule.html").write_text(
+                page(f"스포츠 경기 일정 - 축구·야구·농구·배구 한국시간 | {SITE_NAME}",
+                     "축구, 야구, 농구, 배구 종목별 주요 경기 일정을 한국시간 기준으로 정리합니다.",
+                     "category/schedule.html", sch, cat="schedule"), encoding="utf-8")
+            continue
         inner = "".join(card(p, "../", "h2") for p in items) or '<p class="meta">곧 새 글이 올라옵니다.</p>'
-        (ROOT / "category" / f"{cid}.html").write_text(
-            page(f"{name} 정보 모음 | {SITE_NAME}", f"{name} 관련 일정·소식 정리 글 모음", f"category/{cid}.html",
-                 f'<div class="intro"><h1>{name}</h1><p>{name} 관련 정리 글 모음</p></div><div class="list">{inner}</div>',
+        (out / "category" / f"{cid}.html").write_text(
+            page(f"{CAT_SEO[cid][0]} | {SITE_NAME}", CAT_SEO[cid][1], f"category/{cid}.html",
+                 f'<div class="intro"><h1>{name} 소식</h1><p>{CAT_SEO[cid][1]}</p></div><div class="list">{inner}</div>',
                  cat=cid), encoding="utf-8")
 
     # sitemap / rss / robots
     urls = [(f"{SITE_URL}/", posts[0]["updated"] if posts else "")] + \
            [(f"{SITE_URL}/p/{p['slug']}.html", p["updated"]) for p in posts] + \
-           [(f"{SITE_URL}/category/{c}.html", "") for c in CATEGORIES]
+           [(f"{SITE_URL}/category/{c}.html", "") for c in CATEGORIES] + [(f"{SITE_URL}/category/issues.html", iss_up)]
     sm = "".join(f"<url><loc>{u}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>\n" for u, d in urls)
-    (ROOT / "sitemap.xml").write_text(
+    (out / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}</urlset>\n',
         encoding="utf-8")
     def rfc822(d):
@@ -422,13 +591,48 @@ def build():
         f"<item><title>{esc(p['title'])}</title><link>{SITE_URL}/p/{p['slug']}.html</link>"
         f"<guid>{SITE_URL}/p/{p['slug']}.html</guid><description>{esc(p['description'])}</description>"
         f"<pubDate>{rfc822(p['date'])}</pubDate></item>\n" for p in posts)
-    (ROOT / "rss.xml").write_text(
+    (out / "rss.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>{SITE_NAME}</title>'
         f"<link>{SITE_URL}/</link><description>{esc(SITE_DESC)}</description><language>ko</language>\n{items}</channel></rss>\n",
         encoding="utf-8")
-    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
-    print(f"완료: 글 {len(posts)}개, 카테고리 {len(CATEGORIES)}개")
+    (out / "site.webmanifest").write_text(json.dumps({
+        "name": SITE_NAME, "short_name": SITE_NAME, "start_url": "./index.html", "display": "standalone",
+        "background_color": "#ffffff", "theme_color": "#14213d",
+        "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+                  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}, ensure_ascii=False, indent=1),
+        encoding="utf-8")
+    (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
+    print(f"완료: 글 {len(posts)}개, 이슈 {len(issues)}개, 예정 경기 {len(games)}개")
+
+
+def preview_drafts():
+    """content/drafts/ 초안을 _drafts/ 에 검토용으로 생성 (사이트에는 올라가지 않음).
+    이미지까지 페이지 안에 넣어서 파일을 더블클릭만 해도 열린다."""
+    import base64, shutil
+    src = ROOT / "content" / "drafts"
+    out = ROOT / "_drafts"
+    shutil.rmtree(out, ignore_errors=True)
+    if not list(src.glob("*.html")) and not list(src.glob("*.json")):
+        print("초안 없음"); return
+    data = ROOT / "_drafts_data"
+    shutil.rmtree(data, ignore_errors=True); data.mkdir()
+    for name in ("issues.json", "schedule.json"):
+        fp = src / name if (src / name).exists() else ROOT / "content" / name
+        if fp.exists():
+            shutil.copy(fp, data / name)
+    build(src, out, data)
+    shutil.rmtree(data, ignore_errors=True)
+    for icon in ("favicon.ico", "favicon-32.png", "apple-touch-icon.png", "icon-192.png", "icon-512.png"):
+        if (ROOT / icon).exists():
+            shutil.copy(ROOT / icon, out / icon)
+    for page_file in [out / "index.html", *(out / "p").glob("*.html")]:
+        t = page_file.read_text(encoding="utf-8")
+        t = re.sub(r'src="(?:\.\./)?(images/[^"]+)"',
+                   lambda m: 'src="data:image/png;base64,' + base64.b64encode((out / m.group(1)).read_bytes()).decode() + '"', t)
+        page_file.write_text(t, encoding="utf-8")
+    print(f"초안 미리보기: {out / 'index.html'}")
 
 
 if __name__ == "__main__":
-    build()
+    import sys
+    preview_drafts() if "preview" in sys.argv else build()

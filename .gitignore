@@ -2,3 +2,5 @@
 .claude/
 _preview-*.html
 __pycache__/
+_drafts/
+content/drafts/
