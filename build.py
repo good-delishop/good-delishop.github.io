@@ -14,12 +14,13 @@ from PIL import Image, ImageDraw, ImageFont
 # ───────── 사이트 설정 (여기만 바꾸면 전체 반영) ─────────
 SITE_URL = "https://good-delishop.github.io"   # 실제 주소로 교체
 SITE_NAME = "스포츠 한눈정리"
-SITE_DESC = "오늘의 스포츠 이슈부터 종목별 경기 일정, 이적·FA 계약 현황까지. 축구·야구·농구·배구 소식을 매일 한눈에 정리합니다."
+SITE_DESC = "오늘의 스포츠 이슈부터 종목별 경기 일정, 이적·FA 계약 현황까지. 축구·야구·농구·배구와 e스포츠(LCK) 소식을 매일 한눈에 정리합니다."
 HOME_TITLE = "스포츠 한눈정리 - 오늘의 스포츠 이슈·경기 일정·이적 소식"
 CAT_SEO = {         # 카테고리 페이지 검색용 제목·설명
     "soccer": ("축구 소식 정리 - 국가대표·유럽파·K리그 이적", "축구 국가대표, 유럽파 한국 선수, K리그 이적·경기 소식을 한눈에 정리합니다."),
     "baseball": ("야구 소식 정리 - KBO FA 계약·MLB 한국 선수", "프로야구 KBO FA 계약 현황, 트레이드, MLB 한국 선수 소식을 한눈에 정리합니다."),
     "basket-volley": ("농구·배구 소식 정리 - KBL·V-리그 순위와 일정", "프로농구 KBL과 프로배구 V-리그 순위, 일정, 주요 소식을 한눈에 정리합니다."),
+    "esports": ("e스포츠 소식 정리 - LCK 일정·로스터·순위", "LCK 일정, 팀별 로스터, 순위와 국제대회 결과 등 e스포츠 소식을 한눈에 정리합니다."),
 }
 NAVER_VERIFY = "8ac5b70d9f7ae8b140f23914d4a1119de3b208ac"
 SITE_START = "2026-12-21"   # 사이트 개설일 (사이트 소개·푸터에 표시)
@@ -28,6 +29,7 @@ CATEGORIES = {      # id: (이름, 대표색)
     "soccer": ("축구", "#1b7a43"),
     "baseball": ("야구", "#1f4e9c"),
     "basket-volley": ("농구·배구", "#c2541b"),
+    "esports": ("e스포츠", "#7048e8"),
     "schedule": ("경기 일정", "#5b3c9e"),
 }
 SPORTS = {          # 이슈·일정용 종목: id: (이름, 대표색)
@@ -35,6 +37,7 @@ SPORTS = {          # 이슈·일정용 종목: id: (이름, 대표색)
     "baseball": ("야구", "#1f4e9c"),
     "basketball": ("농구", "#c2541b"),
     "volleyball": ("배구", "#0e7c86"),
+    "esports": ("e스포츠", "#7048e8"),
     "etc": ("기타", "#555b66"),
 }
 # ────────────────────────────────────────────────────
@@ -717,7 +720,7 @@ def build(src=None, out=None, data=None):
         y, mo = ym.split("-")
         label = f"{y}년 {int(mo)}월"
         (out / "archive" / f"issues-{ym}.html").write_text(
-            page(f"{label} 스포츠 이슈 모음 | {SITE_NAME}", f"{label}에 기록한 축구·야구·농구·배구 주요 스포츠 이슈 {len(its)}건을 날짜별로 모았습니다.",
+            page(f"{label} 스포츠 이슈 모음 | {SITE_NAME}", f"{label}에 기록한 축구·야구·농구·배구·e스포츠 주요 스포츠 이슈 {len(its)}건을 날짜별로 모았습니다.",
                  f"archive/issues-{ym}.html",
                  f'<p class="crumb"><a href="../index.html">홈</a> › <a href="../category/issues.html">스포츠 이슈</a></p>'
                  f'<div class="intro"><h1>{label} 스포츠 이슈</h1><p>{label}에 기록한 이슈 {len(its)}건입니다. 날짜는 원문 보도일 기준입니다.</p></div>'
@@ -729,13 +732,13 @@ def build(src=None, out=None, data=None):
 
     # 카테고리
     # 스포츠 이슈
-    iss_body = (f'<div class="intro"><h1>스포츠 이슈</h1><p>축구·야구·농구·배구 주요 소식을 짧게 정리했습니다.</p></div>'
+    iss_body = (f'<div class="intro"><h1>스포츠 이슈</h1><p>축구·야구·농구·배구·e스포츠 주요 소식을 짧게 정리했습니다.</p></div>'
                 + (f'<p class="lead">{kdate(iss_up)} 업데이트 · 날짜는 원문 보도일 기준 · 자세한 내용은 원문 기사를 확인하세요.</p>' if iss_up else "")
                 + tabs("iss", issues[:60]) + '<div id="iss">' + issues_by_day(issues[:60])
                 + '<p class="empty" hidden>이 종목의 새 이슈를 준비 중입니다.</p></div>' + arch_links)
     (out / "category" / "issues.html").write_text(
-        page(f"오늘의 스포츠 이슈 - 축구·야구·농구·배구 소식 | {SITE_NAME}",
-             "축구, 야구, 농구, 배구 주요 스포츠 이슈와 소식을 매일 짧게 정리합니다.", "category/issues.html",
+        page(f"오늘의 스포츠 이슈 - 축구·야구·농구·배구·e스포츠 소식 | {SITE_NAME}",
+             "축구, 야구, 농구, 배구, e스포츠 주요 스포츠 이슈와 소식을 매일 짧게 정리합니다.", "category/issues.html",
              iss_body, cat="issues"), encoding="utf-8")
 
     for cid, (name, _) in CATEGORIES.items():
@@ -749,8 +752,8 @@ def build(src=None, out=None, data=None):
                    + f'<p class="empty"{" hidden" if games or results else ""}>예정된 경기 정보를 준비 중입니다.</p></div>'
                    + (f'<section class="related"><h2>일정 정리 글</h2><div class="list">{inner}</div></section>' if inner else ""))
             (out / "category" / "schedule.html").write_text(
-                page(f"스포츠 경기 일정 - 축구·야구·농구·배구 한국시간 | {SITE_NAME}",
-                     "축구, 야구, 농구, 배구 종목별 주요 경기 일정을 한국시간 기준으로 정리합니다.",
+                page(f"스포츠 경기 일정 - 축구·야구·농구·배구·e스포츠 한국시간 | {SITE_NAME}",
+                     "축구, 야구, 농구, 배구, e스포츠 종목별 주요 경기 일정을 한국시간 기준으로 정리합니다.",
                      "category/schedule.html", sch, cat="schedule"), encoding="utf-8")
             continue
         inner = "".join(card(p, "../", "h2") for p in items) or '<p class="meta">곧 새 글이 올라옵니다.</p>'
@@ -769,7 +772,7 @@ def build(src=None, out=None, data=None):
     about = f"""<article><h1>사이트 소개</h1>
 <p class="meta">{SITE_START.replace("-", ".")} 개설 · 운영 {run_days}일째</p>
 <div class="body">
-<p><strong>{SITE_NAME}</strong>은 축구·야구·농구·배구 소식을 매일 한눈에 볼 수 있도록 정리하는 스포츠 정보 사이트입니다. 관리자 good-delishop이 운영합니다.</p>
+<p><strong>{SITE_NAME}</strong>은 축구·야구·농구·배구·e스포츠 소식을 매일 한눈에 볼 수 있도록 정리하는 스포츠 정보 사이트입니다. 관리자 good-delishop이 운영합니다.</p>
 </div>
 <div class="stats">
 <div><b>{run_days}일</b><span>운영 기간</span></div>
@@ -793,7 +796,7 @@ def build(src=None, out=None, data=None):
 </article>"""
     about, _ = enhance(about)
     (out / "about.html").write_text(
-        page(f"사이트 소개 | {SITE_NAME}", f"{SITE_NAME}는 축구·야구·농구·배구 소식을 매일 정리하는 스포츠 정보 사이트입니다. 운영 원칙과 업데이트 기록을 소개합니다.", "about.html", about,
+        page(f"사이트 소개 | {SITE_NAME}", f"{SITE_NAME}는 축구·야구·농구·배구·e스포츠 소식을 매일 정리하는 스포츠 정보 사이트입니다. 운영 원칙과 업데이트 기록을 소개합니다.", "about.html", about,
              jsonld={"@context": "https://schema.org", "@type": "AboutPage", "name": f"{SITE_NAME} 소개", "url": f"{SITE_URL}/about.html"}),
         encoding="utf-8")
 
