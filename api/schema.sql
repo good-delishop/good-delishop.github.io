@@ -18,3 +18,11 @@ CREATE TABLE IF NOT EXISTS comments (
 );
 CREATE INDEX IF NOT EXISTS idx_comments_slug ON comments(slug, hidden, id);
 CREATE INDEX IF NOT EXISTS idx_comments_ip ON comments(iphash, created_at);
+-- 공감 버튼: 글(slug)마다 IP 암호화 값 1개당 1개 (유익해요·흥미로워요·놀라워요·후속 원해요)
+CREATE TABLE IF NOT EXISTS reactions (
+  slug TEXT NOT NULL,
+  iphash TEXT NOT NULL,
+  type TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  PRIMARY KEY (slug, iphash)
+);

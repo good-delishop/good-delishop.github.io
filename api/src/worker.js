@@ -65,6 +65,39 @@ export default {
         return json({ views });
       }
 
+      // 공감(글마다 IP 암호화 값 1개당 1개, 같은 걸 다시 누르면 취소)
+      if (url.pathname === "/api/react") {
+        const TYPES = ["good", "fun", "wow", "more"];
+        const counts = async (slug) => {
+          const { results } = await env.DB.prepare("SELECT type, COUNT(*) AS n FROM reactions WHERE slug = ? GROUP BY type").bind(slug).all();
+          const c = {};
+          for (const r of results) c[r.type] = r.n;
+          return c;
+        };
+        const iphash = await hashIp(ip, env);
+        if (req.method === "GET") {
+          const slug = url.searchParams.get("slug") || "";
+          if (!SLUG_RE.test(slug)) return json({ error: "잘못된 글입니다." }, 400);
+          const mine = await env.DB.prepare("SELECT type FROM reactions WHERE slug = ? AND iphash = ?").bind(slug, iphash).first();
+          return json({ counts: await counts(slug), mine: mine ? mine.type : null });
+        }
+        if (req.method === "POST") {
+          const { slug, type } = await readJson(req);
+          if (!TYPES.includes(type)) return json({ error: "잘못된 요청입니다." }, 400);
+          if (!(await validSlug(slug))) return json({ error: "잘못된 글입니다." }, 400);
+          const cur = await env.DB.prepare("SELECT type FROM reactions WHERE slug = ? AND iphash = ?").bind(slug, iphash).first();
+          let mine = type;
+          if (cur && cur.type === type) {
+            await env.DB.prepare("DELETE FROM reactions WHERE slug = ? AND iphash = ?").bind(slug, iphash).run();
+            mine = null;
+          } else {
+            await env.DB.prepare("INSERT INTO reactions (slug, iphash, type, created_at) VALUES (?, ?, ?, ?) ON CONFLICT(slug, iphash) DO UPDATE SET type = excluded.type, created_at = excluded.created_at")
+              .bind(slug, iphash, type, new Date().toISOString()).run();
+          }
+          return json({ counts: await counts(slug), mine });
+        }
+      }
+
       // 댓글 목록
       if (url.pathname === "/api/comments" && req.method === "GET") {
         const slug = url.searchParams.get("slug") || "";
