@@ -109,6 +109,56 @@ article .hero{width:100%;height:auto;aspect-ratio:1200/630;border-radius:12px;ma
 .actions button,.actions a{flex:1;min-height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:15px;font-weight:700;color:var(--main);display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
 .actions .pri{background:var(--main);color:#fff;border-color:var(--main)}
 .related{margin-top:36px}
+/* 업데이트 이력·결과·소개 */
+.hist{margin-top:20px;background:var(--bg);border-radius:12px;padding:14px 16px;font-size:14px}
+.hist strong{display:block;margin-bottom:6px}
+.hist ol{list-style:none;padding:0;margin:0;border-left:2px solid var(--line)}
+.hist li{position:relative;padding:4px 0 4px 14px;color:#3c4043;line-height:1.6}
+.hist li::before{content:"";position:absolute;left:-5px;top:12px;width:8px;height:8px;border-radius:50%;background:var(--main)}
+.hist time{font-weight:700;color:var(--main);margin-right:6px;white-space:nowrap}
+.g.res .tm{font-size:13px;color:#8a8f98;font-weight:700}
+.g.res .mt b{color:var(--accent)}
+.g.res .sc{display:inline-block;margin:0 4px;font-variant-numeric:tabular-nums}
+.subh{font-size:17px;color:var(--main);margin:28px 0 10px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0 22px}
+.stats div{background:var(--bg);border-radius:12px;padding:14px;text-align:center}
+.stats b{display:block;font-size:22px;color:var(--main)}
+.stats span{font-size:13px;color:var(--sub)}
+@media(min-width:720px){.stats{grid-template-columns:repeat(4,1fr)}}
+.log{list-style:none;padding:0;margin:0}
+.log li{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.6}
+.log time{display:block;font-size:13px;color:#8a8f98}
+.log a{text-decoration:none;font-weight:700}
+.arch{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.arch a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:20px;text-decoration:none;font-size:14px}
+/* 조회수·댓글 */
+.vc b,.vs{font-weight:500}
+.cmt{margin-top:36px;border-top:1px solid var(--line);padding-top:22px}
+.cmt h2{font-size:18px;margin-bottom:12px}
+.cmt h2 .cc{color:var(--accent);margin-left:2px}
+.cf{border:1px solid var(--line);border-radius:12px;padding:8px 14px 10px;background:#fff;position:relative}
+.cf:focus-within{border-color:var(--main)}
+.cf input,.cf textarea{display:block;width:100%;border:0;font:inherit;font-size:16px;line-height:1.6;padding:8px 0;outline:none;background:transparent;color:var(--text)}
+.cf input{border-bottom:1px solid var(--line)}
+.cf textarea{resize:vertical;min-height:84px}
+.cf .cb{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:10px}
+.cf button{min-height:44px;padding:0 22px;border:0;border-radius:10px;background:var(--main);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.cf button:disabled{opacity:.5;cursor:default}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.cn{font-size:12px;color:#8a8f98;margin:8px 2px 0;line-height:1.6}
+.cn a{color:#6b7280}
+.msg{font-size:14px;color:var(--accent);margin:8px 2px 0}
+.msg:empty{display:none}
+.msg.ok{color:#1b7a43}
+.cl{list-style:none;margin:14px 0 0;padding:0}
+.cl li{padding:14px 0;border-bottom:1px solid var(--line)}
+.cl li:last-child{border-bottom:0}
+.cl .ch{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:14px;margin-bottom:4px}
+.cl .ip{color:#8a8f98;font-size:12px}
+.cl .tm{margin-left:auto;font-size:12px;color:#8a8f98}
+.cl p{font-size:15px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;color:#2b2f33}
+.cempty{padding:18px 0 4px;text-align:center}
+.cmt.off{display:none}
 .related>h2{font-size:18px;margin-bottom:2px}
 .totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;border:0;background:var(--main);color:#fff;font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
 .totop.show{opacity:.92;pointer-events:auto}
@@ -185,18 +235,21 @@ footer{background:var(--bg);color:#8a8f98;font-size:13px;padding:24px 0 calc(24p
 <p class="lbl">메뉴</p>
 <a class="m" href="../index.html"><span>홈 (전체 글)</span><small>4</small></a>
 <a class="m" href="../category/issues.html"><span><i class="dot" style="background:#e63946"></i>스포츠 이슈</span><small>11</small></a><a class="m" href="../category/schedule.html"><span><i class="dot" style="background:#5b3c9e"></i>경기 일정</span><small>15</small></a><a class="m on" href="../category/soccer.html"><span><i class="dot" style="background:#1b7a43"></i>축구</span><small>1</small></a><a class="m" href="../category/baseball.html"><span><i class="dot" style="background:#1f4e9c"></i>야구</span><small>1</small></a><a class="m" href="../category/basket-volley.html"><span><i class="dot" style="background:#c2541b"></i>농구·배구</span><small>1</small></a>
-<p class="ft">스포츠 한눈정리 · 관리자 good-delishop</p>
+<p class="lbl">사이트</p>
+<a class="m" href="../about.html"><span>사이트 소개·운영 기록</span></a>
+<p class="ft">스포츠 한눈정리 · 관리자 good-delishop<br>2026.12.21 개설 · 매일 업데이트</p>
 </nav>
 <main><div class="wrap">
 <div class="intro"><h1>축구 소식</h1><p>축구 국가대표, 유럽파 한국 선수, K리그 이적·경기 소식을 한눈에 정리합니다.</p></div><div class="list"><a class="row" href="../p/korean-players-europe-2026-27.html"><div class="tx">
 <span class="tag" style="background:#1b7a43">축구</span>
 <h2>2026-27 시즌 유럽파 한국 선수 소속팀·이적 정리 (이강인·김민재·황인범·설영우)</h2><p class="desc">이강인 아틀레티코 마드리드 이적, 황인범 포르투행, 설영우 아우크스부르크행 등 2026-27 시즌 유럽에서 뛰는 한국 선수들의 소속팀과 이적 내용을 정리했습니다.</p>
-<span class="meta">2026-12-21 업데이트</span></div>
+<span class="meta">2026-12-21 업데이트<span class="vs" data-vs="korean-players-europe-2026-27" hidden></span></span></div>
 <img src="../images/korean-players-europe-2026-27.png" alt="" loading="lazy" width="1200" height="630"></a></div>
 </div></main>
 <footer><div class="wrap">
-<p>스포츠 한눈정리 · 관리자 good-delishop</p>
+<p>스포츠 한눈정리 · 관리자 good-delishop · 2026.12.21 개설 · 매일 업데이트</p>
 <p>공식 발표와 언론 보도를 바탕으로 정리한 정보 페이지입니다. 최종 정보는 각 리그·구단 공식 발표를 확인하세요.</p>
+<p><a href="../about.html" style="color:inherit">사이트 소개</a> · <a href="../privacy.html" style="color:inherit">개인정보 처리방침</a></p>
 </div></footer>
 <button class="totop" aria-label="맨 위로">↑</button>
 <div class="toast" role="status"></div>
@@ -223,6 +276,39 @@ document.querySelectorAll('.day').forEach(function(d){if(!d.querySelector('[data
 var t=document.querySelector('.totop');
 if(t){addEventListener('scroll',function(){t.classList.toggle('show',scrollY>600)},{passive:true});
 t.onclick=function(){scrollTo({top:0,behavior:'smooth'})}}
+var api=document.body.getAttribute('data-api');
+if(api&&/^https?:/.test(location.protocol)){
+ var art=document.querySelector('article[data-slug]');
+ var post=function(path,data){return fetch(api+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'오류가 났어요. 잠시 후 다시 시도해 주세요.');return j})})};
+ var fmt=function(iso){var d=new Date(iso),p=function(n){return ('0'+n).slice(-2)};return d.getFullYear()+'.'+p(d.getMonth()+1)+'.'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())};
+ var num=function(n){return Number(n).toLocaleString('ko-KR')};
+ if(art){
+  var slug=art.getAttribute('data-slug'),vc=document.querySelector('.vc');
+  post('/api/view',{slug:slug}).then(function(d){if(vc&&d.views!=null){vc.querySelector('b').textContent=num(d.views);vc.hidden=false}}).catch(function(){});
+  var cm=document.getElementById('cmt');
+  if(cm){
+   var ul=cm.querySelector('.cl'),cc=cm.querySelector('.cc'),em=cm.querySelector('.cempty'),f=cm.querySelector('form'),m=cm.querySelector('.msg'),ta=f.querySelector('textarea'),ln=f.querySelector('.len'),bt=f.querySelector('button');
+   var n=0,setN=function(){cc.textContent=num(n);em.hidden=n>0};
+   var add=function(c){var li=document.createElement('li'),h=document.createElement('div'),b=document.createElement('b'),ip=document.createElement('span'),t=document.createElement('span'),p=document.createElement('p');
+    h.className='ch';b.textContent=c.nick;ip.className='ip';ip.textContent='('+c.ip+')';t.className='tm';t.textContent=fmt(c.created_at);p.textContent=c.body;
+    h.appendChild(b);h.appendChild(ip);h.appendChild(t);li.appendChild(h);li.appendChild(p);ul.appendChild(li);n++;setN();return li};
+   fetch(api+'/api/comments?slug='+encodeURIComponent(slug)).then(function(r){return r.json()}).then(function(d){(d.comments||[]).forEach(add);setN()}).catch(function(){em.textContent='댓글을 불러오지 못했어요.'});
+   ta.addEventListener('input',function(){ln.textContent=ta.value.length});
+   f.addEventListener('submit',function(e){e.preventDefault();m.className='msg';m.textContent='';
+    var body=ta.value.trim();if(body.length<2){m.textContent='댓글을 2자 이상 써 주세요.';ta.focus();return}
+    bt.disabled=true;
+    post('/api/comments',{slug:slug,nick:f.nick.value,body:body,website:f.website.value}).then(function(d){
+     if(d.comment){var li=add(d.comment);li.scrollIntoView({block:'nearest'})}
+     ta.value='';ln.textContent='0';m.className='msg ok';m.textContent='댓글이 등록되었어요.';
+    }).catch(function(err){m.textContent=err.message}).then(function(){setTimeout(function(){bt.disabled=false},1500)});
+   });
+  }
+ }
+ var vs=document.querySelectorAll('[data-vs]');
+ if(vs.length){var ss=[];vs.forEach(function(e){var k=e.getAttribute('data-vs');if(ss.indexOf(k)<0)ss.push(k)});
+  fetch(api+'/api/views?slugs='+ss.join(',')).then(function(r){return r.json()}).then(function(d){var v=d.views||{};
+   vs.forEach(function(e){var c=v[e.getAttribute('data-vs')];if(c){e.textContent=' · 조회 '+num(c);e.hidden=false}})}).catch(function(){});}
+}
 var s=document.querySelector('[data-share]'),toast=document.querySelector('.toast');
 function msg(m){if(!toast)return;toast.textContent=m;toast.classList.add('show');setTimeout(function(){toast.classList.remove('show')},1800)}
 if(s)s.onclick=function(){var d={title:document.title,url:location.href};

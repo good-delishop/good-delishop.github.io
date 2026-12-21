@@ -21,7 +21,9 @@ CAT_SEO = {         # 카테고리 페이지 검색용 제목·설명
     "baseball": ("야구 소식 정리 - KBO FA 계약·MLB 한국 선수", "프로야구 KBO FA 계약 현황, 트레이드, MLB 한국 선수 소식을 한눈에 정리합니다."),
     "basket-volley": ("농구·배구 소식 정리 - KBL·V-리그 순위와 일정", "프로농구 KBL과 프로배구 V-리그 순위, 일정, 주요 소식을 한눈에 정리합니다."),
 }
-NAVER_VERIFY = "8ac5b70d9f7ae8b140f23914d4a1119de3b208ac"   # 서치어드바이저 소유확인 값 (받으면 입력)
+NAVER_VERIFY = "8ac5b70d9f7ae8b140f23914d4a1119de3b208ac"
+SITE_START = "2026-12-21"   # 사이트 개설일 (사이트 소개·푸터에 표시)
+API_URL = ""   # 조회수·댓글 서버(Cloudflare Worker) 주소. 비우면 조회수·댓글 기능을 숨김   # 서치어드바이저 소유확인 값 (받으면 입력)
 CATEGORIES = {      # id: (이름, 대표색)
     "soccer": ("축구", "#1b7a43"),
     "baseball": ("야구", "#1f4e9c"),
@@ -56,6 +58,7 @@ def read_posts(src=None):
         meta.setdefault("updated", meta["date"])
         meta["summary"] = [s.strip() for s in meta.get("summary", "").split("|") if s.strip()]
         meta["sources"] = [s.strip().split(" ", 1) for s in meta.get("sources", "").split("|") if s.strip()]
+        meta["history"] = [h.strip().split(" ", 1) for h in meta.get("history", "").split("|") if h.strip()]
         posts.append(meta)
     posts.sort(key=lambda p: (p["updated"], p["date"]), reverse=True)
     return posts
@@ -193,6 +196,56 @@ article .hero{width:100%;height:auto;aspect-ratio:1200/630;border-radius:12px;ma
 .actions button,.actions a{flex:1;min-height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:15px;font-weight:700;color:var(--main);display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
 .actions .pri{background:var(--main);color:#fff;border-color:var(--main)}
 .related{margin-top:36px}
+/* 업데이트 이력·결과·소개 */
+.hist{margin-top:20px;background:var(--bg);border-radius:12px;padding:14px 16px;font-size:14px}
+.hist strong{display:block;margin-bottom:6px}
+.hist ol{list-style:none;padding:0;margin:0;border-left:2px solid var(--line)}
+.hist li{position:relative;padding:4px 0 4px 14px;color:#3c4043;line-height:1.6}
+.hist li::before{content:"";position:absolute;left:-5px;top:12px;width:8px;height:8px;border-radius:50%;background:var(--main)}
+.hist time{font-weight:700;color:var(--main);margin-right:6px;white-space:nowrap}
+.g.res .tm{font-size:13px;color:#8a8f98;font-weight:700}
+.g.res .mt b{color:var(--accent)}
+.g.res .sc{display:inline-block;margin:0 4px;font-variant-numeric:tabular-nums}
+.subh{font-size:17px;color:var(--main);margin:28px 0 10px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0 22px}
+.stats div{background:var(--bg);border-radius:12px;padding:14px;text-align:center}
+.stats b{display:block;font-size:22px;color:var(--main)}
+.stats span{font-size:13px;color:var(--sub)}
+@media(min-width:720px){.stats{grid-template-columns:repeat(4,1fr)}}
+.log{list-style:none;padding:0;margin:0}
+.log li{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.6}
+.log time{display:block;font-size:13px;color:#8a8f98}
+.log a{text-decoration:none;font-weight:700}
+.arch{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.arch a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:20px;text-decoration:none;font-size:14px}
+/* 조회수·댓글 */
+.vc b,.vs{font-weight:500}
+.cmt{margin-top:36px;border-top:1px solid var(--line);padding-top:22px}
+.cmt h2{font-size:18px;margin-bottom:12px}
+.cmt h2 .cc{color:var(--accent);margin-left:2px}
+.cf{border:1px solid var(--line);border-radius:12px;padding:8px 14px 10px;background:#fff;position:relative}
+.cf:focus-within{border-color:var(--main)}
+.cf input,.cf textarea{display:block;width:100%;border:0;font:inherit;font-size:16px;line-height:1.6;padding:8px 0;outline:none;background:transparent;color:var(--text)}
+.cf input{border-bottom:1px solid var(--line)}
+.cf textarea{resize:vertical;min-height:84px}
+.cf .cb{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:10px}
+.cf button{min-height:44px;padding:0 22px;border:0;border-radius:10px;background:var(--main);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.cf button:disabled{opacity:.5;cursor:default}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.cn{font-size:12px;color:#8a8f98;margin:8px 2px 0;line-height:1.6}
+.cn a{color:#6b7280}
+.msg{font-size:14px;color:var(--accent);margin:8px 2px 0}
+.msg:empty{display:none}
+.msg.ok{color:#1b7a43}
+.cl{list-style:none;margin:14px 0 0;padding:0}
+.cl li{padding:14px 0;border-bottom:1px solid var(--line)}
+.cl li:last-child{border-bottom:0}
+.cl .ch{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:14px;margin-bottom:4px}
+.cl .ip{color:#8a8f98;font-size:12px}
+.cl .tm{margin-left:auto;font-size:12px;color:#8a8f98}
+.cl p{font-size:15px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;color:#2b2f33}
+.cempty{padding:18px 0 4px;text-align:center}
+.cmt.off{display:none}
 .related>h2{font-size:18px;margin-bottom:2px}
 .totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;border:0;background:var(--main);color:#fff;font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
 .totop.show{opacity:.92;pointer-events:auto}
@@ -284,6 +337,39 @@ document.querySelectorAll('.day').forEach(function(d){if(!d.querySelector('[data
 var t=document.querySelector('.totop');
 if(t){addEventListener('scroll',function(){t.classList.toggle('show',scrollY>600)},{passive:true});
 t.onclick=function(){scrollTo({top:0,behavior:'smooth'})}}
+var api=document.body.getAttribute('data-api');
+if(api&&/^https?:/.test(location.protocol)){
+ var art=document.querySelector('article[data-slug]');
+ var post=function(path,data){return fetch(api+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'오류가 났어요. 잠시 후 다시 시도해 주세요.');return j})})};
+ var fmt=function(iso){var d=new Date(iso),p=function(n){return ('0'+n).slice(-2)};return d.getFullYear()+'.'+p(d.getMonth()+1)+'.'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())};
+ var num=function(n){return Number(n).toLocaleString('ko-KR')};
+ if(art){
+  var slug=art.getAttribute('data-slug'),vc=document.querySelector('.vc');
+  post('/api/view',{slug:slug}).then(function(d){if(vc&&d.views!=null){vc.querySelector('b').textContent=num(d.views);vc.hidden=false}}).catch(function(){});
+  var cm=document.getElementById('cmt');
+  if(cm){
+   var ul=cm.querySelector('.cl'),cc=cm.querySelector('.cc'),em=cm.querySelector('.cempty'),f=cm.querySelector('form'),m=cm.querySelector('.msg'),ta=f.querySelector('textarea'),ln=f.querySelector('.len'),bt=f.querySelector('button');
+   var n=0,setN=function(){cc.textContent=num(n);em.hidden=n>0};
+   var add=function(c){var li=document.createElement('li'),h=document.createElement('div'),b=document.createElement('b'),ip=document.createElement('span'),t=document.createElement('span'),p=document.createElement('p');
+    h.className='ch';b.textContent=c.nick;ip.className='ip';ip.textContent='('+c.ip+')';t.className='tm';t.textContent=fmt(c.created_at);p.textContent=c.body;
+    h.appendChild(b);h.appendChild(ip);h.appendChild(t);li.appendChild(h);li.appendChild(p);ul.appendChild(li);n++;setN();return li};
+   fetch(api+'/api/comments?slug='+encodeURIComponent(slug)).then(function(r){return r.json()}).then(function(d){(d.comments||[]).forEach(add);setN()}).catch(function(){em.textContent='댓글을 불러오지 못했어요.'});
+   ta.addEventListener('input',function(){ln.textContent=ta.value.length});
+   f.addEventListener('submit',function(e){e.preventDefault();m.className='msg';m.textContent='';
+    var body=ta.value.trim();if(body.length<2){m.textContent='댓글을 2자 이상 써 주세요.';ta.focus();return}
+    bt.disabled=true;
+    post('/api/comments',{slug:slug,nick:f.nick.value,body:body,website:f.website.value}).then(function(d){
+     if(d.comment){var li=add(d.comment);li.scrollIntoView({block:'nearest'})}
+     ta.value='';ln.textContent='0';m.className='msg ok';m.textContent='댓글이 등록되었어요.';
+    }).catch(function(err){m.textContent=err.message}).then(function(){setTimeout(function(){bt.disabled=false},1500)});
+   });
+  }
+ }
+ var vs=document.querySelectorAll('[data-vs]');
+ if(vs.length){var ss=[];vs.forEach(function(e){var k=e.getAttribute('data-vs');if(ss.indexOf(k)<0)ss.push(k)});
+  fetch(api+'/api/views?slugs='+ss.join(',')).then(function(r){return r.json()}).then(function(d){var v=d.views||{};
+   vs.forEach(function(e){var c=v[e.getAttribute('data-vs')];if(c){e.textContent=' · 조회 '+num(c);e.hidden=false}})}).catch(function(){});}
+}
 var s=document.querySelector('[data-share]'),toast=document.querySelector('.toast');
 function msg(m){if(!toast)return;toast.textContent=m;toast.classList.add('show');setTimeout(function(){toast.classList.remove('show')},1800)}
 if(s)s.onclick=function(){var d={title:document.title,url:location.href};
@@ -337,7 +423,7 @@ def page(title, desc, path, body, cat=None, og_image=None, jsonld=None, ptype="w
 <style>{CSS.strip()}</style>
 {ld}
 </head>
-<body>
+<body{f' data-api="{esc(API_URL)}"' if API_URL else ""}>
 <header><div class="wrap in"><div class="top"><button class="burger" type="button" aria-label="카테고리 메뉴 열기" aria-controls="drawer" aria-expanded="false"><i></i><i></i><i></i></button><a class="logo" href="{r}index.html"><img src="{r}favicon-32.png" alt="" width="24" height="24">스포츠 <span>한눈정리</span></a></div>
 <nav class="chips" aria-label="카테고리">{chips}</nav></div></header>
 <div class="dim" data-close></div>
@@ -346,14 +432,17 @@ def page(title, desc, path, body, cat=None, og_image=None, jsonld=None, ptype="w
 <p class="lbl">메뉴</p>
 <a class="m{" on" if cat is None and path == "" else ""}" href="{r}index.html"><span>홈 (전체 글)</span><small>{COUNTS.get("_posts", 0)}</small></a>
 {menu}
-<p class="ft">{SITE_NAME} · 관리자 good-delishop</p>
+<p class="lbl">사이트</p>
+<a class="m" href="{r}about.html"><span>사이트 소개·운영 기록</span></a>
+<p class="ft">{SITE_NAME} · 관리자 good-delishop<br>{SITE_START.replace("-", ".")} 개설 · 매일 업데이트</p>
 </nav>
 <main><div class="wrap">
 {body}
 </div></main>
 <footer><div class="wrap">
-<p>{SITE_NAME} · 관리자 good-delishop</p>
+<p>{SITE_NAME} · 관리자 good-delishop · {SITE_START.replace("-", ".")} 개설 · 매일 업데이트</p>
 <p>공식 발표와 언론 보도를 바탕으로 정리한 정보 페이지입니다. 최종 정보는 각 리그·구단 공식 발표를 확인하세요.</p>
+<p><a href="{r}about.html" style="color:inherit">사이트 소개</a> · <a href="{r}privacy.html" style="color:inherit">개인정보 처리방침</a></p>
 </div></footer>
 <button class="totop" aria-label="맨 위로">↑</button>
 <div class="toast" role="status"></div>
@@ -368,7 +457,7 @@ def card(p, r="../", tag="h3"):
     return f"""<a class="row" href="{r}p/{p['slug']}.html"><div class="tx">
 <span class="tag" style="background:{color}">{name}</span>
 <{tag}>{esc(p['title'])}</{tag}><p class="desc">{esc(p['description'])}</p>
-<span class="meta">{p['updated']} 업데이트</span></div>
+<span class="meta">{p['updated']} 업데이트<span class="vs" data-vs="{p['slug']}" hidden></span></span></div>
 <img src="{r}images/{p['slug']}.png" alt="" loading="lazy" width="1200" height="630"></a>"""
 
 
@@ -378,7 +467,7 @@ def feat(p, r=""):
 <img src="{r}images/{p['slug']}.png" alt="{esc(p['title'])}" width="1200" height="630" fetchpriority="high">
 <div><span class="tag" style="background:{color}">{name}</span>
 <h2>{esc(p['title'])}</h2><p class="desc">{esc(p['description'])}</p>
-<span class="meta">{p['updated']} 업데이트</span></div></a>"""
+<span class="meta">{p['updated']} 업데이트<span class="vs" data-vs="{p['slug']}" hidden></span></span></div></a>"""
 
 
 WD = "월화수목금토일"
@@ -412,11 +501,11 @@ def tabs(box_id, items):
     return f'<div class="tabs" role="tablist" data-for="{box_id}">{btns}</div>'
 
 
-def issue_html(it, r="../", tag="h2"):
+def issue_html(it, r="../", tag="h2", show_date=True):
     rel = f'<a href="{r}p/{esc(it["related"])}.html">관련 정리글 ›</a>' if it.get("related") else ""
     src = f'<a href="{esc(it["url"])}" rel="nofollow noopener" target="_blank">원문 보기 ({esc(it.get("source", "출처"))}) ›</a>' if it.get("url") else ""
     return f"""<div class="iss" data-s="{esc(it.get('sport', 'etc'))}">
-<div class="hd">{sport_tag(it.get('sport', 'etc'))}<span class="meta">{kdate(it['date'])}</span></div>
+<div class="hd">{sport_tag(it.get('sport', 'etc'))}{f'<span class="meta">{kdate(it["date"])}</span>' if show_date else ""}</div>
 <{tag}>{esc(it['title'])}</{tag}><p>{esc(it['summary'])}</p><div class="lk">{src}{rel}</div></div>"""
 
 
@@ -440,6 +529,53 @@ def games_html(games, today):
     if cur:
         out.append("</section>")
     return "".join(out), games
+
+
+def results_html(games, today, days=7):
+    """지난 경기 결과 (result 값이 있는 경기, 최근 days일)."""
+    from datetime import date, timedelta
+    since = (date.fromisoformat(today) - timedelta(days=days)).isoformat()
+    res = sorted([g for g in games if g.get("result") and since <= g["date"] < today],
+                 key=lambda g: (g["date"], g.get("time", "")), reverse=True)
+    out, cur = [], None
+    for g in res:
+        if g["date"] != cur:
+            if cur:
+                out.append("</section>")
+            cur = g["date"]
+            out.append(f'<section class="day"><h3>{kdate(cur)}</h3>')
+        a, _, b = g["match"].partition(" vs ")
+        try:
+            x, y = [int(v) for v in g["result"].split(":")]
+        except ValueError:
+            x = y = None
+        sa, sb = (g["result"].split(":") + [""])[:2]
+        ta = f"<b>{esc(a)}</b>" if x is not None and x > y else esc(a)
+        tb = f"<b>{esc(b)}</b>" if x is not None and y > x else esc(b)
+        parts = [esc(x2) for x2 in [g.get("venue", "")] if x2]
+        if g.get("url"):
+            parts.append(f'<a href="{esc(g["url"])}" rel="nofollow noopener" target="_blank">출처</a>')
+        out.append(f"""<div class="g res" data-s="{esc(g.get('sport', 'etc'))}">
+<div class="tm">종료</div>
+<div class="bd"><div class="cp">{sport_tag(g.get('sport', 'etc'))}{esc(g.get('comp', ''))}</div>
+<div class="mt">{ta}<span class="sc">{esc(sa)} : {esc(sb)}</span>{tb}</div><div class="vn">{" · ".join(parts)}</div></div></div>""")
+    if cur:
+        out.append("</section>")
+    return "".join(out), res
+
+
+def issues_by_day(items, r="../"):
+    out, cur = [], None
+    for it in items:
+        if it["date"] != cur:
+            if cur:
+                out.append("</section>")
+            cur = it["date"]
+            out.append(f'<section class="day"><h3>{kdate(cur)}</h3>')
+        out.append(issue_html(it, r, "h2", False))
+    if cur:
+        out.append("</section>")
+    return "".join(out)
 
 
 def enhance(body):
@@ -475,9 +611,10 @@ def build(src=None, out=None, data=None):
     posts = read_posts(src)
     today = datetime.now().strftime("%Y-%m-%d")
     issues, iss_up = load_json(data, "issues.json", "items")
-    issues = sorted(issues, key=lambda x: x["date"], reverse=True)[:40]
+    issues = sorted(issues, key=lambda x: x["date"], reverse=True)   # 전부 보관 (아카이브)
     games_all, gm_up = load_json(data, "schedule.json", "games")
     games_block, games = games_html(games_all, today)
+    res_block, results = results_html(games_all, today)
     COUNTS.clear()
     COUNTS["_posts"] = len(posts)
     COUNTS["_issues"] = len(issues)
@@ -503,19 +640,37 @@ def build(src=None, out=None, data=None):
         if len(heads) >= 3:
             items = "".join(f'<li><a href="#s{i}">{esc(h)}</a></li>' for i, h in enumerate(heads, 1))
             toc = f'<details class="toc"><summary>📋 목차</summary><ol>{items}</ol></details>'
-        body = f"""<article>
+        hist = ""
+        if p["history"]:
+            hist = '<div class="hist"><strong>🕘 업데이트 이력</strong><ol>' + "".join(
+                f'<li><time datetime="{esc(d)}">{d.replace("-", ".")}</time>{esc(t)}</li>' for d, t in p["history"]) + "</ol></div>"
+        comments = ""
+        if API_URL:
+            comments = """<section class="cmt" id="cmt"><h2>댓글<span class="cc">0</span></h2>
+<form novalidate><div class="cf">
+<input name="nick" maxlength="12" placeholder="닉네임 (비우면 익명)" autocomplete="off" aria-label="닉네임">
+<textarea name="body" maxlength="500" rows="3" placeholder="경기·선수에 대한 생각을 자유롭게 남겨 주세요." aria-label="댓글 내용"></textarea>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="cb"><span class="meta"><span class="len">0</span>/500</span><button type="submit">등록</button></div></div>
+<p class="msg" role="status" aria-live="polite"></p>
+<p class="cn">로그인 없이 익명으로 쓸 수 있어요. 댓글에는 IP 앞자리(예: 123.45.*.*)가 함께 표시됩니다. 욕설·광고·개인정보가 담긴 댓글은 삭제될 수 있어요. <a href="../privacy.html">개인정보 처리방침</a></p>
+</form>
+<ul class="cl"></ul><p class="cempty meta">아직 댓글이 없어요. 첫 댓글을 남겨 보세요.</p></section>"""
+        body = f"""<article data-slug="{p['slug']}">
 <p class="crumb"><a href="../index.html">홈</a> › <a href="../category/{p['category']}.html">{name}</a></p>
 <span class="tag" style="background:{color}">{name}</span>
 <h1>{esc(p['title'])}</h1>
-<p class="meta">작성 {p['date']} · 최종 업데이트 {p['updated']}</p>
+<p class="meta">작성 {p['date']} · 최종 업데이트 {p['updated']}<span class="vc" hidden> · 조회 <b></b></span></p>
 <img class="hero" src="../images/{p['slug']}.png" alt="{esc(p['title'])}" width="1200" height="630" fetchpriority="high">
 <div class="summary"><strong>📌 핵심 요약</strong><ul>{summary}</ul></div>
 {toc}
 <div class="body">{body_html}</div>
 <div class="sources"><strong>출처</strong><ul>{sources}</ul>
 <p class="notice">이 글은 위 출처를 바탕으로 직접 요약·정리한 내용입니다. 이후 변경 사항은 확인되는 대로 업데이트합니다.</p></div>
+{hist}
 <div class="actions"><button class="pri" type="button" data-share>공유하기</button><a href="../category/{p['category']}.html">{name} 글 더 보기</a></div>
 </article>
+{comments}
 <section class="related"><h2>함께 보면 좋은 글</h2><div class="list">{rel}</div></section>"""
         ld = {"@context": "https://schema.org", "@type": "BlogPosting",
               "headline": p["title"], "description": p["description"],
@@ -546,12 +701,31 @@ def build(src=None, out=None, data=None):
                      "alternateName": "스포츠한눈정리", "url": SITE_URL + "/", "description": SITE_DESC}),
         encoding="utf-8")
 
+    # 이슈 월별 아카이브
+    months = {}
+    for it in issues:
+        months.setdefault(max(it["date"], SITE_START)[:7], []).append(it)   # 사이트 개설 전 보도는 개설 월에 기록
+    (out / "archive").mkdir(parents=True, exist_ok=True)
+    for ym, its in months.items():
+        y, mo = ym.split("-")
+        label = f"{y}년 {int(mo)}월"
+        (out / "archive" / f"issues-{ym}.html").write_text(
+            page(f"{label} 스포츠 이슈 모음 | {SITE_NAME}", f"{label}에 기록한 축구·야구·농구·배구 주요 스포츠 이슈 {len(its)}건을 날짜별로 모았습니다.",
+                 f"archive/issues-{ym}.html",
+                 f'<p class="crumb"><a href="../index.html">홈</a> › <a href="../category/issues.html">스포츠 이슈</a></p>'
+                 f'<div class="intro"><h1>{label} 스포츠 이슈</h1><p>{label}에 기록한 이슈 {len(its)}건입니다. 날짜는 원문 보도일 기준입니다.</p></div>'
+                 + tabs("iss", its) + '<div id="iss">' + issues_by_day(its) + '<p class="empty" hidden>이 종목의 이슈가 없습니다.</p></div>',
+                 cat="issues"), encoding="utf-8")
+    arch_links = ('<section class="related"><h2>📚 지난 이슈 모아보기</h2><div class="arch">' + "".join(
+        f'<a href="../archive/issues-{ym}.html">{ym[:4]}년 {int(ym[5:])}월 ({len(its)}건)</a>' for ym, its in sorted(months.items(), reverse=True))
+        + '</div></section>') if months else ""
+
     # 카테고리
     # 스포츠 이슈
     iss_body = (f'<div class="intro"><h1>스포츠 이슈</h1><p>축구·야구·농구·배구 주요 소식을 짧게 정리했습니다.</p></div>'
-                + (f'<p class="lead">{kdate(iss_up)} 업데이트 · 자세한 내용은 원문 기사를 확인하세요.</p>' if iss_up else "")
-                + tabs("iss", issues) + '<div id="iss">' + "".join(issue_html(i) for i in issues)
-                + '<p class="empty" hidden>이 종목의 새 이슈를 준비 중입니다.</p></div>')
+                + (f'<p class="lead">{kdate(iss_up)} 업데이트 · 날짜는 원문 보도일 기준 · 자세한 내용은 원문 기사를 확인하세요.</p>' if iss_up else "")
+                + tabs("iss", issues[:60]) + '<div id="iss">' + issues_by_day(issues[:60])
+                + '<p class="empty" hidden>이 종목의 새 이슈를 준비 중입니다.</p></div>' + arch_links)
     (out / "category" / "issues.html").write_text(
         page(f"오늘의 스포츠 이슈 - 축구·야구·농구·배구 소식 | {SITE_NAME}",
              "축구, 야구, 농구, 배구 주요 스포츠 이슈와 소식을 매일 짧게 정리합니다.", "category/issues.html",
@@ -563,8 +737,9 @@ def build(src=None, out=None, data=None):
             inner = "".join(card(p, "../", "h3") for p in items)
             sch = (f'<div class="intro"><h1>경기 일정</h1><p>종목별로 다가오는 주요 경기 일정을 한국시간으로 정리했습니다.</p></div>'
                    + (f'<p class="lead">{kdate(gm_up)} 업데이트 · 일정은 변동될 수 있습니다.</p>' if gm_up else "")
-                   + tabs("games", games) + f'<div id="games">{games_block}'
-                   + f'<p class="empty"{" hidden" if games else ""}>예정된 경기 정보를 준비 중입니다.</p></div>'
+                   + tabs("games", games + results) + f'<div id="games">{games_block}'
+                   + (f'<h2 class="subh">✅ 지난 경기 결과 (최근 7일)</h2>{res_block}' if results else "")
+                   + f'<p class="empty"{" hidden" if games or results else ""}>예정된 경기 정보를 준비 중입니다.</p></div>'
                    + (f'<section class="related"><h2>일정 정리 글</h2><div class="list">{inner}</div></section>' if inner else ""))
             (out / "category" / "schedule.html").write_text(
                 page(f"스포츠 경기 일정 - 축구·야구·농구·배구 한국시간 | {SITE_NAME}",
@@ -577,10 +752,81 @@ def build(src=None, out=None, data=None):
                  f'<div class="intro"><h1>{name} 소식</h1><p>{CAT_SEO[cid][1]}</p></div><div class="list">{inner}</div>',
                  cat=cid), encoding="utf-8")
 
+    # 사이트 소개 (운영 기록)
+    from datetime import date as _d
+    run_days = (_d.fromisoformat(today) - _d.fromisoformat(SITE_START)).days + 1
+    n_results = len([g for g in games_all if g.get("result")])
+    logs = sorted(((d, t, p) for p in posts for d, t in p["history"]), key=lambda x: x[0], reverse=True)
+    log_html = "".join(f'<li><time datetime="{esc(d)}">{d.replace("-", ".")}</time><a href="p/{p["slug"]}.html">{esc(p["title"])}</a><br>{esc(t)}</li>'
+                       for d, t, p in logs[:20])
+    about = f"""<article><h1>사이트 소개</h1>
+<p class="meta">{SITE_START.replace("-", ".")} 개설 · 운영 {run_days}일째</p>
+<div class="body">
+<p><strong>{SITE_NAME}</strong>은 축구·야구·농구·배구 소식을 매일 한눈에 볼 수 있도록 정리하는 스포츠 정보 사이트입니다. 관리자 good-delishop이 운영합니다.</p>
+</div>
+<div class="stats">
+<div><b>{run_days}일</b><span>운영 기간</span></div>
+<div><b>{len(posts)}개</b><span>정리 글</span></div>
+<div><b>{len(issues)}건</b><span>기록한 이슈</span></div>
+<div><b>{n_results}건</b><span>기록한 경기 결과</span></div>
+</div>
+<div class="body">
+<h2>이렇게 정리합니다</h2>
+<ul>
+<li><strong>매일 오전 업데이트</strong>: 스포츠 이슈, 종목별 경기 일정, 지난 경기 결과를 갱신합니다.</li>
+<li><strong>두 곳 이상 확인</strong>: 공식 발표나 서로 다른 출처 두 곳 이상에서 확인한 내용만 싣습니다. 경기 일정·결과·순위는 리그 공식 기록과 대조합니다.</li>
+<li><strong>정정 기록 공개</strong>: 내용이 바뀌거나 틀린 점을 고치면 글 아래 ‘업데이트 이력’에 날짜와 함께 남깁니다.</li>
+<li><strong>직접 요약</strong>: 기사 문장을 옮기지 않고 직접 요약하며, 모든 글에 출처를 밝힙니다.</li>
+<li><strong>다루지 않는 것</strong>: 확인되지 않은 루머, 선수 사생활, 근거 없는 의혹.</li>
+</ul>
+<h2>운영 기록</h2>
+</div>
+<ul class="log">{log_html}</ul>
+<p class="meta" style="margin-top:16px">지난 이슈는 <a href="category/issues.html">스포츠 이슈</a>에서 월별로 볼 수 있습니다. 문의·정정 요청은 <a href="https://github.com/good-delishop/good-delishop.github.io/issues" rel="nofollow noopener" target="_blank">문의 게시판</a>을 이용해 주세요.</p>
+</article>"""
+    about, _ = enhance(about)
+    (out / "about.html").write_text(
+        page(f"사이트 소개 | {SITE_NAME}", f"{SITE_NAME}는 축구·야구·농구·배구 소식을 매일 정리하는 스포츠 정보 사이트입니다. 운영 원칙과 업데이트 기록을 소개합니다.", "about.html", about,
+             jsonld={"@context": "https://schema.org", "@type": "AboutPage", "name": f"{SITE_NAME} 소개", "url": f"{SITE_URL}/about.html"}),
+        encoding="utf-8")
+
+    # 개인정보 처리방침
+    privacy = f"""<article><h1>개인정보 처리방침</h1>
+<p class="meta">시행일 2026-12-21</p>
+<div class="body">
+<p>{SITE_NAME}(관리자 good-delishop)는 회원가입 없이 이용하는 정보 사이트이며, 조회수 집계와 익명 댓글에 꼭 필요한 정보만 처리합니다.</p>
+<h2>1. 처리하는 정보와 목적</h2>
+<div class="tbl"><table>
+<tr><th>정보</th><th>목적</th><th>보관 기간</th></tr>
+<tr><td>IP 주소의 암호화 값 (조회)</td><td>같은 방문자의 조회수가 여러 번 올라가지 않게 함</td><td>사이트 운영 기간 (글 삭제 시 함께 삭제)</td></tr>
+<tr><td>IP 주소의 암호화 값 (댓글)</td><td>도배·광고 댓글 방지 (30초 1개, 하루 20개 제한)</td><td>댓글 작성 후 90일</td></tr>
+<tr><td>IP 주소 앞자리 (예: 123.45.*.*)</td><td>댓글 작성자 구분을 위해 댓글과 함께 표시</td><td>댓글이 삭제될 때까지</td></tr>
+<tr><td>닉네임·댓글 내용</td><td>댓글 게시</td><td>댓글이 삭제될 때까지</td></tr>
+</table></div>
+<p>원본 IP 주소는 저장하지 않습니다. 암호화 값은 되돌려 원래 IP를 알아낼 수 없는 방식(비밀값을 더한 SHA-256)으로 만듭니다. 쿠키와 광고·분석용 추적 도구는 사용하지 않습니다.</p>
+<h2>2. 처리 위탁 및 국외 이전</h2>
+<p>조회수·댓글 정보는 Cloudflare, Inc.(미국)의 서버(Cloudflare Workers·D1)에 저장됩니다. 사이트 페이지는 GitHub, Inc.(미국)의 GitHub Pages로 제공됩니다. 두 회사는 서비스 제공을 위해서만 정보를 처리합니다.</p>
+<h2>3. 댓글 운영 원칙</h2>
+<ul>
+<li>욕설, 비방, 광고·도박 홍보, 링크, 전화번호 등 개인정보가 담긴 댓글은 등록이 제한되거나 예고 없이 삭제될 수 있습니다.</li>
+<li>타인의 명예를 훼손하거나 사생활을 침해하는 댓글은 삭제됩니다.</li>
+<li>댓글 내용에 대한 책임은 작성자에게 있습니다.</li>
+</ul>
+<h2>4. 삭제 요청 및 문의</h2>
+<p>본인이 쓴 댓글의 삭제나 개인정보 관련 문의는 <a href="https://github.com/good-delishop/good-delishop.github.io/issues" rel="nofollow noopener" target="_blank">사이트 문의 게시판</a>에 글 주소와 댓글 작성 시각을 남겨 주세요. 확인 후 지체 없이 처리합니다.</p>
+<h2>5. 방침 변경</h2>
+<p>내용이 바뀌면 이 페이지에 시행일과 함께 알립니다.</p>
+</div></article>"""
+    privacy, _ = enhance(privacy)
+    (out / "privacy.html").write_text(
+        page(f"개인정보 처리방침 | {SITE_NAME}", f"{SITE_NAME}의 조회수·익명 댓글 개인정보 처리방침입니다.", "privacy.html", privacy),
+        encoding="utf-8")
+
     # sitemap / rss / robots
     urls = [(f"{SITE_URL}/", posts[0]["updated"] if posts else "")] + \
            [(f"{SITE_URL}/p/{p['slug']}.html", p["updated"]) for p in posts] + \
-           [(f"{SITE_URL}/category/{c}.html", "") for c in CATEGORIES] + [(f"{SITE_URL}/category/issues.html", iss_up)]
+           [(f"{SITE_URL}/category/{c}.html", "") for c in CATEGORIES] + [(f"{SITE_URL}/category/issues.html", iss_up), (f"{SITE_URL}/about.html", today)] + \
+           [(f"{SITE_URL}/archive/issues-{ym}.html", max(i["date"] for i in its)) for ym, its in months.items()]
     sm = "".join(f"<url><loc>{u}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>\n" for u, d in urls)
     (out / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}</urlset>\n',

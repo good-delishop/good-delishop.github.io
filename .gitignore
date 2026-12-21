@@ -4,3 +4,5 @@ _preview-*.html
 __pycache__/
 _drafts/
 content/drafts/
+api/node_modules/
+api/.wrangler/
