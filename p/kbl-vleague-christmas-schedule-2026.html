@@ -110,6 +110,28 @@ article .hero{width:100%;height:auto;aspect-ratio:1200/630;border-radius:12px;ma
 .actions button,.actions a{flex:1;min-height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:15px;font-weight:700;color:var(--main);display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
 .actions .pri{background:var(--main);color:#fff;border-color:var(--main)}
 .related{margin-top:36px}
+/* 섹션 머리·많이 본 글·하단 탭 */
+.sh2{display:flex;align-items:baseline;gap:8px;margin-bottom:2px}
+.sh2 .no{font-size:15px;font-weight:800;color:var(--accent);letter-spacing:.3px}
+.sh2 .no.new{font-size:13px}
+.sh2 h2{font-size:19px;color:var(--main);flex:1}
+.sh2 a{font-size:14px;color:var(--sub);text-decoration:none;min-height:36px;display:flex;align-items:center}
+.shs{font-size:13px;color:#8a8f98;margin:0 0 10px}
+.fx{display:block;font-size:13px;color:#5b616b;margin-bottom:4px}
+.pop{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pr{display:flex;align-items:center;gap:12px;padding:13px 14px;text-decoration:none;border-top:1px solid var(--line);min-height:52px}
+.pr:first-child{border-top:0}
+.pr b{font-size:17px;color:var(--accent);width:18px;text-align:center}
+.pr span{flex:1;font-size:15px;font-weight:600;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pr small{font-size:12px;color:#8a8f98;white-space:nowrap}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);backdrop-filter:blur(8px)}
+.tabbar a,.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;font-size:11px;font-weight:600;color:#6b7079;text-decoration:none;background:none;border:0;font-family:inherit;cursor:pointer}
+.tabbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbar .on{color:var(--main)}
+.tabbar .on svg{stroke-width:2.3}
+body.hastab{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
+body.hastab .totop{bottom:calc(72px + env(safe-area-inset-bottom))}
+@media(min-width:900px){.tabbar{display:none}body.hastab{padding-bottom:0}body.hastab .totop{bottom:32px}}
 /* NEW·UP 표시 */
 .nb{display:inline-block;vertical-align:middle;font-size:11px;font-weight:800;line-height:1;letter-spacing:.4px;padding:5px 7px;border-radius:6px;background:var(--accent);color:#fff;margin-right:6px}
 .nb.up{background:#1a5fd0}
@@ -242,7 +264,7 @@ footer{background:var(--bg);color:#8a8f98;font-size:13px;padding:24px 0 calc(24p
 }</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "농구영신 2026 일정·크리스마스 경기 총정리: 프로농구·V리그 일정과 순위", "description": "12월 31일 농구영신 정관장-삼성, 크리스마스 S-더비 등 프로농구 KBL·프로배구 V-리그 연말 경기 일정과 현재 순위를 정리했습니다.", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "image": "https://good-delishop.github.io/images/kbl-vleague-christmas-schedule-2026.png", "mainEntityOfPage": "https://good-delishop.github.io/p/kbl-vleague-christmas-schedule-2026.html", "author": {"@type": "Organization", "name": "스포츠 한눈정리"}, "keywords": "농구영신 2026, 농구영신 경기, 크리스마스 농구 경기, 프로농구 일정, 프로농구 순위, V리그 일정, 여자배구 V리그 일정, KBL 순위"}</script>
 </head>
-<body data-api="https://sports-site-api.good-delishop.workers.dev">
+<body class="hastab" data-api="https://sports-site-api.good-delishop.workers.dev">
 <header><div class="wrap in"><div class="top"><button class="burger" type="button" aria-label="카테고리 메뉴 열기" aria-controls="drawer" aria-expanded="false"><i></i><i></i><i></i></button><a class="logo" href="../index.html"><img src="../favicon-32.png" alt="" width="24" height="24">스포츠 <span>한눈정리</span></a></div>
 <nav class="chips" aria-label="카테고리"><a href="../index.html">전체</a><a href="../category/issues.html">스포츠 이슈</a><a href="../category/schedule.html">경기 일정</a><a href="../category/soccer.html">축구</a><a href="../category/baseball.html">야구</a><a href="../category/basket-volley.html" class=on>농구·배구</a><a href="../category/esports.html">e스포츠</a></nav></div></header>
 <div class="dim" data-close></div>
@@ -342,15 +364,15 @@ footer{background:var(--bg);color:#8a8f98;font-size:13px;padding:24px 0 calc(24p
 <section class="related"><h2>함께 보면 좋은 글</h2><div class="list"><a class="row" href="../p/asian-cup-2027-korea-schedule.html"><div class="tx">
 <span class="nb" data-pub="2026-12-21" data-up="2026-12-21" hidden></span><span class="tag" style="background:#5b3c9e">경기 일정</span>
 <h3>2027 아시안컵 일정 연기 총정리: 2027년 12월 개막, 한국 E조 (예멘·베트남·UAE)</h3><p class="desc">2027 아시안컵이 2027년 12월 23일~2028년 1월 21일로 연기됐습니다. 바뀐 대회 기간, 한국 E조 상대, 모레노 감독 체제까지 정리했습니다.</p>
-<span class="meta">2026-12-21 업데이트<span class="vs" data-vs="asian-cup-2027-korea-schedule" hidden></span></span></div>
+<span class="meta"><span data-ago="2026-12-21">2026-12-21</span> 업데이트<span class="vs" data-vs="asian-cup-2027-korea-schedule" hidden></span></span></div>
 <img src="../images/asian-cup-2027-korea-schedule.png" alt="" loading="lazy" width="1200" height="630"></a><a class="row" href="../p/kbo-fa-status-2026-12.html"><div class="tx">
 <span class="nb" data-pub="2026-12-21" data-up="2026-12-21" hidden></span><span class="tag" style="background:#1f4e9c">야구</span>
 <h3>2027 프로야구 FA 명단·계약 현황 총정리 (12월 21일 기준, 22명 중 15명 계약)</h3><p class="desc">KBO FA 22명 중 15명 계약 완료. 박동원 두산행, 배정대 사인 앤드 트레이드까지 12월 21일 기준 계약 조건과 미계약 7명을 정리했습니다.</p>
-<span class="meta">2026-12-21 업데이트<span class="vs" data-vs="kbo-fa-status-2026-12" hidden></span></span></div>
+<span class="meta"><span data-ago="2026-12-21">2026-12-21</span> 업데이트<span class="vs" data-vs="kbo-fa-status-2026-12" hidden></span></span></div>
 <img src="../images/kbo-fa-status-2026-12.png" alt="" loading="lazy" width="1200" height="630"></a><a class="row" href="../p/korean-players-europe-2026-27.html"><div class="tx">
 <span class="nb" data-pub="2026-12-21" data-up="2026-12-21" hidden></span><span class="tag" style="background:#1b7a43">축구</span>
 <h3>2026-27 시즌 유럽파 한국 선수 소속팀·이적 정리 (이강인·김민재·황인범·설영우)</h3><p class="desc">이강인 아틀레티코 마드리드 이적, 황인범 포르투행, 설영우 아우크스부르크행 등 2026-27 시즌 유럽에서 뛰는 한국 선수들의 소속팀과 이적 내용을 정리했습니다.</p>
-<span class="meta">2026-12-21 업데이트<span class="vs" data-vs="korean-players-europe-2026-27" hidden></span></span></div>
+<span class="meta"><span data-ago="2026-12-21">2026-12-21</span> 업데이트<span class="vs" data-vs="korean-players-europe-2026-27" hidden></span></span></div>
 <img src="../images/korean-players-europe-2026-27.png" alt="" loading="lazy" width="1200" height="630"></a></div></section>
 </div></main>
 <footer><div class="wrap">
@@ -358,11 +380,13 @@ footer{background:var(--bg);color:#8a8f98;font-size:13px;padding:24px 0 calc(24p
 <p>공식 발표와 언론 보도를 바탕으로 정리한 정보 페이지입니다. 최종 정보는 각 리그·구단 공식 발표를 확인하세요.</p>
 <p><a href="../about.html" style="color:inherit">사이트 소개</a> · <a href="../privacy.html" style="color:inherit">개인정보 처리방침</a></p>
 </div></footer>
+<nav class="tabbar" aria-label="빠른 메뉴"><a href="../index.html"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>홈</a><a href="../category/issues.html"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>이슈</a><a href="../category/schedule.html"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>경기 일정</a><a href="../category/esports.html"><svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="15.5" cy="11.5" r=".9"/><circle cx="17.5" cy="13.8" r=".9"/></svg>e스포츠</a><button type="button" data-menu><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>전체 메뉴</button></nav>
 <button class="totop" aria-label="맨 위로">↑</button>
 <div class="toast" role="status"></div>
 <script>(function(){
 var on=document.querySelector('.chips .on');if(on){var c=on.parentNode,d=on.getBoundingClientRect().right-c.getBoundingClientRect().right;if(d>0)c.scrollLeft=d+24;}
 var b=document.querySelector('.burger'),dr=document.getElementById('drawer');
+var mb=document.querySelector('[data-menu]');if(mb)mb.addEventListener('click',function(){b.click()});
 function setMenu(o){document.body.classList.toggle('menu',o);if(b)b.setAttribute('aria-expanded',o);if(o&&dr)dr.querySelector('.x').focus()}
 if(b)b.onclick=function(){setMenu(true)};
 document.querySelectorAll('[data-close]').forEach(function(e){e.onclick=function(){setMenu(false)}});
@@ -379,6 +403,8 @@ document.querySelectorAll('.tabs').forEach(function(tb){
 });
 var today=new Date();today.setHours(0,0,0,0);
 var age=function(d){return Math.round((today-new Date(d+'T00:00:00'))/864e5)};
+document.querySelectorAll('[data-ago]').forEach(function(e){var a=age(e.getAttribute('data-ago'));if(a<0||isNaN(a))return;e.title=e.getAttribute('data-ago');e.textContent=a==0?'오늘':a==1?'어제':a<7?a+'일 전':e.textContent});
+document.querySelectorAll('[data-since]').forEach(function(e){var a=age(e.getAttribute('data-since'));if(a>=0)e.textContent='첫 작성 후 '+(a+1)+'일째'});
 document.querySelectorAll('[data-pub]').forEach(function(e){var a=age(e.getAttribute('data-pub')),u=e.getAttribute('data-up');
  if(a>=0&&a<=1){e.textContent='NEW';e.hidden=false;e.setAttribute('aria-label','새로 올라옴')}
  else if(u&&age(u)>=0&&age(u)<=1){e.textContent='UP';e.className+=' up';e.hidden=false;e.setAttribute('aria-label','최근 업데이트')}});
@@ -415,10 +441,13 @@ if(api&&/^https?:/.test(location.protocol)){
    });
   }
  }
- var vs=document.querySelectorAll('[data-vs]');
- if(vs.length){var ss=[];vs.forEach(function(e){var k=e.getAttribute('data-vs');if(ss.indexOf(k)<0)ss.push(k)});
+ var vs=document.querySelectorAll('[data-vs]'),pp=document.querySelectorAll('[data-pop]');
+ if(vs.length||pp.length){var ss=[];vs.forEach(function(e){var k=e.getAttribute('data-vs');if(ss.indexOf(k)<0)ss.push(k)});pp.forEach(function(e){var k=e.getAttribute('data-pop');if(ss.indexOf(k)<0)ss.push(k)});
   fetch(api+'/api/views?slugs='+ss.join(',')).then(function(r){return r.json()}).then(function(d){var v=d.views||{};
-   vs.forEach(function(e){var c=v[e.getAttribute('data-vs')];if(c){e.textContent=' · 조회 '+num(c);e.hidden=false}})}).catch(function(){});}
+   vs.forEach(function(e){var c=v[e.getAttribute('data-vs')];if(c){e.textContent=' · 조회 '+num(c);e.hidden=false}});
+   if(pp.length){var arr=[].slice.call(pp).filter(function(e){return v[e.getAttribute('data-pop')]>0}).sort(function(a,b){return v[b.getAttribute('data-pop')]-v[a.getAttribute('data-pop')]}).slice(0,3);
+    if(arr.length){var box=arr[0].parentNode;arr.forEach(function(e,i){e.querySelector('b').textContent=i+1;e.querySelector('small').textContent='조회 '+num(v[e.getAttribute('data-pop')]);e.hidden=false;box.insertBefore(e,box.children[i])});box.closest('.popsec').hidden=false}}
+  }).catch(function(){});}
 }
 var s=document.querySelector('[data-share]'),toast=document.querySelector('.toast');
 function msg(m){if(!toast)return;toast.textContent=m;toast.classList.add('show');setTimeout(function(){toast.classList.remove('show')},1800)}

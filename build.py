@@ -200,6 +200,28 @@ article .hero{width:100%;height:auto;aspect-ratio:1200/630;border-radius:12px;ma
 .actions button,.actions a{flex:1;min-height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:15px;font-weight:700;color:var(--main);display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
 .actions .pri{background:var(--main);color:#fff;border-color:var(--main)}
 .related{margin-top:36px}
+/* 섹션 머리·많이 본 글·하단 탭 */
+.sh2{display:flex;align-items:baseline;gap:8px;margin-bottom:2px}
+.sh2 .no{font-size:15px;font-weight:800;color:var(--accent);letter-spacing:.3px}
+.sh2 .no.new{font-size:13px}
+.sh2 h2{font-size:19px;color:var(--main);flex:1}
+.sh2 a{font-size:14px;color:var(--sub);text-decoration:none;min-height:36px;display:flex;align-items:center}
+.shs{font-size:13px;color:#8a8f98;margin:0 0 10px}
+.fx{display:block;font-size:13px;color:#5b616b;margin-bottom:4px}
+.pop{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pr{display:flex;align-items:center;gap:12px;padding:13px 14px;text-decoration:none;border-top:1px solid var(--line);min-height:52px}
+.pr:first-child{border-top:0}
+.pr b{font-size:17px;color:var(--accent);width:18px;text-align:center}
+.pr span{flex:1;font-size:15px;font-weight:600;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pr small{font-size:12px;color:#8a8f98;white-space:nowrap}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);backdrop-filter:blur(8px)}
+.tabbar a,.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;font-size:11px;font-weight:600;color:#6b7079;text-decoration:none;background:none;border:0;font-family:inherit;cursor:pointer}
+.tabbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbar .on{color:var(--main)}
+.tabbar .on svg{stroke-width:2.3}
+body.hastab{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
+body.hastab .totop{bottom:calc(72px + env(safe-area-inset-bottom))}
+@media(min-width:900px){.tabbar{display:none}body.hastab{padding-bottom:0}body.hastab .totop{bottom:32px}}
 /* NEW·UP 표시 */
 .nb{display:inline-block;vertical-align:middle;font-size:11px;font-weight:800;line-height:1;letter-spacing:.4px;padding:5px 7px;border-radius:6px;background:var(--accent);color:#fff;margin-right:6px}
 .nb.up{background:#1a5fd0}
@@ -336,6 +358,7 @@ JS = """
 (function(){
 var on=document.querySelector('.chips .on');if(on){var c=on.parentNode,d=on.getBoundingClientRect().right-c.getBoundingClientRect().right;if(d>0)c.scrollLeft=d+24;}
 var b=document.querySelector('.burger'),dr=document.getElementById('drawer');
+var mb=document.querySelector('[data-menu]');if(mb)mb.addEventListener('click',function(){b.click()});
 function setMenu(o){document.body.classList.toggle('menu',o);if(b)b.setAttribute('aria-expanded',o);if(o&&dr)dr.querySelector('.x').focus()}
 if(b)b.onclick=function(){setMenu(true)};
 document.querySelectorAll('[data-close]').forEach(function(e){e.onclick=function(){setMenu(false)}});
@@ -352,6 +375,8 @@ document.querySelectorAll('.tabs').forEach(function(tb){
 });
 var today=new Date();today.setHours(0,0,0,0);
 var age=function(d){return Math.round((today-new Date(d+'T00:00:00'))/864e5)};
+document.querySelectorAll('[data-ago]').forEach(function(e){var a=age(e.getAttribute('data-ago'));if(a<0||isNaN(a))return;e.title=e.getAttribute('data-ago');e.textContent=a==0?'오늘':a==1?'어제':a<7?a+'일 전':e.textContent});
+document.querySelectorAll('[data-since]').forEach(function(e){var a=age(e.getAttribute('data-since'));if(a>=0)e.textContent='첫 작성 후 '+(a+1)+'일째'});
 document.querySelectorAll('[data-pub]').forEach(function(e){var a=age(e.getAttribute('data-pub')),u=e.getAttribute('data-up');
  if(a>=0&&a<=1){e.textContent='NEW';e.hidden=false;e.setAttribute('aria-label','새로 올라옴')}
  else if(u&&age(u)>=0&&age(u)<=1){e.textContent='UP';e.className+=' up';e.hidden=false;e.setAttribute('aria-label','최근 업데이트')}});
@@ -388,10 +413,13 @@ if(api&&/^https?:/.test(location.protocol)){
    });
   }
  }
- var vs=document.querySelectorAll('[data-vs]');
- if(vs.length){var ss=[];vs.forEach(function(e){var k=e.getAttribute('data-vs');if(ss.indexOf(k)<0)ss.push(k)});
+ var vs=document.querySelectorAll('[data-vs]'),pp=document.querySelectorAll('[data-pop]');
+ if(vs.length||pp.length){var ss=[];vs.forEach(function(e){var k=e.getAttribute('data-vs');if(ss.indexOf(k)<0)ss.push(k)});pp.forEach(function(e){var k=e.getAttribute('data-pop');if(ss.indexOf(k)<0)ss.push(k)});
   fetch(api+'/api/views?slugs='+ss.join(',')).then(function(r){return r.json()}).then(function(d){var v=d.views||{};
-   vs.forEach(function(e){var c=v[e.getAttribute('data-vs')];if(c){e.textContent=' · 조회 '+num(c);e.hidden=false}})}).catch(function(){});}
+   vs.forEach(function(e){var c=v[e.getAttribute('data-vs')];if(c){e.textContent=' · 조회 '+num(c);e.hidden=false}});
+   if(pp.length){var arr=[].slice.call(pp).filter(function(e){return v[e.getAttribute('data-pop')]>0}).sort(function(a,b){return v[b.getAttribute('data-pop')]-v[a.getAttribute('data-pop')]}).slice(0,3);
+    if(arr.length){var box=arr[0].parentNode;arr.forEach(function(e,i){e.querySelector('b').textContent=i+1;e.querySelector('small').textContent='조회 '+num(v[e.getAttribute('data-pop')]);e.hidden=false;box.insertBefore(e,box.children[i])});box.closest('.popsec').hidden=false}}
+  }).catch(function(){});}
 }
 var s=document.querySelector('[data-share]'),toast=document.querySelector('.toast');
 function msg(m){if(!toast)return;toast.textContent=m;toast.classList.add('show');setTimeout(function(){toast.classList.remove('show')},1800)}
@@ -405,6 +433,9 @@ if(s)s.onclick=function(){var d={title:document.title,url:location.href};
 
 def page(title, desc, path, body, cat=None, og_image=None, jsonld=None, ptype="website"):
     r = "../" if "/" in path else ""   # 상대경로(로컬 미리보기·하위 주소 모두 대응)
+    on = ' class="on" aria-current="page"'
+    t_home = on if cat is None and path == "" else ""
+    t_iss, t_sch, t_esp = (on if cat == k else "" for k in ("issues", "schedule", "esports"))
     url = f"{SITE_URL}/{path}".rstrip("/") + ("/" if path == "" else "")
     navs = [("issues", "스포츠 이슈", "#e63946", COUNTS.get("_issues", 0)),
             ("schedule", "경기 일정", "#5b3c9e", COUNTS.get("_games", 0))] + \
@@ -446,7 +477,7 @@ def page(title, desc, path, body, cat=None, og_image=None, jsonld=None, ptype="w
 <style>{CSS.strip()}</style>
 {ld}
 </head>
-<body{f' data-api="{esc(API_URL)}"' if API_URL else ""}>
+<body class="hastab"{f' data-api="{esc(API_URL)}"' if API_URL else ""}>
 <header><div class="wrap in"><div class="top"><button class="burger" type="button" aria-label="카테고리 메뉴 열기" aria-controls="drawer" aria-expanded="false"><i></i><i></i><i></i></button><a class="logo" href="{r}index.html"><img src="{r}favicon-32.png" alt="" width="24" height="24">스포츠 <span>한눈정리</span></a></div>
 <nav class="chips" aria-label="카테고리">{chips}</nav></div></header>
 <div class="dim" data-close></div>
@@ -465,6 +496,7 @@ def page(title, desc, path, body, cat=None, og_image=None, jsonld=None, ptype="w
 <p>공식 발표와 언론 보도를 바탕으로 정리한 정보 페이지입니다. 최종 정보는 각 리그·구단 공식 발표를 확인하세요.</p>
 <p><a href="{r}about.html" style="color:inherit">사이트 소개</a> · <a href="{r}privacy.html" style="color:inherit">개인정보 처리방침</a></p>
 </div></footer>
+<nav class="tabbar" aria-label="빠른 메뉴"><a href="{r}index.html"{t_home}><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>홈</a><a href="{r}category/issues.html"{t_iss}><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>이슈</a><a href="{r}category/schedule.html"{t_sch}><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>경기 일정</a><a href="{r}category/esports.html"{t_esp}><svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="15.5" cy="11.5" r=".9"/><circle cx="17.5" cy="13.8" r=".9"/></svg>e스포츠</a><button type="button" data-menu><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>전체 메뉴</button></nav>
 <button class="totop" aria-label="맨 위로">↑</button>
 <div class="toast" role="status"></div>
 <script>{JS.strip()}</script>
@@ -478,17 +510,19 @@ def card(p, r="../", tag="h3"):
     return f"""<a class="row" href="{r}p/{p['slug']}.html"><div class="tx">
 <span class="nb" data-pub="{p['date']}" data-up="{p['updated']}" hidden></span><span class="tag" style="background:{color}">{name}</span>
 <{tag}>{esc(p['title'])}</{tag}><p class="desc">{esc(p['description'])}</p>
-<span class="meta">{p['updated']} 업데이트<span class="vs" data-vs="{p['slug']}" hidden></span></span></div>
+<span class="meta"><span data-ago="{p['updated']}">{p['updated']}</span> 업데이트<span class="vs" data-vs="{p['slug']}" hidden></span></span></div>
 <img src="{r}images/{p['slug']}.png" alt="" loading="lazy" width="1200" height="630"></a>"""
 
 
 def feat(p, r=""):
     name, color = CATEGORIES[p["category"]]
+    ups = max(len(p.get("history") or []) - 1, 0)
+    extra = f'<span class="fx"><span data-since="{p["date"]}">{p["date"]} 첫 작성</span>{f" · 업데이트 {ups}회" if ups else ""}</span>'
     return f"""<a class="feat" href="{r}p/{p['slug']}.html">
 <img src="{r}images/{p['slug']}.png" alt="{esc(p['title'])}" width="1200" height="630" fetchpriority="high">
 <div><span><span class="nb" data-pub="{p['date']}" data-up="{p['updated']}" hidden></span><span class="tag" style="background:{color}">{name}</span></span>
 <h2>{esc(p['title'])}</h2><p class="desc">{esc(p['description'])}</p>
-<span class="meta">{p['updated']} 업데이트<span class="vs" data-vs="{p['slug']}" hidden></span></span></div></a>"""
+{extra}<span class="meta"><span data-ago="{p['updated']}">{p['updated']}</span> 업데이트<span class="vs" data-vs="{p['slug']}" hidden></span></span></div></a>"""
 
 
 WD = "월화수목금토일"
@@ -715,16 +749,25 @@ def build(src=None, out=None, data=None):
     # 메인
     intro = f'<div class="intro"><h1>{SITE_NAME}</h1><p>{SITE_DESC}</p></div>'
     home_secs = ""
+    if posts:
+        home_secs += ('<section class="sec"><div class="sh2"><span class="no new">NEW</span><h2>새로 올라온 정리 글</h2></div>'
+                      '<p class="shs">가장 최근에 작성·업데이트한 글이에요</p>' + feat(posts[0]) + '</section>')
     if issues:
-        home_secs += ('<section class="sec"><div class="sh"><h2>🔥 오늘의 스포츠 이슈</h2><a href="category/issues.html">전체 보기 ›</a></div>'
+        home_secs += ('<section class="sec"><div class="sh2"><span class="no">01</span><h2>오늘의 스포츠 이슈</h2><a href="category/issues.html">전체 ›</a></div>'
+                      '<p class="shs">최근 보도된 소식을 짧게 정리했어요 · 카드를 누르면 자세히</p>'
                       + "".join(issue_html(i, "", "h3") for i in issues[:3]) + "</section>")
     if games:
         nxt, _ = games_html(games[:4], today)
-        home_secs += ('<section class="sec"><div class="sh"><h2>📅 다가오는 경기</h2><a href="category/schedule.html">일정 전체 ›</a></div>'
-                      + nxt + "</section>")
+        home_secs += ('<section class="sec"><div class="sh2"><span class="no">02</span><h2>다가오는 경기</h2><a href="category/schedule.html">전체 ›</a></div>'
+                      '<p class="shs">한국시간 기준, 가까운 경기부터 보여 드려요</p>' + nxt + "</section>")
+    pop = "".join(f'<a class="pr" href="p/{p["slug"]}.html" data-pop="{p["slug"]}" hidden><b></b><span>{esc(p["title"])}</span><small></small></a>' for p in posts)
+    home_secs += ('<section class="sec popsec" hidden><div class="sh2"><span class="no">03</span><h2>많이 본 글</h2></div>'
+                  '<p class="shs">방문자들이 많이 읽은 글이에요 (중복 방문 제외)</p><div class="pop">' + pop + '</div></section>')
+    home_secs += ('<section class="sec"><div class="sh2"><span class="no">04</span><h2>전체 정리 글</h2></div>'
+                  '<p class="shs">최근 업데이트 순</p><div class="list">' + "".join(card(p, "", "h3") for p in posts[1:]) + "</div></section>")
     (out / "index.html").write_text(
         page(HOME_TITLE, SITE_DESC, "",
-             intro + home_secs + '<div class="sec"><div class="sh"><h2>📝 정리 글</h2></div></div>' + (feat(posts[0]) if posts else "") + '<div class="list">' + "".join(card(p, "", "h2") for p in posts[1:]) + "</div>",
+             intro + home_secs,
              jsonld={"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME,
                      "alternateName": "스포츠한눈정리", "url": SITE_URL + "/", "description": SITE_DESC}),
         encoding="utf-8")
