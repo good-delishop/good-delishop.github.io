@@ -6,7 +6,7 @@ content/posts/*.html (글 원고) → 사이트 전체(메인·카테고리·글
 import html
 import json
 import re
-from datetime import datetime
+from datetime import datetime, date, timedelta
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -200,6 +200,36 @@ article .hero{width:100%;height:auto;aspect-ratio:1200/630;border-radius:12px;ma
 .actions button,.actions a{flex:1;min-height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:15px;font-weight:700;color:var(--main);display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
 .actions .pri{background:var(--main);color:#fff;border-color:var(--main)}
 .related{margin-top:36px}
+/* 검색 */
+header .wrap{position:relative}
+.sbtn{position:absolute;top:0;right:max(4px,env(safe-area-inset-right));width:48px;height:var(--hd);display:flex;align-items:center;justify-content:center;color:var(--main)}
+.sbtn svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round}
+@media(min-width:720px){.sbtn{position:static;flex-shrink:0;margin-left:auto;margin-right:-10px}}
+.sbox{position:sticky;top:calc(var(--hd) + 1px);z-index:5;background:#fff;padding:6px 0 10px}
+.sbox form{display:flex;align-items:center;gap:8px;border:2px solid var(--main);border-radius:14px;padding:0 6px 0 14px}
+.sbox input{flex:1;min-width:0;border:0;outline:0;font-size:17px;height:50px;background:none;font-family:inherit;color:var(--main)}
+.sbox input::-webkit-search-cancel-button{display:none}
+.sbox .clr{width:40px;height:40px;border:0;background:none;font-size:20px;color:#8a8f98;cursor:pointer}
+.skw{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.skw button{border:1px solid var(--line);background:#fff;border-radius:18px;padding:0 14px;min-height:36px;font-size:14px;color:#3c4043;cursor:pointer;font-family:inherit}
+.hot{border:1px solid var(--line);border-radius:14px;padding:14px 14px 10px;margin:8px 0 4px}
+.hh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+.hh strong{font-size:16px;color:var(--main)}
+.hh small{font-size:12px;color:#8a8f98;white-space:nowrap}
+.hot ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
+.hot li button{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;border:0;border-bottom:1px solid #f1f2f4;background:none;font-size:15px;font-weight:600;color:#2b2f36;text-align:left;cursor:pointer;font-family:inherit;padding:0}
+.hot li b{width:24px;color:var(--accent);font-size:15px;text-align:center;flex-shrink:0}
+.hot li:nth-child(n+4) b{color:#8a8f98}
+.hn{font-size:12px;color:#8a8f98;margin-top:8px}
+.skl{font-size:13px;font-weight:700;color:#8a8f98;margin:16px 0 0}
+.sres h2{font-size:16px;margin:18px 0 4px;color:var(--main)}
+.sres h2 small{color:#8a8f98;font-weight:500;margin-left:4px}
+.sr{display:block;text-decoration:none;padding:13px 0;border-bottom:1px solid var(--line)}
+.sr b{display:block;font-size:16px;line-height:1.45;color:var(--main)}
+.sr span{display:block;font-size:14px;color:#5b616b;line-height:1.55;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sr small{display:block;font-size:12px;color:#8a8f98;margin-top:4px}
+.sr mark{background:#fff0b3;color:inherit;border-radius:3px}
+.snone{padding:30px 0;text-align:center;color:#8a8f98;font-size:15px;line-height:1.7}
 /* 섹션 머리·많이 본 글·하단 탭 */
 .sh2{display:flex;align-items:baseline;gap:8px;margin-bottom:2px}
 .sh2 .no{font-size:15px;font-weight:800;color:var(--accent);letter-spacing:.3px}
@@ -355,6 +385,38 @@ footer{background:var(--bg);color:#8a8f98;font-size:13px;padding:24px 0 calc(24p
 }
 """
 
+SEARCH_JS = r"""
+(function(){var q=document.getElementById('q'),res=document.getElementById('sres'),skw=document.getElementById('skw'),clr=document.querySelector('.sbox .clr'),data=null;
+function n(s){return (s||'').toLowerCase().replace(/[\s·\-_.,()'"‘’“”…]/g,'')}
+function esc(s){return (s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function hl(s,ws){var h=esc(s);ws.forEach(function(w){if(w.length<1)return;var re=new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');h=h.replace(re,function(m){return '<mark>'+m+'</mark>'})});return h}
+var WD='일월화수목금토';function kd(d){var x=new Date(d+'T00:00:00');return (x.getMonth()+1)+'월 '+x.getDate()+'일 ('+WD[x.getDay()]+')'}
+function run(){var v=q.value.trim();clr.hidden=!v;skw.hidden=!!v;
+ try{history.replaceState(null,'',v?'?q='+encodeURIComponent(v):location.pathname)}catch(e){}
+ if(!v){res.innerHTML='';return}if(!data){res.innerHTML='<p class="snone">불러오는 중…</p>';return}
+ var ws=v.split(/\s+/).filter(Boolean),nw=ws.map(n).filter(Boolean),g={p:[],i:[],g:[]};
+ data.forEach(function(e){var hay=n(e.ti+' '+e.tx+' '+e.k+' '+e.c);var ok=nw.every(function(w){return hay.indexOf(w)>=0});if(!ok)return;
+  var sc=nw.reduce(function(a,w){return a+(n(e.ti).indexOf(w)>=0?2:1)},0);g[e.t].push([sc,e])});
+ var tot=g.p.length+g.i.length+g.g.length;if(!tot){res.innerHTML='<p class="snone">‘'+esc(v)+'’에 맞는 결과가 없어요.<br>팀 이름이나 선수 이름을 짧게 입력해 보세요.</p>';return}
+ var lab={p:'정리 글',i:'스포츠 이슈',g:'경기 일정·결과'},h='';
+ ['p','i','g'].forEach(function(t){var a=g[t];if(!a.length)return;
+  a.sort(function(x,y){return y[0]-x[0]||(t=='g'?(x[1].d<y[1].d?-1:1):(x[1].d<y[1].d?1:-1))});
+  h+='<h2>'+lab[t]+'<small>'+a.length+'건</small></h2>';
+  a.slice(0,t=='p'?20:15).forEach(function(z){var e=z[1],ext=e.x?' target="_blank" rel="nofollow noopener"':'';
+   var meta=t=='p'?e.c+' · '+e.d+' 업데이트':t=='i'?e.c+' · '+kd(e.d)+(e.x?' · 원문 기사':''):e.c+' · '+kd(e.d)+(e.tm?' '+e.tm:'');
+   h+='<a class="sr" href="'+esc(e.u)+'"'+ext+'><b>'+hl(e.ti,ws)+'</b>'+(e.tx?'<span>'+hl(e.tx,ws)+'</span>':'')+'<small>'+esc(meta)+'</small></a>'})});
+ res.innerHTML=h}
+var tm;q.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(run,120)});
+q.form.addEventListener('submit',function(e){e.preventDefault();q.blur();run()});
+clr.addEventListener('click',function(){q.value='';run();q.focus()});
+skw.addEventListener('click',function(e){var b=e.target.closest('button');if(b){q.value=b.getAttribute('data-k');run()}});
+var p=new URLSearchParams(location.search).get('q');if(p)q.value=p;
+window.__initSearch=function(d){data=d;run()};
+fetch('search.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(window.__initSearch).catch(function(){if(q.value)res.innerHTML='<p class="snone">검색 데이터를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</p>'});
+if(!p)setTimeout(function(){q.focus()},50);
+})();
+"""
+
 JS = """
 (function(){
 var on=document.querySelector('.chips .on');if(on){var c=on.parentNode,d=on.getBoundingClientRect().right-c.getBoundingClientRect().right;if(d>0)c.scrollLeft=d+24;}
@@ -432,7 +494,7 @@ if(s)s.onclick=function(){var d={title:document.title,url:location.href};
 """
 
 
-def page(title, desc, path, body, cat=None, og_image=None, jsonld=None, ptype="website"):
+def page(title, desc, path, body, cat=None, og_image=None, jsonld=None, ptype="website", noindex=False):
     r = "../" if "/" in path else ""   # 상대경로(로컬 미리보기·하위 주소 모두 대응)
     on = ' class="on" aria-current="page"'
     t_home = on if cat is None and path == "" else ""
@@ -467,7 +529,7 @@ def page(title, desc, path, body, cat=None, og_image=None, jsonld=None, ptype="w
 <link rel="manifest" href="{r}site.webmanifest">
 <meta name="apple-mobile-web-app-title" content="{SITE_NAME}">
 <meta name="format-detection" content="telephone=no">
-<link rel="canonical" href="{url}">
+<link rel="canonical" href="{url}">{'<meta name="robots" content="noindex,follow">' if noindex else ""}
 <link rel="alternate" type="application/rss+xml" title="{SITE_NAME}" href="{SITE_URL}/rss.xml">
 <meta property="og:type" content="{ptype}">
 <meta property="og:site_name" content="{SITE_NAME}">
@@ -480,7 +542,7 @@ def page(title, desc, path, body, cat=None, og_image=None, jsonld=None, ptype="w
 </head>
 <body class="hastab"{f' data-api="{esc(API_URL)}"' if API_URL else ""}>
 <header><div class="wrap in"><div class="top"><button class="burger" type="button" aria-label="카테고리 메뉴 열기" aria-controls="drawer" aria-expanded="false"><i></i><i></i><i></i></button><a class="logo" href="{r}index.html"><img src="{r}favicon-32.png" alt="" width="24" height="24">스포츠 <span>한눈정리</span></a></div>
-<nav class="chips" aria-label="카테고리">{chips}</nav></div></header>
+<nav class="chips" aria-label="카테고리">{chips}</nav><a class="sbtn{' on' if cat == 'search' else ''}" href="{r}search.html" aria-label="검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg></a></div></header>
 <div class="dim" data-close></div>
 <nav class="drawer" id="drawer" aria-label="전체 메뉴">
 <div class="dh"><a class="logo" href="{r}index.html">스포츠 <span>한눈정리</span></a><button class="x" type="button" aria-label="메뉴 닫기" data-close>✕</button></div>
@@ -892,6 +954,70 @@ def build(src=None, out=None, data=None):
     privacy, _ = enhance(privacy)
     (out / "privacy.html").write_text(
         page(f"개인정보 처리방침 | {SITE_NAME}", f"{SITE_NAME}의 조회수·익명 댓글 개인정보 처리방침입니다.", "privacy.html", privacy),
+        encoding="utf-8")
+
+    # 검색 (search.json + search.html)
+    def kw(p):
+        k = p.get("keywords") or ""
+        return ", ".join(k) if isinstance(k, list) else k
+    sidx = []
+    for p in posts:
+        sidx.append({"t": "p", "ti": p["title"], "tx": p["description"], "k": kw(p) + " " + CATEGORIES[p["category"]][0],
+                     "u": f"p/{p['slug']}.html", "d": p["updated"], "c": CATEGORIES[p["category"]][0]})
+    for it in issues:
+        u = f"p/{it['related']}.html" if it.get("related") else it.get("url", "")
+        sidx.append({"t": "i", "ti": it["title"], "tx": it["summary"], "k": SPORTS.get(it.get("sport", "etc"), SPORTS["etc"])[0] + " " + it.get("source", "") + " " + " ".join(it.get("kw") or []),
+                     "u": u, "x": 0 if it.get("related") else 1, "d": it["date"], "c": SPORTS.get(it.get("sport", "etc"), SPORTS["etc"])[0]})
+    for g in games:
+        if g["date"] < (date.fromisoformat(today) - timedelta(days=7)).isoformat():
+            continue
+        sidx.append({"t": "g", "ti": g["match"] + (f" ({g['result']})" if g.get("result") else ""),
+                     "tx": " · ".join(x for x in (g.get("comp", ""), g.get("venue", "")) if x),
+                     "k": SPORTS.get(g.get("sport", "etc"), SPORTS["etc"])[0], "u": "category/schedule.html",
+                     "d": g["date"], "tm": g.get("time", ""), "c": SPORTS.get(g.get("sport", "etc"), SPORTS["etc"])[0]})
+    # 오늘의 이슈 키워드: 최근 이슈의 kw(가까운 날일수록 가중치) + 최근 업데이트 글 키워드
+    t0 = datetime.fromisoformat(today)
+    def ago(d):
+        return (t0 - datetime.fromisoformat(d)).days
+    score, first = {}, {}
+    for win in (7, 30, 3650):
+        score.clear()
+        for i, it in enumerate(issues):
+            a = ago(it["date"])
+            if 0 <= a <= win:
+                w = 4 if a <= 1 else 2 if a <= 3 else 1
+                for k in it.get("kw") or []:
+                    score[k] = score.get(k, 0) + w; first.setdefault(k, i)
+        for p in posts:
+            if 0 <= ago(p["updated"]) <= win:
+                for k in kw(p).split(",")[:2]:
+                    k = k.strip()
+                    if k:
+                        score[k] = score.get(k, 0) + 1; first.setdefault(k, 999)
+        if len(score) >= 8:
+            break
+    hot = sorted(score, key=lambda k: (-score[k], first.get(k, 999)))[:10]
+    (out / "search.json").write_text(json.dumps(sidx, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    sugg = []
+    for p in posts:
+        for k in kw(p).split(","):
+            k = k.strip()
+            if k and k not in sugg and len(k) <= 12:
+                sugg.append(k); break
+    for k in ["FA", "LCK", "아시안컵", "농구영신", "V리그", "손흥민", "T1"]:
+        if k not in sugg:
+            sugg.append(k)
+    sbody = ('<div class="sbox"><form role="search" action="search.html"><input type="search" name="q" id="q" placeholder="팀·선수·대회 이름으로 찾기" '
+             'aria-label="검색어" autocomplete="off" enterkeyhint="search"><button type="button" class="clr" aria-label="검색어 지우기" hidden>✕</button></form></div>'
+             '<div id="skw">'
+             + (f'<div class="hot"><div class="hh"><strong>🔥 오늘의 이슈 키워드</strong><small>{kdate(today)} 업데이트</small></div><ol>'
+                + "".join(f'<li><button type="button" data-k="{esc(k)}"><b>{n}</b>{esc(k)}</button></li>' for n, k in enumerate(hot, 1)) + '</ol>'
+                '<p class="hn">최근 이슈와 새 글을 바탕으로 사이트가 업데이트될 때마다 바뀌어요.</p></div>' if hot else "")
+             + '<p class="skl">추천 검색어</p><div class="skw">' + "".join(f'<button type="button" data-k="{esc(k)}">{esc(k)}</button>' for k in sugg[:8]) + '</div></div>'
+             '<div class="sres" id="sres" aria-live="polite"></div>'
+             '<script>' + SEARCH_JS + '</script>')
+    (out / "search.html").write_text(
+        page(f"검색 | {SITE_NAME}", f"{SITE_NAME}의 정리 글·스포츠 이슈·경기 일정을 검색합니다.", "search.html", sbody, cat="search", noindex=True),
         encoding="utf-8")
 
     # sitemap / rss / robots
