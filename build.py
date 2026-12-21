@@ -12,7 +12,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 # ───────── 사이트 설정 (여기만 바꾸면 전체 반영) ─────────
-SITE_URL = "https://good-delishop.github.io"   # 실제 주소로 교체
+SITE_URL = "https://sportshannun.com"   # 사이트 주소 (2026-12-21 개인 도메인으로 변경)
 SITE_NAME = "스포츠 한눈정리"
 SITE_DESC = "오늘의 스포츠 이슈부터 종목별 경기 일정, 이적·FA 계약 현황까지. 축구·야구·농구·배구와 e스포츠(LCK) 소식을 매일 한눈에 정리합니다."
 HOME_TITLE = "스포츠 한눈정리 - 오늘의 스포츠 이슈·경기 일정·이적 소식"

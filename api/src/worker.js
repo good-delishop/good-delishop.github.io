@@ -2,7 +2,7 @@
 // 원본 IP는 저장하지 않는다: 중복 확인용 암호화 값(iphash)과 화면 표시용 앞자리(ip_masked)만 저장.
 
 const SITE = "https://good-delishop.github.io";
-const ALLOWED_ORIGINS = [SITE];
+const ALLOWED_ORIGINS = [SITE, "https://sportshannun.com", "https://www.sportshannun.com", "https://good-delishop.github.io"];
 const SLUG_RE = /^[a-z0-9-]{1,80}$/;
 const NICK_MAX = 12;
 const BODY_MIN = 2;
