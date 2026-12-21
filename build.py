@@ -782,7 +782,7 @@ def build(src=None, out=None, data=None):
 <h2>운영 기록</h2>
 </div>
 <ul class="log">{log_html}</ul>
-<p class="meta" style="margin-top:16px">지난 이슈는 <a href="category/issues.html">스포츠 이슈</a>에서 월별로 볼 수 있습니다. 문의·정정 요청은 <a href="https://github.com/good-delishop/good-delishop.github.io/issues" rel="nofollow noopener" target="_blank">문의 게시판</a>을 이용해 주세요.</p>
+<p class="meta" style="margin-top:16px">지난 이슈는 <a href="category/issues.html">스포츠 이슈</a>에서 월별로 볼 수 있습니다. 문의·정정 요청은 이메일 myoung8049 [at] gmail.com ([at]을 @로 바꿔 보내 주세요)으로 보내 주세요.</p>
 </article>"""
     about, _ = enhance(about)
     (out / "about.html").write_text(
@@ -813,7 +813,7 @@ def build(src=None, out=None, data=None):
 <li>댓글 내용에 대한 책임은 작성자에게 있습니다.</li>
 </ul>
 <h2>4. 삭제 요청 및 문의</h2>
-<p>본인이 쓴 댓글의 삭제나 개인정보 관련 문의는 <a href="https://github.com/good-delishop/good-delishop.github.io/issues" rel="nofollow noopener" target="_blank">사이트 문의 게시판</a>에 글 주소와 댓글 작성 시각을 남겨 주세요. 확인 후 지체 없이 처리합니다.</p>
+<p>본인이 쓴 댓글의 삭제나 개인정보 관련 문의는 이메일 <strong>myoung8049 [at] gmail.com</strong> ([at]을 @로 바꿔 보내 주세요)로 글 주소와 댓글 작성 시각을 함께 보내 주세요. 확인 후 지체 없이 처리합니다.</p>
 <h2>5. 방침 변경</h2>
 <p>내용이 바뀌면 이 페이지에 시행일과 함께 알립니다.</p>
 </div></article>"""
