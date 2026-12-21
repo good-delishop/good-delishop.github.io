@@ -22,7 +22,7 @@ CAT_SEO = {         # 카테고리 페이지 검색용 제목·설명
     "basket-volley": ("농구·배구 소식 정리 - KBL·V-리그 순위와 일정", "프로농구 KBL과 프로배구 V-리그 순위, 일정, 주요 소식을 한눈에 정리합니다."),
     "esports": ("e스포츠 소식 정리 - LCK 일정·로스터·순위", "LCK 일정, 팀별 로스터, 순위와 국제대회 결과 등 e스포츠 소식을 한눈에 정리합니다."),
 }
-NAVER_VERIFY = "8ac5b70d9f7ae8b140f23914d4a1119de3b208ac"
+NAVER_VERIFY = ["3ff8b90195df2abaaee8038f89f2a0743b3accb4", "8ac5b70d9f7ae8b140f23914d4a1119de3b208ac"]   # 네이버 소유확인 (sportshannun.com, 옛 github.io 주소)
 SITE_START = "2026-12-21"   # 사이트 개설일 (사이트 소개·푸터에 표시)
 API_URL = "https://sports-site-api.good-delishop.workers.dev"   # 조회수·댓글 서버(Cloudflare Worker) 주소. 비우면 조회수·댓글 기능을 숨김
 CATEGORIES = {      # id: (이름, 대표색)
@@ -508,7 +508,7 @@ def page(title, desc, path, body, cat=None, og_image=None, jsonld=None, ptype="w
     menu = "".join(
         f'<a class="m{" on" if cid == cat else ""}" href="{r}category/{cid}.html"><span><i class="dot" style="background:{c}"></i>{n}</span><small>{cnt}</small></a>'
         for cid, n, c, cnt in navs)
-    verify = f'<meta name="naver-site-verification" content="{esc(NAVER_VERIFY)}">' if NAVER_VERIFY else ""
+    verify = "".join(f'<meta name="naver-site-verification" content="{esc(v)}">' for v in NAVER_VERIFY)
     og_image = og_image or "images/og-default.png"
     og = (f'<meta property="og:image" content="{SITE_URL}/{og_image}">'
           '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
