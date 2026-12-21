@@ -23,7 +23,7 @@ CAT_SEO = {         # 카테고리 페이지 검색용 제목·설명
 }
 NAVER_VERIFY = "8ac5b70d9f7ae8b140f23914d4a1119de3b208ac"
 SITE_START = "2026-12-21"   # 사이트 개설일 (사이트 소개·푸터에 표시)
-API_URL = ""   # 조회수·댓글 서버(Cloudflare Worker) 주소. 비우면 조회수·댓글 기능을 숨김   # 서치어드바이저 소유확인 값 (받으면 입력)
+API_URL = "https://sports-site-api.good-delishop.workers.dev"   # 조회수·댓글 서버(Cloudflare Worker) 주소. 비우면 조회수·댓글 기능을 숨김   # 서치어드바이저 소유확인 값 (받으면 입력)
 CATEGORIES = {      # id: (이름, 대표색)
     "soccer": ("축구", "#1b7a43"),
     "baseball": ("야구", "#1f4e9c"),

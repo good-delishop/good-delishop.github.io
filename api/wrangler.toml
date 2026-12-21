@@ -2,11 +2,12 @@ name = "sports-site-api"
 main = "src/worker.js"
 compatibility_date = "2026-06-01"
 workers_dev = true
+preview_urls = false
 
 [[d1_databases]]
 binding = "DB"
 database_name = "sports_site"
-database_id = "REPLACE_AFTER_CREATE"
+database_id = "edf36c21-0221-49f4-ab34-4bdf07543272"
 
 # 매일 03:00(한국시간) 오래된 댓글의 IP 암호화 값 정리
 [triggers]
