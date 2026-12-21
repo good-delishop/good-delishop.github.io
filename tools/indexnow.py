@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 HOST = "sportshannun.com"
 SITE = f"https://{HOST}"
 ENDPOINTS = ["https://searchadvisor.naver.com/indexnow", "https://api.indexnow.org/indexnow"]
-SKIP = {"search.html"}   # 검색 페이지는 noindex
+SKIP = {"search.html"}   # 검색 페이지·이슈 상세(i/)는 noindex
 
 
 def key():
@@ -32,7 +32,7 @@ def changed(since):
                          capture_output=True, text=True).stdout.split()
     urls = []
     for f in out:
-        if not f.endswith(".html") or f in SKIP or f.startswith(("content/", "_", "api/")):
+        if not f.endswith(".html") or f in SKIP or f.startswith(("content/", "_", "api/", "i/")):
             continue
         if not (ROOT / f).exists():
             continue

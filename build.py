@@ -229,6 +229,17 @@ article .hero{width:100%;height:auto;aspect-ratio:1200/630;border-radius:12px;ma
 @media(min-width:720px){.nextp{display:grid;grid-template-columns:240px 1fr;grid-template-rows:auto auto 1fr;column-gap:4px}.nextp img{grid-row:1/4;height:100%;object-fit:cover}}
 .riss a{display:block;text-decoration:none;color:inherit}
 .riss a:hover{color:#1a5fd0}
+/* 이슈 상세 */
+.idt h1{margin:10px 0 6px}
+.idt .summary p{margin:6px 0 0;font-size:16px;line-height:1.75}
+.ibtn{display:block;margin:18px 0;padding:14px 16px;border-radius:14px;background:var(--main);color:#fff;text-decoration:none}
+.ibtn small{display:block;font-size:12px;opacity:.8;margin-bottom:3px}
+.ibtn b{display:block;font-size:16px;line-height:1.45}
+.ibtn b::after{content:" ›"}
+.isrc{margin:20px 0 4px;font-size:13px}
+.isrc a{color:#8a8f98;text-decoration:none}
+.nextp.nimg{display:block}
+.nextp.nimg .nl{padding-top:14px}
 /* 검색 */
 header .wrap{position:relative}
 .sbtn{position:absolute;top:0;right:max(4px,env(safe-area-inset-right));width:48px;height:var(--hd);display:flex;align-items:center;justify-content:center;color:var(--main)}
@@ -672,17 +683,15 @@ def issue_home(it, pos):
     """이슈가 사이트 안에서 보이는 곳(정리글 없으면 이슈 목록·월별 모음의 해당 카드)."""
     if it.get("related"):
         return f'p/{it["related"]}.html'
-    if pos < 60:
-        return f'category/issues.html#{iid(it)}'
-    return f'archive/issues-{max(it["date"], SITE_START)[:7]}.html#{iid(it)}'
+    return f'i/{iid(it)}.html'
 
 
 def issue_html(it, r="../", tag="h2", show_date=True):
-    href = f'{r}p/{esc(it["related"])}.html' if it.get("related") else ""
-    rel = f'<a class="more" href="{href}">자세히 보기·댓글 ›</a>' if href else ""
-    ttl = f'<a class="go" href="{href}">{esc(it["title"])}</a>' if href else esc(it["title"])
+    href = r + issue_home(it, 0)
+    rel = f'<a class="more" href="{href}">{"자세히 보기·댓글" if it.get("related") else "자세히 보기"} ›</a>'
+    ttl = f'<a class="go" href="{href}">{esc(it["title"])}</a>'
     src = f'<a class="ext" href="{esc(it["url"])}" rel="nofollow noopener" target="_blank">원문 기사 ({esc(it.get("source", "출처"))}) ↗</a>' if it.get("url") else ""
-    return f"""<div class="iss{' link' if href else ''}" id="{iid(it)}" data-s="{esc(it.get('sport', 'etc'))}">
+    return f"""<div class="iss link" id="{iid(it)}" data-s="{esc(it.get('sport', 'etc'))}">
 <div class="hd"><span class="nb" data-pub="{esc(it['date'])}" hidden></span>{sport_tag(it.get('sport', 'etc'))}{f'<span class="meta">{kdate(it["date"])}</span>' if show_date else ""}</div>
 <{tag}>{ttl}</{tag}><p>{esc(it['summary'])}</p><div class="lk">{rel}{src}</div></div>"""
 
@@ -854,7 +863,7 @@ def build(src=None, out=None, data=None):
                 f'<li><time datetime="{esc(d)}">{d.replace("-", ".")}</time>{esc(t)}</li>' for d, t in p["history"]) + "</ol></div>"
         rit = [i for i in issues if i.get("related") == p["slug"]][:5]
         riss = ('<div class="riss"><strong>📰 이 글과 관련된 최근 이슈</strong><ul>' + "".join(
-            f'<li><a href="../category/issues.html#{iid(i)}"><time datetime="{esc(i["date"])}">{kdate(i["date"])} · {esc(i.get("source", ""))}</time>{esc(i["title"])}</a></li>' for i in rit)
+            f'<li><a href="../i/{iid(i)}.html"><time datetime="{esc(i["date"])}">{kdate(i["date"])} · {esc(i.get("source", ""))}</time>{esc(i["title"])}</a></li>' for i in rit)
             + '</ul></div>') if rit else ""
         comments = ""
         if API_URL:
@@ -948,13 +957,54 @@ def build(src=None, out=None, data=None):
     # 카테고리
     # 스포츠 이슈
     iss_body = (f'<div class="intro"><h1>스포츠 이슈</h1><p>축구·야구·농구·배구·e스포츠 주요 소식을 짧게 정리했습니다.</p></div>'
-                + (f'<p class="lead">{kdate(iss_up)} 업데이트 · 날짜는 원문 보도일 기준 · 카드를 누르면 정리글에서 자세한 내용과 댓글을 볼 수 있어요.</p>' if iss_up else "")
+                + (f'<p class="lead">{kdate(iss_up)} 업데이트 · 날짜는 원문 보도일 기준 · 카드를 누르면 자세한 내용과 관련 글을 볼 수 있어요.</p>' if iss_up else "")
                 + tabs("iss", issues[:60]) + '<div id="iss">' + issues_by_day(issues[:60])
                 + '<p class="empty" hidden>이 종목의 새 이슈를 준비 중입니다.</p></div>' + arch_links)
     (out / "category" / "issues.html").write_text(
         page(f"오늘의 스포츠 이슈 - 축구·야구·농구·배구·e스포츠 소식 | {SITE_NAME}",
              "축구, 야구, 농구, 배구, e스포츠 주요 스포츠 이슈와 소식을 매일 짧게 정리합니다.", "category/issues.html",
              iss_body, cat="issues"), encoding="utf-8")
+
+    # 이슈 상세 페이지 (i/<id>.html): 정리글이 없는 이슈도 사이트 안에서 읽고 다음 글로 이어지게. 짧은 요약이라 검색 제외(noindex)
+    CAT_OF = {"soccer": "soccer", "baseball": "baseball", "basketball": "basket-volley", "volleyball": "basket-volley", "esports": "esports"}
+    (out / "i").mkdir(parents=True, exist_ok=True)
+    for old in (out / "i").glob("*.html"):
+        old.unlink()
+    for n, it in enumerate(issues):
+        sp = it.get("sport", "etc")
+        rp = next((q for q in posts if q["slug"] == it.get("related")), None)
+        same = [x for x in issues if x is not it and x.get("sport") == sp][:4]
+        others = [x for x in issues if x is not it and x.get("sport") != sp][:4]
+        cps = [q for q in posts if q["category"] == CAT_OF.get(sp) and q is not rp]
+        cps = (cps + [q for q in posts if q not in cps and q is not rp])[:3]
+        ig = [g for g in games_all if g.get("sport") == sp and g["date"] >= today and not g.get("result")]
+        ig = sorted(ig, key=lambda g: (g["date"], g.get("time", "")))[:3]
+        li = lambda xs: "".join(
+            f'<li><a href="../{issue_home(x, 0)}"><time>{kdate(x["date"])}</time>{esc(x["title"])}</a></li>' for x in xs)
+        nxt = issues[n + 1] if n + 1 < len(issues) else (issues[0] if len(issues) > 1 else None)
+        main_btn = (f'<a class="ibtn" href="../p/{rp["slug"]}.html"><small>📖 이 이슈를 자세히 정리한 글</small><b>{esc(rp["title"])}</b></a>' if rp else "")
+        gsec = ""
+        if ig:
+            gh, _ = games_html(ig, today)
+            gsec = ('<section class="pgm"><div class="sh2"><h2>📅 관련 다가오는 경기</h2><a href="../category/schedule.html">전체 일정 ›</a></div>' + gh + '</section>')
+        body = f"""<div class="rp" aria-hidden="true"><i></i></div><article class="idt">
+<p class="crumb"><a href="../index.html">홈</a> › <a href="../category/issues.html">스포츠 이슈</a></p>
+<span class="nb" data-pub="{esc(it['date'])}" hidden></span>{sport_tag(sp)}
+<h1>{esc(it['title'])}</h1>
+<p class="meta">{kdate(it['date'])} 보도 · {esc(it.get('source', ''))} 기사 바탕으로 직접 요약</p>
+<div class="summary"><strong>📌 이슈 요약</strong><p>{esc(it['summary'])}</p></div>
+{main_btn}
+{gsec}
+{f'<div class="riss"><strong>🔗 같은 종목 최근 이슈</strong><ul>{li(same)}</ul></div>' if same else ''}
+<section class="related"><h2>함께 보면 좋은 글</h2><div class="list">{"".join(card(q) for q in cps)}</div></section>
+{f'<div class="riss"><strong>📰 다른 종목 최근 이슈</strong><ul>{li(others)}</ul></div>' if others else ''}
+<div class="isrc">{f'<a href="{esc(it["url"])}" rel="nofollow noopener" target="_blank">원문 기사 보기 ({esc(it.get("source", "출처"))}) ↗</a>' if it.get("url") else ''}</div>
+{f'<a class="nextp nimg" href="../{issue_home(nxt, 0)}"><span class="nl">다음 이슈 ›</span><b>{esc(nxt["title"])}</b><small>{kdate(nxt["date"])} · {esc(nxt["summary"][:60])}…</small></a>' if nxt else ''}
+<div class="actions"><button class="pri" type="button" data-share>공유하기</button><a href="../category/issues.html">이슈 전체 보기</a></div>
+</article>"""
+        (out / "i" / f"{iid(it)}.html").write_text(
+            page(f"{it['title']} | {SITE_NAME}", it["summary"][:80], f"i/{iid(it)}.html", body, cat="issues", noindex=True),
+            encoding="utf-8")
 
     for cid, (name, _) in CATEGORIES.items():
         items = [p for p in posts if p["category"] == cid]
