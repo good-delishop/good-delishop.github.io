@@ -133,6 +133,7 @@ body.menu{overflow:hidden}
 .drawer a.m small{font-size:13px;color:#8a8f98;font-weight:500}
 .drawer .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:10px}
 .drawer .ft{margin-top:auto;padding:20px;font-size:12px;color:#8a8f98}
+.drawer .ft a{color:#8a8f98;display:inline-block;padding:6px 0}
 .logo{font-weight:800;font-size:19px;text-decoration:none;color:var(--main);padding:8px 0}
 .logo span{color:var(--accent)}
 .logo{display:flex;align-items:center;gap:7px}
@@ -440,9 +441,7 @@ def page(title, desc, path, body, cat=None, og_image=None, jsonld=None, ptype="w
 <p class="lbl">메뉴</p>
 <a class="m{" on" if cat is None and path == "" else ""}" href="{r}index.html"><span>홈 (전체 글)</span><small>{COUNTS.get("_posts", 0)}</small></a>
 {menu}
-<p class="lbl">사이트</p>
-<a class="m" href="{r}about.html"><span>사이트 소개·운영 기록</span></a>
-<p class="ft">{SITE_NAME} · 관리자 good-delishop<br>{SITE_START.replace("-", ".")} 개설 · 매일 업데이트</p>
+<p class="ft">{SITE_NAME} · 관리자 good-delishop<br>{SITE_START.replace("-", ".")} 개설 · 매일 업데이트<br><a href="{r}about.html">사이트 소개</a> · <a href="{r}privacy.html">개인정보 처리방침</a></p>
 </nav>
 <main><div class="wrap">
 {body}
