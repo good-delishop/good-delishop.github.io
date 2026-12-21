@@ -194,7 +194,18 @@ footer{background:var(--bg);color:#8a8f98;font-size:13px;padding:24px 0 calc(24p
 .iss h2,.iss h3{font-size:17px;line-height:1.45;margin:2px 0 6px}
 .iss p{font-size:15px;color:#3c4043;line-height:1.7}
 .iss .lk{display:flex;gap:14px;margin-top:8px;font-size:14px}
-.iss .lk a{color:#1a5fd0;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.iss .lk a{color:#1a5fd0;text-decoration:none;min-height:36px;display:inline-flex;align-items:center;position:relative;z-index:1}
+.iss .lk{flex-wrap:wrap;align-items:center}
+.iss .lk a.more{background:#eef3fd;border-radius:18px;padding:0 14px;font-weight:700}
+.iss.link{position:relative;margin:0 -10px;padding:16px 10px;border-radius:12px;transition:background .15s}
+.iss.link:active,.iss.link:hover{background:#f6f7f9}
+.iss a.go{color:inherit;text-decoration:none}
+.iss a.go::after{content:"";position:absolute;inset:0}
+.riss{margin-top:22px;padding:16px;border:1px solid var(--line);border-radius:12px}
+.riss strong{display:block;font-size:15px;margin-bottom:6px}
+.riss li{list-style:none;padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.55}
+.riss li:first-child{border-top:0}
+.riss time{display:block;font-size:12px;color:#8a8f98}
 .sec{margin:8px 0 26px}
 .sec .sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
 .sec .sh h2{font-size:18px;color:var(--main)}
@@ -294,6 +305,7 @@ footer{background:var(--bg);color:#8a8f98;font-size:13px;padding:24px 0 calc(24p
 <p>1월 개막 예정이며, 정확한 날짜는 아직 공식 발표 전입니다. 발표되면 업데이트하겠습니다.</p></div>
 <div class="sources"><strong>출처</strong><ul><li><a href="https://www.insight.co.kr/news/582783" rel="nofollow noopener" target="_blank">인사이트 - 2027 LCK 최종 로스터</a></li><li><a href="https://lol-stove.ps-esports.kr/" rel="nofollow noopener" target="_blank">LoL 스토브 - 구단 공식 발표 기준 로스터</a></li><li><a href="https://www.inven.co.kr/webzine/news/?news=323842&amp;site=lol" rel="nofollow noopener" target="_blank">인벤 - 제우스 T1 복귀 공식 발표</a></li><li><a href="https://www.inven.co.kr/webzine/news/?news=323786" rel="nofollow noopener" target="_blank">인벤 - 젠지 2027 로스터 완성</a></li><li><a href="https://www.xportsnews.com/article/2219665" rel="nofollow noopener" target="_blank">엑스포츠뉴스 - 2026 롤드컵 결승 결과</a></li></ul>
 <p class="notice">이 글은 위 출처를 바탕으로 직접 요약·정리한 내용입니다. 이후 변경 사항은 확인되는 대로 업데이트합니다.</p></div>
+<div class="riss"><strong>📰 이 글과 관련된 최근 이슈</strong><ul><li><time datetime="2026-12-04">12월 4일 (금) · 인사이트</time>2027 LCK 10개 팀 주전 로스터 모두 확정</li><li><time datetime="2026-11-25">11월 25일 (수) · 인벤</time>제우스, T1 복귀… 2029년까지 3년 계약</li><li><time datetime="2026-11-15">11월 15일 (일) · 엑스포츠뉴스</time>2026 롤드컵 결승, BLG가 젠지 3:1로 꺾고 우승</li></ul></div>
 <div class="hist"><strong>🕘 업데이트 이력</strong><ol><li><time datetime="2026-12-21">2026.12.21</time>첫 작성 (12월 21일 기준 10개 팀 주전 로스터, 구단 공식 발표 기준)</li></ol></div>
 <div class="actions"><button class="pri" type="button" data-share>공유하기</button><a href="../category/esports.html">e스포츠 글 더 보기</a></div>
 </article>

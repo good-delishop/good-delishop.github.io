@@ -194,7 +194,18 @@ footer{background:var(--bg);color:#8a8f98;font-size:13px;padding:24px 0 calc(24p
 .iss h2,.iss h3{font-size:17px;line-height:1.45;margin:2px 0 6px}
 .iss p{font-size:15px;color:#3c4043;line-height:1.7}
 .iss .lk{display:flex;gap:14px;margin-top:8px;font-size:14px}
-.iss .lk a{color:#1a5fd0;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.iss .lk a{color:#1a5fd0;text-decoration:none;min-height:36px;display:inline-flex;align-items:center;position:relative;z-index:1}
+.iss .lk{flex-wrap:wrap;align-items:center}
+.iss .lk a.more{background:#eef3fd;border-radius:18px;padding:0 14px;font-weight:700}
+.iss.link{position:relative;margin:0 -10px;padding:16px 10px;border-radius:12px;transition:background .15s}
+.iss.link:active,.iss.link:hover{background:#f6f7f9}
+.iss a.go{color:inherit;text-decoration:none}
+.iss a.go::after{content:"";position:absolute;inset:0}
+.riss{margin-top:22px;padding:16px;border:1px solid var(--line);border-radius:12px}
+.riss strong{display:block;font-size:15px;margin-bottom:6px}
+.riss li{list-style:none;padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.55}
+.riss li:first-child{border-top:0}
+.riss time{display:block;font-size:12px;color:#8a8f98}
 .sec{margin:8px 0 26px}
 .sec .sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
 .sec .sh h2{font-size:18px;color:var(--main)}
@@ -284,6 +295,7 @@ footer{background:var(--bg);color:#8a8f98;font-size:13px;padding:24px 0 calc(24p
 <p>※ 다른 해외파 선수(손흥민, 황희찬, 오현규, 배준호 등)의 이번 시즌 소속팀은 공식 발표를 확인한 뒤 추가할 예정입니다.</p></div>
 <div class="sources"><strong>출처</strong><ul><li><a href="https://star.ohmynews.com/NWS_Web/OhmyStar/at_pg.aspx?CNTN_CD=A0003295807" rel="nofollow noopener" target="_blank">오마이스타 - 이강인 시즌 기록</a></li><li><a href="https://sports.khan.co.kr/article/202608271519003/" rel="nofollow noopener" target="_blank">스포츠경향 - 2026-27 분데스리가 개막</a></li><li><a href="https://m.news.nate.com/view/20260828n19018" rel="nofollow noopener" target="_blank">네이트 스포츠 - UCL 코리안 더비 성사</a></li><li><a href="https://invictory.tv/posts/korean-players-europe" rel="nofollow noopener" target="_blank">인빅토리 - 유럽 한국 선수 총정리</a></li></ul>
 <p class="notice">이 글은 위 출처를 바탕으로 직접 요약·정리한 내용입니다. 이후 변경 사항은 확인되는 대로 업데이트합니다.</p></div>
+
 <div class="hist"><strong>🕘 업데이트 이력</strong><ol><li><time datetime="2026-12-21">2026.12.21</time>아시안컵 연기(2027년 12월) 일정 반영</li><li><time datetime="2026-12-21">2026.12.21</time>첫 작성</li></ol></div>
 <div class="actions"><button class="pri" type="button" data-share>공유하기</button><a href="../category/soccer.html">축구 글 더 보기</a></div>
 </article>

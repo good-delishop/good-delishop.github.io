@@ -194,7 +194,18 @@ footer{background:var(--bg);color:#8a8f98;font-size:13px;padding:24px 0 calc(24p
 .iss h2,.iss h3{font-size:17px;line-height:1.45;margin:2px 0 6px}
 .iss p{font-size:15px;color:#3c4043;line-height:1.7}
 .iss .lk{display:flex;gap:14px;margin-top:8px;font-size:14px}
-.iss .lk a{color:#1a5fd0;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.iss .lk a{color:#1a5fd0;text-decoration:none;min-height:36px;display:inline-flex;align-items:center;position:relative;z-index:1}
+.iss .lk{flex-wrap:wrap;align-items:center}
+.iss .lk a.more{background:#eef3fd;border-radius:18px;padding:0 14px;font-weight:700}
+.iss.link{position:relative;margin:0 -10px;padding:16px 10px;border-radius:12px;transition:background .15s}
+.iss.link:active,.iss.link:hover{background:#f6f7f9}
+.iss a.go{color:inherit;text-decoration:none}
+.iss a.go::after{content:"";position:absolute;inset:0}
+.riss{margin-top:22px;padding:16px;border:1px solid var(--line);border-radius:12px}
+.riss strong{display:block;font-size:15px;margin-bottom:6px}
+.riss li{list-style:none;padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.55}
+.riss li:first-child{border-top:0}
+.riss time{display:block;font-size:12px;color:#8a8f98}
 .sec{margin:8px 0 26px}
 .sec .sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
 .sec .sh h2{font-size:18px;color:var(--main)}
@@ -314,6 +325,7 @@ footer{background:var(--bg);color:#8a8f98;font-size:13px;padding:24px 0 calc(24p
 <p>2027년 1월 17일(일) 충북 제천체육관에서 열립니다. 한국배구연맹(KOVO)이 12월 2일 제천시와 올스타전 개최 협약을 맺었습니다.</p></div>
 <div class="sources"><strong>출처</strong><ul><li><a href="https://www.kbl.or.kr/match/schedule" rel="nofollow noopener" target="_blank">KBL 공식 홈페이지 - 일정 및 결과</a></li><li><a href="http://www.rookie.co.kr/news/articleView.html?idxno=132102" rel="nofollow noopener" target="_blank">루키 - 농구영신 경기 시간 변경 (12.10)</a></li><li><a href="https://m.news.nate.com/view/20261220n12861" rel="nofollow noopener" target="_blank">연합뉴스(네이트) - 프로농구 중간순위 (12.20)</a></li><li><a href="https://sports.daum.net/schedule/vl" rel="nofollow noopener" target="_blank">다음 스포츠 - V-리그 남자부 일정</a></li><li><a href="https://sports.daum.net/schedule/wvl" rel="nofollow noopener" target="_blank">다음 스포츠 - V-리그 여자부 일정</a></li><li><a href="https://www.jemin.com/news/articleView.html?idxno=853169" rel="nofollow noopener" target="_blank">제민일보 - V리그 3라운드 개막</a></li></ul>
 <p class="notice">이 글은 위 출처를 바탕으로 직접 요약·정리한 내용입니다. 이후 변경 사항은 확인되는 대로 업데이트합니다.</p></div>
+<div class="riss"><strong>📰 이 글과 관련된 최근 이슈</strong><ul><li><time datetime="2026-12-20">12월 20일 (일) · 뉴스1</time>삼성화재, OK저축은행 3-0 완파하고 남자부 3위로</li><li><time datetime="2026-12-20">12월 20일 (일) · 연합뉴스(네이트)</time>프로농구 선두 정관장, 2위 삼성과 0.5경기 차</li></ul></div>
 <div class="hist"><strong>🕘 업데이트 이력</strong><ol><li><time datetime="2026-12-21">2026.12.21</time>첫 작성 (12월 21일 기준 순위·연말 일정)</li></ol></div>
 <div class="actions"><button class="pri" type="button" data-share>공유하기</button><a href="../category/basket-volley.html">농구·배구 글 더 보기</a></div>
 </article>

@@ -284,7 +284,18 @@ footer{background:var(--bg);color:#8a8f98;font-size:13px;padding:24px 0 calc(24p
 .iss h2,.iss h3{font-size:17px;line-height:1.45;margin:2px 0 6px}
 .iss p{font-size:15px;color:#3c4043;line-height:1.7}
 .iss .lk{display:flex;gap:14px;margin-top:8px;font-size:14px}
-.iss .lk a{color:#1a5fd0;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.iss .lk a{color:#1a5fd0;text-decoration:none;min-height:36px;display:inline-flex;align-items:center;position:relative;z-index:1}
+.iss .lk{flex-wrap:wrap;align-items:center}
+.iss .lk a.more{background:#eef3fd;border-radius:18px;padding:0 14px;font-weight:700}
+.iss.link{position:relative;margin:0 -10px;padding:16px 10px;border-radius:12px;transition:background .15s}
+.iss.link:active,.iss.link:hover{background:#f6f7f9}
+.iss a.go{color:inherit;text-decoration:none}
+.iss a.go::after{content:"";position:absolute;inset:0}
+.riss{margin-top:22px;padding:16px;border:1px solid var(--line);border-radius:12px}
+.riss strong{display:block;font-size:15px;margin-bottom:6px}
+.riss li{list-style:none;padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.55}
+.riss li:first-child{border-top:0}
+.riss time{display:block;font-size:12px;color:#8a8f98}
 .sec{margin:8px 0 26px}
 .sec .sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
 .sec .sh h2{font-size:18px;color:var(--main)}
@@ -512,11 +523,13 @@ def tabs(box_id, items):
 
 
 def issue_html(it, r="../", tag="h2", show_date=True):
-    rel = f'<a href="{r}p/{esc(it["related"])}.html">관련 정리글 ›</a>' if it.get("related") else ""
+    href = f'{r}p/{esc(it["related"])}.html' if it.get("related") else ""
+    rel = f'<a class="more" href="{href}">자세히 보기·댓글 ›</a>' if href else ""
+    ttl = f'<a class="go" href="{href}">{esc(it["title"])}</a>' if href else esc(it["title"])
     src = f'<a href="{esc(it["url"])}" rel="nofollow noopener" target="_blank">원문 보기 ({esc(it.get("source", "출처"))}) ›</a>' if it.get("url") else ""
-    return f"""<div class="iss" data-s="{esc(it.get('sport', 'etc'))}">
+    return f"""<div class="iss{' link' if href else ''}" data-s="{esc(it.get('sport', 'etc'))}">
 <div class="hd"><span class="nb" data-pub="{esc(it['date'])}" hidden></span>{sport_tag(it.get('sport', 'etc'))}{f'<span class="meta">{kdate(it["date"])}</span>' if show_date else ""}</div>
-<{tag}>{esc(it['title'])}</{tag}><p>{esc(it['summary'])}</p><div class="lk">{src}{rel}</div></div>"""
+<{tag}>{ttl}</{tag}><p>{esc(it['summary'])}</p><div class="lk">{rel}{src}</div></div>"""
 
 
 def games_html(games, today):
@@ -654,6 +667,10 @@ def build(src=None, out=None, data=None):
         if p["history"]:
             hist = '<div class="hist"><strong>🕘 업데이트 이력</strong><ol>' + "".join(
                 f'<li><time datetime="{esc(d)}">{d.replace("-", ".")}</time>{esc(t)}</li>' for d, t in p["history"]) + "</ol></div>"
+        rit = [i for i in issues if i.get("related") == p["slug"]][:5]
+        riss = ('<div class="riss"><strong>📰 이 글과 관련된 최근 이슈</strong><ul>' + "".join(
+            f'<li><time datetime="{esc(i["date"])}">{kdate(i["date"])} · {esc(i.get("source", ""))}</time>{esc(i["title"])}</li>' for i in rit)
+            + '</ul></div>') if rit else ""
         comments = ""
         if API_URL:
             comments = """<section class="cmt" id="cmt"><h2>댓글<span class="cc">0</span></h2>
@@ -677,6 +694,7 @@ def build(src=None, out=None, data=None):
 <div class="body">{body_html}</div>
 <div class="sources"><strong>출처</strong><ul>{sources}</ul>
 <p class="notice">이 글은 위 출처를 바탕으로 직접 요약·정리한 내용입니다. 이후 변경 사항은 확인되는 대로 업데이트합니다.</p></div>
+{riss}
 {hist}
 <div class="actions"><button class="pri" type="button" data-share>공유하기</button><a href="../category/{p['category']}.html">{name} 글 더 보기</a></div>
 </article>
@@ -733,7 +751,7 @@ def build(src=None, out=None, data=None):
     # 카테고리
     # 스포츠 이슈
     iss_body = (f'<div class="intro"><h1>스포츠 이슈</h1><p>축구·야구·농구·배구·e스포츠 주요 소식을 짧게 정리했습니다.</p></div>'
-                + (f'<p class="lead">{kdate(iss_up)} 업데이트 · 날짜는 원문 보도일 기준 · 자세한 내용은 원문 기사를 확인하세요.</p>' if iss_up else "")
+                + (f'<p class="lead">{kdate(iss_up)} 업데이트 · 날짜는 원문 보도일 기준 · 카드를 누르면 정리글에서 자세한 내용과 댓글을 볼 수 있어요.</p>' if iss_up else "")
                 + tabs("iss", issues[:60]) + '<div id="iss">' + issues_by_day(issues[:60])
                 + '<p class="empty" hidden>이 종목의 새 이슈를 준비 중입니다.</p></div>' + arch_links)
     (out / "category" / "issues.html").write_text(
