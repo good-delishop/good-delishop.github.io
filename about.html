@@ -109,6 +109,10 @@ article .hero{width:100%;height:auto;aspect-ratio:1200/630;border-radius:12px;ma
 .actions button,.actions a{flex:1;min-height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:15px;font-weight:700;color:var(--main);display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
 .actions .pri{background:var(--main);color:#fff;border-color:var(--main)}
 .related{margin-top:36px}
+/* NEW·UP 표시 */
+.nb{display:inline-block;vertical-align:middle;font-size:11px;font-weight:800;line-height:1;letter-spacing:.4px;padding:5px 7px;border-radius:6px;background:var(--accent);color:#fff;margin-right:6px}
+.nb.up{background:#1a5fd0}
+.iss .hd .nb{margin-right:0}
 /* 업데이트 이력·결과·소개 */
 .hist{margin-top:20px;background:var(--bg);border-radius:12px;padding:14px 16px;font-size:14px}
 .hist strong{display:block;margin-bottom:6px}
@@ -291,6 +295,10 @@ document.querySelectorAll('.tabs').forEach(function(tb){
  }});
 });
 var today=new Date();today.setHours(0,0,0,0);
+var age=function(d){return Math.round((today-new Date(d+'T00:00:00'))/864e5)};
+document.querySelectorAll('[data-pub]').forEach(function(e){var a=age(e.getAttribute('data-pub')),u=e.getAttribute('data-up');
+ if(a>=0&&a<=1){e.textContent='NEW';e.hidden=false;e.setAttribute('aria-label','새로 올라옴')}
+ else if(u&&age(u)>=0&&age(u)<=1){e.textContent='UP';e.className+=' up';e.hidden=false;e.setAttribute('aria-label','최근 업데이트')}});
 document.querySelectorAll('[data-date]').forEach(function(e){if(new Date(e.dataset.date+'T00:00:00')<today)e.remove()});
 document.querySelectorAll('.day').forEach(function(d){if(!d.querySelector('[data-s]'))d.remove()});
 var t=document.querySelector('.totop');

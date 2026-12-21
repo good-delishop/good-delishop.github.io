@@ -109,6 +109,10 @@ article .hero{width:100%;height:auto;aspect-ratio:1200/630;border-radius:12px;ma
 .actions button,.actions a{flex:1;min-height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:15px;font-weight:700;color:var(--main);display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
 .actions .pri{background:var(--main);color:#fff;border-color:var(--main)}
 .related{margin-top:36px}
+/* NEW·UP 표시 */
+.nb{display:inline-block;vertical-align:middle;font-size:11px;font-weight:800;line-height:1;letter-spacing:.4px;padding:5px 7px;border-radius:6px;background:var(--accent);color:#fff;margin-right:6px}
+.nb.up{background:#1a5fd0}
+.iss .hd .nb{margin-right:0}
 /* 업데이트 이력·결과·소개 */
 .hist{margin-top:20px;background:var(--bg);border-radius:12px;padding:14px 16px;font-size:14px}
 .hist strong{display:block;margin-bottom:6px}
@@ -242,7 +246,7 @@ footer{background:var(--bg);color:#8a8f98;font-size:13px;padding:24px 0 calc(24p
 <main><div class="wrap">
 <article data-slug="kbo-fa-status-2026-12">
 <p class="crumb"><a href="../index.html">홈</a> › <a href="../category/baseball.html">야구</a></p>
-<span class="tag" style="background:#1f4e9c">야구</span>
+<span class="nb" data-pub="2026-12-21" data-up="2026-12-21" hidden></span><span class="tag" style="background:#1f4e9c">야구</span>
 <h1>2027 프로야구 FA 명단·계약 현황 총정리 (12월 21일 기준, 22명 중 15명 계약)</h1>
 <p class="meta">작성 2026-12-21 · 최종 업데이트 2026-12-21<span class="vc" hidden> · 조회 <b></b></span></p>
 <img class="hero" src="../images/kbo-fa-status-2026-12.png" alt="2027 프로야구 FA 명단·계약 현황 총정리 (12월 21일 기준, 22명 중 15명 계약)" width="1200" height="630" fetchpriority="high">
@@ -333,15 +337,15 @@ footer{background:var(--bg);color:#8a8f98;font-size:13px;padding:24px 0 calc(24p
 </form>
 <ul class="cl"></ul><p class="cempty meta">아직 댓글이 없어요. 첫 댓글을 남겨 보세요.</p></section>
 <section class="related"><h2>함께 보면 좋은 글</h2><div class="list"><a class="row" href="../p/asian-cup-2027-korea-schedule.html"><div class="tx">
-<span class="tag" style="background:#5b3c9e">경기 일정</span>
+<span class="nb" data-pub="2026-12-21" data-up="2026-12-21" hidden></span><span class="tag" style="background:#5b3c9e">경기 일정</span>
 <h3>2027 아시안컵 일정 연기 총정리: 2027년 12월 개막, 한국 E조 (예멘·베트남·UAE)</h3><p class="desc">2027 아시안컵이 2027년 12월 23일~2028년 1월 21일로 연기됐습니다. 바뀐 대회 기간, 한국 E조 상대, 모레노 감독 체제까지 정리했습니다.</p>
 <span class="meta">2026-12-21 업데이트<span class="vs" data-vs="asian-cup-2027-korea-schedule" hidden></span></span></div>
 <img src="../images/asian-cup-2027-korea-schedule.png" alt="" loading="lazy" width="1200" height="630"></a><a class="row" href="../p/kbl-vleague-christmas-schedule-2026.html"><div class="tx">
-<span class="tag" style="background:#c2541b">농구·배구</span>
+<span class="nb" data-pub="2026-12-21" data-up="2026-12-21" hidden></span><span class="tag" style="background:#c2541b">농구·배구</span>
 <h3>농구영신 2026 일정·크리스마스 경기 총정리: 프로농구·V리그 일정과 순위</h3><p class="desc">12월 31일 농구영신 정관장-삼성, 크리스마스 S-더비 등 프로농구 KBL·프로배구 V-리그 연말 경기 일정과 현재 순위를 정리했습니다.</p>
 <span class="meta">2026-12-21 업데이트<span class="vs" data-vs="kbl-vleague-christmas-schedule-2026" hidden></span></span></div>
 <img src="../images/kbl-vleague-christmas-schedule-2026.png" alt="" loading="lazy" width="1200" height="630"></a><a class="row" href="../p/korean-players-europe-2026-27.html"><div class="tx">
-<span class="tag" style="background:#1b7a43">축구</span>
+<span class="nb" data-pub="2026-12-21" data-up="2026-12-21" hidden></span><span class="tag" style="background:#1b7a43">축구</span>
 <h3>2026-27 시즌 유럽파 한국 선수 소속팀·이적 정리 (이강인·김민재·황인범·설영우)</h3><p class="desc">이강인 아틀레티코 마드리드 이적, 황인범 포르투행, 설영우 아우크스부르크행 등 2026-27 시즌 유럽에서 뛰는 한국 선수들의 소속팀과 이적 내용을 정리했습니다.</p>
 <span class="meta">2026-12-21 업데이트<span class="vs" data-vs="korean-players-europe-2026-27" hidden></span></span></div>
 <img src="../images/korean-players-europe-2026-27.png" alt="" loading="lazy" width="1200" height="630"></a></div></section>
@@ -371,6 +375,10 @@ document.querySelectorAll('.tabs').forEach(function(tb){
  }});
 });
 var today=new Date();today.setHours(0,0,0,0);
+var age=function(d){return Math.round((today-new Date(d+'T00:00:00'))/864e5)};
+document.querySelectorAll('[data-pub]').forEach(function(e){var a=age(e.getAttribute('data-pub')),u=e.getAttribute('data-up');
+ if(a>=0&&a<=1){e.textContent='NEW';e.hidden=false;e.setAttribute('aria-label','새로 올라옴')}
+ else if(u&&age(u)>=0&&age(u)<=1){e.textContent='UP';e.className+=' up';e.hidden=false;e.setAttribute('aria-label','최근 업데이트')}});
 document.querySelectorAll('[data-date]').forEach(function(e){if(new Date(e.dataset.date+'T00:00:00')<today)e.remove()});
 document.querySelectorAll('.day').forEach(function(d){if(!d.querySelector('[data-s]'))d.remove()});
 var t=document.querySelector('.totop');

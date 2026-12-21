@@ -196,6 +196,10 @@ article .hero{width:100%;height:auto;aspect-ratio:1200/630;border-radius:12px;ma
 .actions button,.actions a{flex:1;min-height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:15px;font-weight:700;color:var(--main);display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
 .actions .pri{background:var(--main);color:#fff;border-color:var(--main)}
 .related{margin-top:36px}
+/* NEW·UP 표시 */
+.nb{display:inline-block;vertical-align:middle;font-size:11px;font-weight:800;line-height:1;letter-spacing:.4px;padding:5px 7px;border-radius:6px;background:var(--accent);color:#fff;margin-right:6px}
+.nb.up{background:#1a5fd0}
+.iss .hd .nb{margin-right:0}
 /* 업데이트 이력·결과·소개 */
 .hist{margin-top:20px;background:var(--bg);border-radius:12px;padding:14px 16px;font-size:14px}
 .hist strong{display:block;margin-bottom:6px}
@@ -332,6 +336,10 @@ document.querySelectorAll('.tabs').forEach(function(tb){
  }});
 });
 var today=new Date();today.setHours(0,0,0,0);
+var age=function(d){return Math.round((today-new Date(d+'T00:00:00'))/864e5)};
+document.querySelectorAll('[data-pub]').forEach(function(e){var a=age(e.getAttribute('data-pub')),u=e.getAttribute('data-up');
+ if(a>=0&&a<=1){e.textContent='NEW';e.hidden=false;e.setAttribute('aria-label','새로 올라옴')}
+ else if(u&&age(u)>=0&&age(u)<=1){e.textContent='UP';e.className+=' up';e.hidden=false;e.setAttribute('aria-label','최근 업데이트')}});
 document.querySelectorAll('[data-date]').forEach(function(e){if(new Date(e.dataset.date+'T00:00:00')<today)e.remove()});
 document.querySelectorAll('.day').forEach(function(d){if(!d.querySelector('[data-s]'))d.remove()});
 var t=document.querySelector('.totop');
@@ -455,7 +463,7 @@ def page(title, desc, path, body, cat=None, og_image=None, jsonld=None, ptype="w
 def card(p, r="../", tag="h3"):
     name, color = CATEGORIES[p["category"]]
     return f"""<a class="row" href="{r}p/{p['slug']}.html"><div class="tx">
-<span class="tag" style="background:{color}">{name}</span>
+<span class="nb" data-pub="{p['date']}" data-up="{p['updated']}" hidden></span><span class="tag" style="background:{color}">{name}</span>
 <{tag}>{esc(p['title'])}</{tag}><p class="desc">{esc(p['description'])}</p>
 <span class="meta">{p['updated']} 업데이트<span class="vs" data-vs="{p['slug']}" hidden></span></span></div>
 <img src="{r}images/{p['slug']}.png" alt="" loading="lazy" width="1200" height="630"></a>"""
@@ -465,7 +473,7 @@ def feat(p, r=""):
     name, color = CATEGORIES[p["category"]]
     return f"""<a class="feat" href="{r}p/{p['slug']}.html">
 <img src="{r}images/{p['slug']}.png" alt="{esc(p['title'])}" width="1200" height="630" fetchpriority="high">
-<div><span class="tag" style="background:{color}">{name}</span>
+<div><span><span class="nb" data-pub="{p['date']}" data-up="{p['updated']}" hidden></span><span class="tag" style="background:{color}">{name}</span></span>
 <h2>{esc(p['title'])}</h2><p class="desc">{esc(p['description'])}</p>
 <span class="meta">{p['updated']} 업데이트<span class="vs" data-vs="{p['slug']}" hidden></span></span></div></a>"""
 
@@ -505,7 +513,7 @@ def issue_html(it, r="../", tag="h2", show_date=True):
     rel = f'<a href="{r}p/{esc(it["related"])}.html">관련 정리글 ›</a>' if it.get("related") else ""
     src = f'<a href="{esc(it["url"])}" rel="nofollow noopener" target="_blank">원문 보기 ({esc(it.get("source", "출처"))}) ›</a>' if it.get("url") else ""
     return f"""<div class="iss" data-s="{esc(it.get('sport', 'etc'))}">
-<div class="hd">{sport_tag(it.get('sport', 'etc'))}{f'<span class="meta">{kdate(it["date"])}</span>' if show_date else ""}</div>
+<div class="hd"><span class="nb" data-pub="{esc(it['date'])}" hidden></span>{sport_tag(it.get('sport', 'etc'))}{f'<span class="meta">{kdate(it["date"])}</span>' if show_date else ""}</div>
 <{tag}>{esc(it['title'])}</{tag}><p>{esc(it['summary'])}</p><div class="lk">{src}{rel}</div></div>"""
 
 
@@ -658,7 +666,7 @@ def build(src=None, out=None, data=None):
 <ul class="cl"></ul><p class="cempty meta">아직 댓글이 없어요. 첫 댓글을 남겨 보세요.</p></section>"""
         body = f"""<article data-slug="{p['slug']}">
 <p class="crumb"><a href="../index.html">홈</a> › <a href="../category/{p['category']}.html">{name}</a></p>
-<span class="tag" style="background:{color}">{name}</span>
+<span class="nb" data-pub="{p['date']}" data-up="{p['updated']}" hidden></span><span class="tag" style="background:{color}">{name}</span>
 <h1>{esc(p['title'])}</h1>
 <p class="meta">작성 {p['date']} · 최종 업데이트 {p['updated']}<span class="vc" hidden> · 조회 <b></b></span></p>
 <img class="hero" src="../images/{p['slug']}.png" alt="{esc(p['title'])}" width="1200" height="630" fetchpriority="high">
