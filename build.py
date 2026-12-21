@@ -211,6 +211,7 @@ article .hero{width:100%;height:auto;aspect-ratio:1200/630;border-radius:12px;ma
 .pop{border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .pr{display:flex;align-items:center;gap:12px;padding:13px 14px;text-decoration:none;border-top:1px solid var(--line);min-height:52px}
 .pr:first-child{border-top:0}
+.pr[hidden],.popsec[hidden]{display:none}
 .pr b{font-size:17px;color:var(--accent);width:18px;text-align:center}
 .pr span{flex:1;font-size:15px;font-weight:600;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pr small{font-size:12px;color:#8a8f98;white-space:nowrap}
