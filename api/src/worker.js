@@ -1,6 +1,8 @@
 // 스포츠 한눈정리 - 조회수·익명 댓글 API (Cloudflare Workers + D1)
 // 원본 IP는 저장하지 않는다: 중복 확인용 암호화 값(iphash)과 화면 표시용 앞자리(ip_masked)만 저장.
 
+import { ADMIN_HTML } from "./admin.js";
+
 const SITE = "https://sportshannun.com";
 const ALLOWED_ORIGINS = [SITE, "https://sportshannun.com", "https://www.sportshannun.com", "https://good-delishop.github.io"];
 const SLUG_RE = /^[a-z0-9-]{1,80}$/;
@@ -45,13 +47,41 @@ export default {
 
       // 조회수 +1 (같은 IP는 글마다 한 번만)
       if (url.pathname === "/api/view" && req.method === "POST") {
-        const { slug } = await readJson(req);
+        const { slug, own } = await readJson(req);
         if (!(await validSlug(slug))) return json({ error: "잘못된 글입니다." }, 400);
-        const iphash = await hashIp(ip, env);
-        await env.DB.prepare("INSERT OR IGNORE INTO views (slug, iphash, created_at) VALUES (?, ?, ?)")
-          .bind(slug, iphash, new Date().toISOString()).run();
+        if (!own && !isBot(req)) { // 운영자 기기·검색 로봇은 세지 않는다
+          await env.DB.prepare("INSERT OR IGNORE INTO views (slug, iphash, created_at) VALUES (?, ?, ?)")
+            .bind(slug, await hashIp(ip, env), new Date().toISOString()).run();
+        }
         const row = await env.DB.prepare("SELECT COUNT(*) AS n FROM views WHERE slug = ?").bind(slug).first();
         return json({ views: row.n });
+      }
+
+      // 방문 기록 (운영자 통계용): 하루·페이지·방문자마다 1줄. 유입 사이트는 이름(host)만 받는다
+      if (url.pathname === "/api/visit" && req.method === "POST") {
+        const d = await readJson(req);
+        const path = String(d.path || "");
+        if (!PATH_RE.test(path)) return json({ error: "잘못된 주소입니다." }, 400);
+        const ref = /^[a-z0-9.-]{1,80}$/i.test(d.ref || "") ? d.ref.toLowerCase() : "";
+        const ua = req.headers.get("User-Agent") || "";
+        const src = isBot(req) ? "bot" : classify(ref, ua);
+        const now = new Date();
+        await env.DB.prepare("INSERT OR IGNORE INTO visits (day, path, iphash, src, ref, device, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)")
+          .bind(kst(now).slice(0, 10), path, await hashIp(ip, env), src, src === "other" ? ref : "", /Mobi|Android|iPhone|iPad/i.test(ua) ? "m" : "p", now.toISOString()).run();
+        return json({ ok: true });
+      }
+
+      // 운영자 전용 통계 화면(내용 없음)과 데이터(비밀 열쇠 필요)
+      if (url.pathname === "/admin" && req.method === "GET") {
+        return new Response(ADMIN_HTML, { headers: {
+          "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow",
+          "Referrer-Policy": "no-referrer", "X-Content-Type-Options": "nosniff",
+          "Content-Security-Policy": `default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' ${SITE}; form-action 'none'; base-uri 'none'; frame-ancestors 'none'`,
+        } });
+      }
+      if (url.pathname === "/admin/data" && req.method === "GET") {
+        if (!(await isOwner(req, env))) return json({ error: "권한이 없습니다." }, 401);
+        return json(await stats(env, Math.min(90, Math.max(1, parseInt(url.searchParams.get("days"), 10) || 7))));
       }
 
       // 여러 글의 조회수 (목록 화면용)
@@ -155,8 +185,80 @@ export default {
   async scheduled(event, env) {
     const cutoff = new Date(Date.now() - 90 * 86400 * 1000).toISOString();
     await env.DB.prepare("UPDATE comments SET iphash = '' WHERE created_at < ? AND iphash != ''").bind(cutoff).run();
+    await env.DB.prepare("DELETE FROM visits WHERE created_at < ?").bind(cutoff).run(); // 방문 기록은 90일만 보관
   },
 };
+
+const PATH_RE = /^\/(?:(?:p|i|category|archive)\/[a-z0-9-]{1,80}\.html|(?:search|about|privacy)\.html)?$/;
+const BOT_UA = /bot|crawl|spider|yeti|slurp|headless|lighthouse|facebookexternalhit|scrap|preview|python|curl/i;
+const BOT_ORG = /amazon|google|microsoft|digitalocean|hetzner|ovh|oracle|linode|vultr|naver|tencent|alibaba/i; // 서버용 회선
+
+function isBot(req) {
+  return BOT_UA.test(req.headers.get("User-Agent") || "") || BOT_ORG.test((req.cf && req.cf.asOrganization) || "");
+}
+
+function classify(ref, ua) {
+  const is = (d) => ref === d || ref.endsWith("." + d);
+  if (["sportshannun.com", "good-delishop.github.io"].some(is)) return "internal";
+  if (is("search.naver.com")) return "naver";
+  if (is("naver.com") || is("naver.me")) return "naver_etc";
+  if (/(^|\.)google\.[a-z.]{2,6}$/.test(ref)) return "google";
+  if (is("daum.net")) return "daum";
+  if (is("bing.com")) return "bing";
+  if (["instagram.com", "facebook.com", "t.co", "x.com", "threads.net", "youtube.com", "kakao.com"].some(is)) return "sns";
+  if (ref) return "other";
+  if (/KAKAOTALK|Instagram|FBAN|FBAV/i.test(ua)) return "sns";
+  if (/NAVER\(inapp/i.test(ua)) return "naver_etc";
+  return "direct";
+}
+
+function kst(d) {
+  return new Date(new Date(d).getTime() + 9 * 3600 * 1000).toISOString().replace("T", " ");
+}
+
+async function isOwner(req, env) {
+  const given = (req.headers.get("Authorization") || "").replace(/^Bearer /, "");
+  if (!env.STATS_KEY || env.STATS_KEY.length < 20 || !given) return false;
+  const h = (v) => crypto.subtle.digest("SHA-256", new TextEncoder().encode(v));
+  const [a, b] = (await Promise.all([h(given), h(env.STATS_KEY)])).map((x) => new Uint8Array(x));
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
+  return diff === 0;
+}
+
+async function stats(env, days) {
+  const from = kst(Date.now() - (days - 1) * 86400 * 1000).slice(0, 10);
+  const fromIso = new Date(from + "T00:00:00+09:00").toISOString();
+  const [v, r, c, lc] = await env.DB.batch([
+    env.DB.prepare("SELECT day, path, iphash, src, ref, device, created_at FROM visits WHERE day >= ? ORDER BY created_at DESC LIMIT 20000").bind(from),
+    env.DB.prepare("SELECT COUNT(*) AS n FROM reactions WHERE created_at >= ?").bind(fromIso),
+    env.DB.prepare("SELECT COUNT(*) AS n FROM comments WHERE hidden = 0 AND created_at >= ?").bind(fromIso),
+    env.DB.prepare("SELECT slug, nick, body, created_at FROM comments WHERE hidden = 0 ORDER BY id DESC LIMIT 10"),
+  ]);
+  const rows = v.results.filter((x) => x.src !== "bot");
+  const ids = new Map(); // 방문자 구분값은 내보내지 않고 번호로만 보여 준다
+  for (const x of [...rows].reverse()) if (!ids.has(x.iphash)) ids.set(x.iphash, ids.size + 1);
+  const group = (list, key) => {
+    const m = new Map();
+    for (const x of list) { if (!m.has(x[key])) m.set(x[key], new Set()); m.get(x[key]).add(x.iphash); }
+    return m;
+  };
+  const count = {};
+  for (const x of rows) if (x.src !== "internal") count[x.src] = (count[x.src] || 0) + 1;
+  const desc = (a, b) => b.n - a.n;
+  return {
+    visitors: ids.size,
+    pageviews: rows.length,
+    bots: v.results.length - rows.length,
+    reactions: r.results[0].n,
+    comments: c.results[0].n,
+    sources: Object.entries(count).map(([src, n]) => ({ src, n })).sort(desc),
+    pages: [...group(rows, "path")].map(([path, set]) => ({ path, n: set.size })).sort(desc).slice(0, 15),
+    daily: [...group(rows, "day")].map(([day, set]) => ({ day, n: set.size })),
+    recent: rows.slice(0, 30).map((x) => ({ path: x.path, v: ids.get(x.iphash), src: x.src, ref: x.ref, device: x.device, kst: kst(x.created_at) })),
+    latestComments: lc.results.map((x) => ({ slug: x.slug, nick: x.nick, body: x.body, kst: kst(x.created_at) })),
+  };
+}
 
 async function readJson(req) {
   const t = await req.text();

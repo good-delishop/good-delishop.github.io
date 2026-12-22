@@ -503,9 +503,16 @@ if(api&&/^https?:/.test(location.protocol)){
  var post=function(path,data){return fetch(api+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'오류가 났어요. 잠시 후 다시 시도해 주세요.');return j})})};
  var fmt=function(iso){var d=new Date(iso),p=function(n){return ('0'+n).slice(-2)};return d.getFullYear()+'.'+p(d.getMonth()+1)+'.'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())};
  var num=function(n){return Number(n).toLocaleString('ko-KR')};
+ var own=0;try{var sw=new URLSearchParams(location.search).get('stats');
+  if(sw==='off'||sw==='on'){sw==='off'?localStorage.setItem('nostat','1'):localStorage.removeItem('nostat');
+   var tb=document.createElement('p');tb.setAttribute('role','status');tb.style.cssText='position:fixed;left:16px;right:16px;top:120px;z-index:60;max-width:420px;margin:0 auto;padding:14px 16px;border-radius:12px;background:#17213f;color:#fff;font-size:15px;text-align:center';
+   tb.textContent=sw==='off'?'이 기기의 접속은 방문 집계에서 빠져요.':'이 기기의 접속을 다시 집계해요.';document.body.appendChild(tb);setTimeout(function(){tb.remove()},5000)}
+  own=localStorage.getItem('nostat')?1:0}catch(e){}
+ if(!own){var rh='';try{rh=document.referrer?new URL(document.referrer).hostname:''}catch(e){}
+  post('/api/visit',{path:location.pathname.replace(/\/index\.html$/,'/'),ref:rh}).catch(function(){})}
  if(art){
   var slug=art.getAttribute('data-slug'),vc=document.querySelector('.vc');
-  post('/api/view',{slug:slug}).then(function(d){if(vc&&d.views!=null){vc.querySelector('b').textContent=num(d.views);vc.hidden=false}}).catch(function(){});
+  post('/api/view',{slug:slug,own:own}).then(function(d){if(vc&&d.views!=null){vc.querySelector('b').textContent=num(d.views);vc.hidden=false}}).catch(function(){});
   var rx=document.querySelector('[data-rx]');
   if(rx){var rb=rx.querySelectorAll('button'),rm=rx.querySelector('.rxm'),busy=false;
    var paint=function(d){var c=d.counts||{};rb.forEach(function(b){var t=b.getAttribute('data-t');b.querySelector('b').textContent=num(c[t]||0);b.setAttribute('aria-pressed',d.mine===t?'true':'false')})};
@@ -1067,21 +1074,22 @@ def build(src=None, out=None, data=None):
 
     # 개인정보 처리방침
     privacy = f"""<article><h1>개인정보 처리방침</h1>
-<p class="meta">시행일 2026-12-21</p>
+<p class="meta">시행일 2026-12-22 (방문 통계 항목 추가) · 최초 시행 2026-12-21</p>
 <div class="body">
-<p>{SITE_NAME}(관리자 good-delishop)는 회원가입 없이 이용하는 정보 사이트이며, 조회수 집계와 익명 댓글에 꼭 필요한 정보만 처리합니다.</p>
+<p>{SITE_NAME}(관리자 good-delishop)는 회원가입 없이 이용하는 정보 사이트이며, 조회수·방문 통계와 공감·익명 댓글에 꼭 필요한 정보만 처리합니다.</p>
 <h2>1. 처리하는 정보와 목적</h2>
 <div class="tbl"><table>
 <tr><th>정보</th><th>목적</th><th>보관 기간</th></tr>
 <tr><td>IP 주소의 암호화 값 (조회)</td><td>같은 방문자의 조회수가 여러 번 올라가지 않게 함</td><td>사이트 운영 기간 (글 삭제 시 함께 삭제)</td></tr>
 <tr><td>IP 주소의 암호화 값·선택한 공감 (공감 버튼)</td><td>같은 방문자가 글마다 공감을 한 번만 누르게 하고, 다시 누르면 취소되게 함</td><td>사이트 운영 기간 (글 삭제 시 함께 삭제)</td></tr>
+<tr><td>IP 주소의 암호화 값, 방문한 페이지와 시각, 들어온 사이트 구분(예: 네이버·구글), 기기 구분(모바일·PC)</td><td>운영자가 방문자 수와 유입 경로를 확인해 사이트를 개선함 (외부에 공개하지 않음)</td><td>방문 후 90일</td></tr>
 <tr><td>IP 주소의 암호화 값 (댓글)</td><td>도배·광고 댓글 방지 (30초 1개, 하루 20개 제한)</td><td>댓글 작성 후 90일</td></tr>
 <tr><td>IP 주소 앞자리 (예: 123.45.*.*)</td><td>댓글 작성자 구분을 위해 댓글과 함께 표시</td><td>댓글이 삭제될 때까지</td></tr>
 <tr><td>닉네임·댓글 내용</td><td>댓글 게시</td><td>댓글이 삭제될 때까지</td></tr>
 </table></div>
-<p>원본 IP 주소는 저장하지 않습니다. 암호화 값은 되돌려 원래 IP를 알아낼 수 없는 방식(비밀값을 더한 SHA-256)으로 만듭니다. 쿠키와 광고·분석용 추적 도구는 사용하지 않습니다.</p>
+<p>원본 IP 주소는 저장하지 않습니다. 암호화 값은 되돌려 원래 IP를 알아낼 수 없는 방식(비밀값을 더한 SHA-256)으로 만듭니다. 쿠키와 외부 회사의 광고·분석 도구는 사용하지 않습니다.</p>
 <h2>2. 처리 위탁 및 국외 이전</h2>
-<p>조회수·댓글 정보는 Cloudflare, Inc.(미국)의 서버(Cloudflare Workers·D1)에 저장됩니다. 사이트 페이지는 GitHub, Inc.(미국)의 GitHub Pages로 제공됩니다. 두 회사는 서비스 제공을 위해서만 정보를 처리합니다.</p>
+<p>조회수·방문 통계·공감·댓글 정보는 Cloudflare, Inc.(미국)의 서버(Cloudflare Workers·D1)에 저장됩니다. 사이트 페이지는 GitHub, Inc.(미국)의 GitHub Pages로 제공됩니다. 두 회사는 서비스 제공을 위해서만 정보를 처리합니다.</p>
 <h2>3. 댓글 운영 원칙</h2>
 <ul>
 <li>욕설, 비방, 광고·도박 홍보, 링크, 전화번호 등 개인정보가 담긴 댓글은 등록이 제한되거나 예고 없이 삭제될 수 있습니다.</li>

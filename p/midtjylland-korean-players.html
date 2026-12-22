@@ -490,9 +490,16 @@ if(api&&/^https?:/.test(location.protocol)){
  var post=function(path,data){return fetch(api+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'오류가 났어요. 잠시 후 다시 시도해 주세요.');return j})})};
  var fmt=function(iso){var d=new Date(iso),p=function(n){return ('0'+n).slice(-2)};return d.getFullYear()+'.'+p(d.getMonth()+1)+'.'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())};
  var num=function(n){return Number(n).toLocaleString('ko-KR')};
+ var own=0;try{var sw=new URLSearchParams(location.search).get('stats');
+  if(sw==='off'||sw==='on'){sw==='off'?localStorage.setItem('nostat','1'):localStorage.removeItem('nostat');
+   var tb=document.createElement('p');tb.setAttribute('role','status');tb.style.cssText='position:fixed;left:16px;right:16px;top:120px;z-index:60;max-width:420px;margin:0 auto;padding:14px 16px;border-radius:12px;background:#17213f;color:#fff;font-size:15px;text-align:center';
+   tb.textContent=sw==='off'?'이 기기의 접속은 방문 집계에서 빠져요.':'이 기기의 접속을 다시 집계해요.';document.body.appendChild(tb);setTimeout(function(){tb.remove()},5000)}
+  own=localStorage.getItem('nostat')?1:0}catch(e){}
+ if(!own){var rh='';try{rh=document.referrer?new URL(document.referrer).hostname:''}catch(e){}
+  post('/api/visit',{path:location.pathname.replace(/\/index\.html$/,'/'),ref:rh}).catch(function(){})}
  if(art){
   var slug=art.getAttribute('data-slug'),vc=document.querySelector('.vc');
-  post('/api/view',{slug:slug}).then(function(d){if(vc&&d.views!=null){vc.querySelector('b').textContent=num(d.views);vc.hidden=false}}).catch(function(){});
+  post('/api/view',{slug:slug,own:own}).then(function(d){if(vc&&d.views!=null){vc.querySelector('b').textContent=num(d.views);vc.hidden=false}}).catch(function(){});
   var rx=document.querySelector('[data-rx]');
   if(rx){var rb=rx.querySelectorAll('button'),rm=rx.querySelector('.rxm'),busy=false;
    var paint=function(d){var c=d.counts||{};rb.forEach(function(b){var t=b.getAttribute('data-t');b.querySelector('b').textContent=num(c[t]||0);b.setAttribute('aria-pressed',d.mine===t?'true':'false')})};

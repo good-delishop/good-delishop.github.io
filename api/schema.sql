@@ -26,3 +26,14 @@ CREATE TABLE IF NOT EXISTS reactions (
   created_at TEXT NOT NULL,
   PRIMARY KEY (slug, iphash)
 );
+-- 방문 기록(운영자 통계 전용, 90일 보관): 하루·페이지·방문자마다 1줄. src=유입 구분, ref=기타 사이트 이름
+CREATE TABLE IF NOT EXISTS visits (
+  day TEXT NOT NULL,
+  path TEXT NOT NULL,
+  iphash TEXT NOT NULL,
+  src TEXT NOT NULL,
+  ref TEXT NOT NULL DEFAULT '',
+  device TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  PRIMARY KEY (day, path, iphash)
+);
