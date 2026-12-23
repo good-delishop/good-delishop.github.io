@@ -1,6 +1,83 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "items": [
+    {
+      "date": "2026-12-23",
+      "sport": "baseball",
+      "title": "프로야구 FA 총액 998억 원, 역대 최고 기록",
+      "summary": "FA 22명 중 15명이 계약하면서 총액이 998억 원으로 집계됐습니다. 종전 최고였던 2022년의 989억 원을 넘어섰습니다. 아직 7명이 남아 있어 사상 첫 1000억 원 돌파도 가능합니다.",
+      "source": "뉴시스",
+      "url": "https://www.newsis.com/view/NISX20261222_0003919990",
+      "related": "kbo-fa-status-2026-12",
+      "kw": [
+        "프로야구 FA"
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "sport": "soccer",
+      "title": "이강인, 2년 연속 KFA 올해의 선수",
+      "summary": "아틀레티코 마드리드 이강인이 2026 대한축구협회 어워즈에서 남자 올해의 선수로 뽑혔습니다. 합산 41.7점으로 엄지성(25.0점)과 손흥민(16.7점)을 앞섰습니다. 여자 올해의 선수는 김혜리입니다.",
+      "source": "연합뉴스",
+      "url": "https://www.yna.co.kr/view/AKR20261222136400007",
+      "related": "korean-players-europe-2026-27",
+      "kw": [
+        "이강인",
+        "올해의 선수"
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "sport": "volleyball",
+      "title": "V-리그 올스타 40명 확정, 페이즈·최정민 1위",
+      "summary": "한국배구연맹이 2027년 1월 17일 제천체육관에서 열리는 올스타전 출전 선수 40명을 발표했습니다. 남자부는 OK저축은행 페이즈(45.67점), 여자부는 IBK기업은행 최정민(45.44점)이 투표 1위입니다. 한선수와 신영석은 통산 15번째로 출전합니다.",
+      "source": "뉴스1",
+      "url": "https://www.news1.kr/sports/volleyball/6395208",
+      "related": "v-league-allstar-2027",
+      "kw": [
+        "배구 올스타전",
+        "최정민",
+        "페이즈"
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "sport": "esports",
+      "title": "LCK, 디플러스 기아 슬롯 매각 직접 주도 추진",
+      "summary": "LCK가 디플러스 기아 운영사의 선수·코치 미지급금 등 계약 의무 불이행을 확인했다고 밝혔습니다. 계약은 당장 해지하지 않고, 리그가 슬롯 매각을 주도하는 방안을 협의 중입니다. 새 인수자를 찾을 때 기존 선수단 승계를 최우선으로 고려합니다.",
+      "source": "LoL e스포츠",
+      "url": "https://lolesports.com/ko-kr/news/lck-statement-on-dplus-kia",
+      "related": "lck-2027-roster",
+      "kw": [
+        "디플러스 기아",
+        "LCK"
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "sport": "basketball",
+      "title": "삼성, 연장 끝 현대모비스 꺾고 공동 선두",
+      "summary": "서울 삼성이 잠실 홈에서 울산 현대모비스를 연장 끝에 99-96으로 이겼습니다. 4쿼터에 15점 차까지 뒤졌지만 종료 직전 칸터의 3점슛으로 동점을 만들었습니다. 15승 8패가 된 삼성은 안양 정관장과 공동 1위입니다.",
+      "source": "중부매일",
+      "url": "https://www.jbnews.com/news/articleView.html?idxno=1518792",
+      "related": "kbl-vleague-christmas-schedule-2026",
+      "kw": [
+        "서울 삼성",
+        "KBL 순위"
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "sport": "soccer",
+      "title": "정상빈, 세인트루이스와 결별… 자유계약 신분",
+      "summary": "미국 MLS 세인트루이스 시티가 구단 공식 SNS로 공격수 정상빈과의 작별을 알렸습니다. 2026시즌으로 계약이 끝나 이적료 없이 새 팀과 계약할 수 있습니다. 다음 행선지는 아직 정해지지 않았습니다.",
+      "source": "이투데이",
+      "url": "https://www.etoday.co.kr/news/view/2664370",
+      "related": "",
+      "kw": [
+        "정상빈"
+      ]
+    },
     {
       "date": "2026-12-21",
       "sport": "soccer",

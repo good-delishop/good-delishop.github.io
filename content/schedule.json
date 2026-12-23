@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "games": [
   {
    "sport": "basketball",
@@ -152,7 +152,8 @@
    "match": "서울 삼성 vs 울산 현대모비스",
    "venue": "잠실학생체육관",
    "tv": "",
-   "url": "https://www.kbl.or.kr/match/schedule"
+   "url": "https://www.kbl.or.kr/match/schedule",
+   "result": "99:96"
   },
   {
    "sport": "volleyball",
@@ -162,7 +163,8 @@
    "match": "대한항공 vs 현대캐피탈",
    "venue": "인천계양체육관",
    "tv": "",
-   "url": "https://sports.daum.net/schedule/vl?date=202612"
+   "url": "https://sports.daum.net/schedule/vl?date=202612",
+   "result": "3:1"
   },
   {
    "sport": "volleyball",
@@ -172,7 +174,8 @@
    "match": "GS칼텍스 vs 한국도로공사",
    "venue": "서울장충체육관",
    "tv": "",
-   "url": "https://sports.daum.net/schedule/wvl?date=202612"
+   "url": "https://sports.daum.net/schedule/wvl?date=202612",
+   "result": "0:3"
   },
   {
    "sport": "basketball",
@@ -703,6 +706,46 @@
    "venue": "김천실내체육관",
    "tv": "",
    "url": "https://sports.daum.net/schedule/wvl?date=202701"
+  },
+  {
+   "sport": "basketball",
+   "date": "2027-01-06",
+   "time": "19:00",
+   "comp": "KBL 정규리그",
+   "match": "대구 한국가스공사 vs 서울 SK",
+   "venue": "대구체육관",
+   "tv": "",
+   "url": "https://sports.daum.net/schedule/kbl?date=202701"
+  },
+  {
+   "sport": "volleyball",
+   "date": "2027-01-06",
+   "time": "19:00",
+   "comp": "V-리그 남자부",
+   "match": "한국전력 vs 대한항공",
+   "venue": "수원체육관",
+   "tv": "",
+   "url": "https://sports.daum.net/schedule/vl?date=202701"
+  },
+  {
+   "sport": "volleyball",
+   "date": "2027-01-06",
+   "time": "19:00",
+   "comp": "V-리그 여자부",
+   "match": "GS칼텍스 vs IBK기업은행",
+   "venue": "서울장충체육관",
+   "tv": "",
+   "url": "https://sports.daum.net/schedule/wvl?date=202701"
+  },
+  {
+   "sport": "volleyball",
+   "date": "2027-01-17",
+   "time": "",
+   "comp": "V-리그 올스타전",
+   "match": "K-스타 vs V-스타",
+   "venue": "제천체육관",
+   "tv": "",
+   "url": "https://www.news1.kr/sports/volleyball/6395208"
   }
  ]
 }
