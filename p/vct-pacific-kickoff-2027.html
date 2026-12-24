@@ -113,6 +113,10 @@ article .hero{width:100%;height:auto;aspect-ratio:1200/630;border-radius:12px;ma
 /* 체류: 읽기 진행·함께 읽기·다음 글·관련 경기·공감 */
 .rp{position:fixed;left:0;right:0;top:0;height:3px;z-index:40;pointer-events:none}
 .rp i{display:block;height:100%;width:0;background:var(--accent);transition:width .1s linear}
+.offb{display:block;margin:14px 0 18px;padding:13px 16px;border:1px solid #cfd9ee;border-radius:12px;background:#f4f7fd;text-decoration:none;color:#1a5fd0}
+.offb:hover{background:#eaf0fb}
+.offb span{display:block;font-size:15px;font-weight:700;line-height:1.45}
+.offb small{display:block;font-size:12.5px;color:#5f6775;margin-top:2px}
 .inrel{margin:22px 0;padding:14px 16px 6px;border-left:4px solid var(--accent);background:#fafbfc;border-radius:0 12px 12px 0}
 .inrel strong{display:block;font-size:14px;color:var(--main);margin-bottom:4px}
 .inrel a{display:block;text-decoration:none;padding:9px 0;border-top:1px solid var(--line)}
@@ -349,8 +353,9 @@ footer{background:var(--bg);color:#8a8f98;font-size:13px;padding:24px 0 calc(24p
 <nav class="drawer" id="drawer" aria-label="전체 메뉴">
 <div class="dh"><a class="logo" href="../index.html">스포츠 <span>한눈정리</span></a><button class="x" type="button" aria-label="메뉴 닫기" data-close>✕</button></div>
 <p class="lbl">메뉴</p>
-<a class="m" href="../index.html"><span>홈 (전체 글)</span><small>9</small></a>
-<a class="m" href="../category/issues.html"><span><i class="dot" style="background:#e63946"></i>스포츠 이슈</span><small>34</small></a><a class="m" href="../category/schedule.html"><span><i class="dot" style="background:#5b3c9e"></i>경기 일정</span><small>60</small></a><a class="m" href="../category/soccer.html"><span><i class="dot" style="background:#1b7a43"></i>축구</span><small>2</small></a><a class="m" href="../category/baseball.html"><span><i class="dot" style="background:#1f4e9c"></i>야구</span><small>2</small></a><a class="m" href="../category/basket-volley.html"><span><i class="dot" style="background:#c2541b"></i>농구·배구</span><small>2</small></a><a class="m on" href="../category/esports.html"><span><i class="dot" style="background:#7048e8"></i>e스포츠</span><small>2</small></a>
+<a class="m" href="../index.html"><span>홈 (전체 글)</span><small>11</small></a>
+<a class="m" href="../category/issues.html"><span><i class="dot" style="background:#e63946"></i>스포츠 이슈</span><small>34</small></a><a class="m" href="../category/schedule.html"><span><i class="dot" style="background:#5b3c9e"></i>경기 일정</span><small>60</small></a><a class="m" href="../category/soccer.html"><span><i class="dot" style="background:#1b7a43"></i>축구</span><small>2</small></a><a class="m" href="../category/baseball.html"><span><i class="dot" style="background:#1f4e9c"></i>야구</span><small>2</small></a><a class="m" href="../category/basket-volley.html"><span><i class="dot" style="background:#c2541b"></i>농구·배구</span><small>2</small></a><a class="m on" href="../category/esports.html"><span><i class="dot" style="background:#7048e8"></i>e스포츠</span><small>4</small></a>
+<a class="m" href="../category/game-updates.html"><span><i class="dot" style="background:#7048e8"></i>게임 업데이트</span><small>2</small></a>
 <p class="ft">스포츠 한눈정리 · 관리자 good-delishop<br>2026.12.21 개설 · 매일 업데이트<br><a href="../about.html">사이트 소개</a> · <a href="../privacy.html">개인정보 처리방침</a></p>
 </nav>
 <main><div class="wrap">
@@ -361,6 +366,7 @@ footer{background:var(--bg);color:#8a8f98;font-size:13px;padding:24px 0 calc(24p
 <p class="meta">작성 2026-12-24 · 최종 업데이트 2026-12-24<span class="vc" hidden> · 조회 <b></b></span></p>
 <img class="hero" src="../images/vct-pacific-kickoff-2027.png" alt="VCT 퍼시픽 2027 킥오프 일정·대진표: 젠지·T1·바렐 경기 시간과 중계" width="1200" height="630" fetchpriority="high">
 <div class="summary"><strong>📌 핵심 요약</strong><ul><li>2027년 1월 11일(월)~31일(일) 태국 방콕, 경기일마다 한국 시간 저녁 7시 시작</li><li>한국 대표는 젠지·T1·바렐 3팀, 개막전은 젠지 vs QT DIG∞</li><li>상위 3팀이 2월 20일 개막하는 마스터스 서울 진출</li></ul></div>
+
 <details class="toc"><summary>📋 목차</summary><ol><li><a href="#s1">한국 팀 첫 경기 일정</a></li><li><a href="#s2">1라운드 대진표</a></li><li><a href="#s3">참가팀 12팀</a></li><li><a href="#s4">대회 방식: 세 번 지면 탈락</a></li><li><a href="#s5">중계 보는 곳</a></li><li><a href="#s6">다음 대회: 마스터스 서울</a></li><li><a href="#s7">자주 묻는 질문</a></li></ol></details>
 <div class="body"><p><strong>2027 VCT 퍼시픽 킥오프는 1월 11일(월)부터 31일(일)까지 태국 방콕에서 열립니다.</strong> 경기일마다 한국 시간 저녁 7시에 첫 경기가 시작합니다. 한국 대표는 젠지, T1, 바렐(VARREL) 3팀입니다. 아래 일정은 12월 24일 기준이며 모두 한국 시간입니다.</p>
 
@@ -420,6 +426,7 @@ footer{background:var(--bg);color:#8a8f98;font-size:13px;padding:24px 0 calc(24p
 <p>젠지가 1월 11일 개막전에서 이기면 1월 13일(수) 저녁 7시에 T1과 맞붙습니다. 젠지가 지면 T1은 QT DIG∞와 경기합니다.</p>
 <h3>농심 레드포스는 왜 없나요?</h3>
 <p>한국 공개 예선에서 바렐에 1:3으로 져 이번 킥오프 본선에는 오르지 못했습니다.</p></div>
+
 <section class="rx" data-rx><p class="rxq">이 글, 어떠셨나요?</p><div class="rxb"><button type="button" data-t="good" aria-pressed="false"><i>👍</i><span>유익해요</span><b>0</b></button><button type="button" data-t="fun" aria-pressed="false"><i>🔥</i><span>흥미로워요</span><b>0</b></button><button type="button" data-t="wow" aria-pressed="false"><i>😮</i><span>놀라워요</span><b>0</b></button><button type="button" data-t="more" aria-pressed="false"><i>🙏</i><span>후속 원해요</span><b>0</b></button></div><p class="rxm meta" aria-live="polite"></p></section>
 <section class="pgm"><div class="sh2"><h2>📅 관련 다가오는 경기</h2><a href="../category/schedule.html">전체 일정 ›</a></div><section class="day"><h3>1월 11일 (월)</h3><div class="g" data-s="esports" data-date="2027-01-11">
 <div class="tm">19:00</div>

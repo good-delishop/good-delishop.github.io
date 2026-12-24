@@ -32,6 +32,12 @@ CATEGORIES = {      # id: (이름, 대표색)
     "esports": ("e스포츠", "#7048e8"),
     "schedule": ("경기 일정", "#5b3c9e"),
 }
+GAMES = {           # 게임 업데이트 요약 글(game: 값): id: (이름, 공식 공지 목록 주소)
+    "lol": ("롤", "https://www.leagueoflegends.com/ko-kr/news/tags/patch-notes/"),
+    "valorant": ("발로란트", "https://playvalorant.com/ko-kr/news/tags/patch-notes/"),
+    "pubg": ("배틀그라운드", "https://pubg.com/ko/news?category=patch_notes"),
+    "fconline": ("FC온라인", "https://fconline.nexon.com/news/notice/list"),
+}
 SPORTS = {          # 이슈·일정용 종목: id: (이름, 대표색)
     "soccer": ("축구", "#1b7a43"),
     "baseball": ("야구", "#1f4e9c"),
@@ -83,8 +89,13 @@ def wrap(draw, text, font, width):
     return lines
 
 
+def post_label(p):
+    """글 분류 표시: 게임 업데이트 글은 '롤 업데이트'처럼 게임 이름으로"""
+    return f"{GAMES[p['game']][0]} 업데이트" if p.get("game") in GAMES else CATEGORIES[p["category"]][0]
+
+
 def make_thumb(post, out):
-    name, color = CATEGORIES[post["category"]]
+    name, color = post_label(post), CATEGORIES[post["category"]][1]
     W, H = 1200, 630
     base = tuple(int(color[i:i + 2], 16) for i in (1, 3, 5))
     img = Image.new("RGB", (W, H), base)
@@ -203,6 +214,10 @@ article .hero{width:100%;height:auto;aspect-ratio:1200/630;border-radius:12px;ma
 /* 체류: 읽기 진행·함께 읽기·다음 글·관련 경기·공감 */
 .rp{position:fixed;left:0;right:0;top:0;height:3px;z-index:40;pointer-events:none}
 .rp i{display:block;height:100%;width:0;background:var(--accent);transition:width .1s linear}
+.offb{display:block;margin:14px 0 18px;padding:13px 16px;border:1px solid #cfd9ee;border-radius:12px;background:#f4f7fd;text-decoration:none;color:#1a5fd0}
+.offb:hover{background:#eaf0fb}
+.offb span{display:block;font-size:15px;font-weight:700;line-height:1.45}
+.offb small{display:block;font-size:12.5px;color:#5f6775;margin-top:2px}
 .inrel{margin:22px 0;padding:14px 16px 6px;border-left:4px solid var(--accent);background:#fafbfc;border-radius:0 12px 12px 0}
 .inrel strong{display:block;font-size:14px;color:var(--main);margin-bottom:4px}
 .inrel a{display:block;text-decoration:none;padding:9px 0;border-top:1px solid var(--line)}
@@ -611,6 +626,7 @@ def page(title, desc, path, body, cat=None, og_image=None, jsonld=None, ptype="w
 <p class="lbl">메뉴</p>
 <a class="m{" on" if cat is None and path == "" else ""}" href="{r}index.html"><span>홈 (전체 글)</span><small>{COUNTS.get("_posts", 0)}</small></a>
 {menu}
+<a class="m" href="{r}category/game-updates.html"><span><i class="dot" style="background:#7048e8"></i>게임 업데이트</span><small>{COUNTS.get("_gup", 0)}</small></a>
 <p class="ft">{SITE_NAME} · 관리자 good-delishop<br>{SITE_START.replace("-", ".")} 개설 · 매일 업데이트<br><a href="{r}about.html">사이트 소개</a> · <a href="{r}privacy.html">개인정보 처리방침</a></p>
 </nav>
 <main><div class="wrap">
@@ -631,7 +647,7 @@ def page(title, desc, path, body, cat=None, og_image=None, jsonld=None, ptype="w
 
 
 def card(p, r="../", tag="h3"):
-    name, color = CATEGORIES[p["category"]]
+    name, color = post_label(p), CATEGORIES[p["category"]][1]
     return f"""<a class="row" href="{r}p/{p['slug']}.html"><div class="tx">
 <span class="nb" data-pub="{p['date']}" data-up="{p['updated']}" hidden></span><span class="tag" style="background:{color}">{name}</span>
 <{tag}>{esc(p['title'])}</{tag}><p class="desc">{esc(p['description'])}</p>
@@ -640,7 +656,7 @@ def card(p, r="../", tag="h3"):
 
 
 def feat(p, r=""):
-    name, color = CATEGORIES[p["category"]]
+    name, color = post_label(p), CATEGORIES[p["category"]][1]
     ups = max(len(p.get("history") or []) - 1, 0)
     extra = f'<span class="fx"><span data-since="{p["date"]}">{p["date"]} 첫 작성</span>{f" · 업데이트 {ups}회" if ups else ""}</span>'
     return f"""<a class="feat" href="{r}p/{p['slug']}.html">
@@ -812,6 +828,7 @@ def build(src=None, out=None, data=None):
     COUNTS.clear()
     COUNTS["_posts"] = len(posts)
     COUNTS["_issues"] = len(issues)
+    COUNTS["_gup"] = len([p for p in posts if p.get("game")])
     COUNTS["_games"] = len(games)
     for p in posts:
         COUNTS[p["category"]] = COUNTS.get(p["category"], 0) + 1
@@ -826,8 +843,10 @@ def build(src=None, out=None, data=None):
         sources = "".join(
             f'<li><a href="{esc(u)}" rel="nofollow noopener" target="_blank">{esc(t)}</a></li>'
             for u, t in p["sources"])
-        others = [r for r in posts if r is not p and r["category"] == p["category"]] + \
-                 [r for r in posts if r is not p and r["category"] != p["category"]]
+        others = [r for r in posts if r is not p]
+        others.sort(key=lambda r: (bool(p.get("game")) and r.get("game") != p.get("game"),   # 게임 글은 같은 게임 → 다른 게임 순
+                                   bool(r.get("game")) != bool(p.get("game")) and r["category"] == p["category"],
+                                   r["category"] != p["category"]))
         nxt = others[0] if others else None
         inrel = others[1:3]
         related = others[3:6] or others[:3]
@@ -846,7 +865,7 @@ def build(src=None, out=None, data=None):
         pg = [g for g in games if g.get("sport") in SP.get(p["category"], ()) and g["date"] >= today and not g.get("result")]
         pg = sorted(pg, key=lambda g: (g["date"], g.get("time", "")))[:3]
         pgames = ""
-        if pg:
+        if pg and not p.get("game"):
             gh, _ = games_html(pg, today)
             pgames = ('<section class="pgm"><div class="sh2"><h2>📅 관련 다가오는 경기</h2><a href="../category/schedule.html">전체 일정 ›</a></div>'
                       + gh + '</section>')
@@ -860,6 +879,11 @@ def build(src=None, out=None, data=None):
         if nxt:
             nextc = ('<a class="nextp" href="' + nxt["slug"] + '.html"><img src="../images/' + nxt["slug"] + '.png" alt="" loading="lazy" width="1200" height="630">'
                      '<span class="nl">다음 글 ›</span><b>' + esc(nxt["title"]) + '</b><small>' + CATEGORIES[nxt["category"]][0] + ' · ' + esc(nxt["description"][:60]) + '…</small></a>')
+        offb = ""
+        if p.get("official"):
+            ou, _, ot = p["official"].partition(" ")
+            offb = f'<a class="offb" href="{esc(ou)}" rel="nofollow noopener" target="_blank"><span>📄 {esc(ot)}</span><small>공식 홈페이지에서 전체 내용 보기 ↗</small></a>'
+        crumb = '<a href="../category/game-updates.html">게임 업데이트</a>' if p.get("game") else ""
         toc = ""
         if len(heads) >= 3:
             items = "".join(f'<li><a href="#s{i}">{esc(h)}</a></li>' for i, h in enumerate(heads, 1))
@@ -885,21 +909,23 @@ def build(src=None, out=None, data=None):
 </form>
 <ul class="cl"></ul><p class="cempty meta">아직 댓글이 없어요. 첫 댓글을 남겨 보세요.</p></section>"""
         body = f"""<div class="rp" aria-hidden="true"><i></i></div><article data-slug="{p['slug']}">
-<p class="crumb"><a href="../index.html">홈</a> › <a href="../category/{p['category']}.html">{name}</a></p>
-<span class="nb" data-pub="{p['date']}" data-up="{p['updated']}" hidden></span><span class="tag" style="background:{color}">{name}</span>
+<p class="crumb"><a href="../index.html">홈</a> › <a href="../category/{p['category']}.html">{name}</a>{" › " + crumb if crumb else ""}</p>
+<span class="nb" data-pub="{p['date']}" data-up="{p['updated']}" hidden></span><span class="tag" style="background:{color}">{post_label(p)}</span>
 <h1>{esc(p['title'])}</h1>
 <p class="meta">작성 {p['date']} · 최종 업데이트 {p['updated']}<span class="vc" hidden> · 조회 <b></b></span></p>
 <img class="hero" src="../images/{p['slug']}.png" alt="{esc(p['title'])}" width="1200" height="630" fetchpriority="high">
 <div class="summary"><strong>📌 핵심 요약</strong><ul>{summary}</ul></div>
+{offb}
 {toc}
 <div class="body">{body_html}</div>
+{offb}
 {react}
 {pgames}
 {riss}
 <div class="sources"><strong>출처</strong><ul>{sources}</ul>
 <p class="notice">이 글은 위 출처를 바탕으로 직접 요약·정리한 내용입니다. 이후 변경 사항은 확인되는 대로 업데이트합니다.</p></div>
 {hist}
-<div class="actions"><button class="pri" type="button" data-share>공유하기</button><a href="../category/{p['category']}.html">{name} 글 더 보기</a></div>
+<div class="actions"><button class="pri" type="button" data-share>공유하기</button>{'<a href="../category/game-updates.html">게임 업데이트 더 보기</a>' if p.get("game") else f'<a href="../category/{p["category"]}.html">{name} 글 더 보기</a>'}</div>
 {nextc}
 </article>
 {comments}
@@ -919,9 +945,10 @@ def build(src=None, out=None, data=None):
     # 메인
     intro = f'<div class="intro"><h1>{SITE_NAME}</h1><p>{SITE_DESC}</p></div>'
     home_secs = ""
+    top = next((p for p in posts if not p.get("game")), posts[0] if posts else None)   # 메인 대표 글은 스포츠 글로
     if posts:
         home_secs += ('<section class="sec"><div class="sh2"><span class="no new">NEW</span><h2>새로 올라온 정리 글</h2></div>'
-                      '<p class="shs">가장 최근에 작성·업데이트한 글이에요</p>' + feat(posts[0]) + '</section>')
+                      '<p class="shs">가장 최근에 작성·업데이트한 글이에요</p>' + feat(top) + '</section>')
     if issues:
         home_secs += ('<section class="sec"><div class="sh2"><span class="no">01</span><h2>오늘의 스포츠 이슈</h2><a href="category/issues.html">전체 ›</a></div>'
                       '<p class="shs">최근 보도된 소식을 짧게 정리했어요 · 카드를 누르면 자세히</p>'
@@ -934,7 +961,7 @@ def build(src=None, out=None, data=None):
     home_secs += ('<section class="sec popsec" hidden><div class="sh2"><span class="no">03</span><h2>많이 본 글</h2></div>'
                   '<p class="shs">방문자들이 많이 읽은 글이에요 (중복 방문 제외)</p><div class="pop">' + pop + '</div></section>')
     home_secs += ('<section class="sec"><div class="sh2"><span class="no">04</span><h2>전체 정리 글</h2></div>'
-                  '<p class="shs">최근 업데이트 순</p><div class="list">' + "".join(card(p, "", "h3") for p in posts[1:]) + "</div></section>")
+                  '<p class="shs">최근 업데이트 순</p><div class="list">' + "".join(card(p, "", "h3") for p in posts if p is not top) + "</div></section>")
     (out / "index.html").write_text(
         page(HOME_TITLE, SITE_DESC, "",
              intro + home_secs,
@@ -1028,6 +1055,28 @@ def build(src=None, out=None, data=None):
                      "축구, 야구, 농구, 배구, e스포츠 종목별 주요 경기 일정을 한국시간 기준으로 정리합니다.",
                      "category/schedule.html", sch, cat="schedule"), encoding="utf-8")
             continue
+        if cid == "esports":
+            gup = [p for p in items if p.get("game")]
+            rest = [p for p in items if not p.get("game")]
+            inner = (('<section class="sec"><div class="sh2"><h2>🎮 게임 업데이트 요약</h2><a href="game-updates.html">전체 ›</a></div>'
+                      '<p class="shs">긴 패치노트에서 꼭 알아야 할 것만 골랐어요</p><div class="list">' + "".join(card(p) for p in gup[:3]) + '</div></section>') if gup else "") \
+                + '<section class="sec"><div class="sh2"><h2>🏆 대회·로스터</h2></div><div class="list">' + "".join(card(p) for p in rest) + '</div></section>'
+            (out / "category" / "esports.html").write_text(
+                page(f"{CAT_SEO[cid][0]} | {SITE_NAME}", CAT_SEO[cid][1], "category/esports.html",
+                     f'<div class="intro"><h1>{name} 소식</h1><p>{CAT_SEO[cid][1]}</p></div>{inner}', cat=cid), encoding="utf-8")
+            secs = ""
+            for gid, (gn, gurl) in sorted(GAMES.items(), key=lambda x: next((n for n, p in enumerate(gup) if p["game"] == x[0]), 999)):
+                gp = [p for p in gup if p["game"] == gid]
+                secs += (f'<section class="sec" id="{gid}"><div class="sh2"><h2>{gn} 업데이트</h2></div>'
+                         + (f'<div class="list">{"".join(card(p) for p in gp)}</div>' if gp else '<p class="shs">다음 큰 업데이트부터 정리해 드려요.</p>')
+                         + f'<a class="offb" href="{esc(gurl)}" rel="nofollow noopener" target="_blank"><span>📄 {gn} 공식 공지 목록</span><small>공식 홈페이지로 이동 ↗</small></a></section>')
+            gt = "게임 업데이트 요약 - 롤·발로란트·배그·FC온라인 패치노트 핵심"
+            gd = "롤, 발로란트, 배틀그라운드, FC온라인 패치노트에서 밸런스 조정, 이벤트, 버그 수정 등 꼭 알아야 할 내용만 짧게 정리합니다."
+            (out / "category" / "game-updates.html").write_text(
+                page(f"{gt} | {SITE_NAME}", gd, "category/game-updates.html",
+                     f'<p class="crumb"><a href="../index.html">홈</a> › <a href="esports.html">e스포츠</a></p><div class="intro"><h1>게임 업데이트 요약</h1><p>{gd}</p></div>{secs}',
+                     cat="esports"), encoding="utf-8")
+            continue
         inner = "".join(card(p, "../", "h2") for p in items) or '<p class="meta">곧 새 글이 올라옵니다.</p>'
         (out / "category" / f"{cid}.html").write_text(
             page(f"{CAT_SEO[cid][0]} | {SITE_NAME}", CAT_SEO[cid][1], f"category/{cid}.html",
@@ -1112,7 +1161,7 @@ def build(src=None, out=None, data=None):
         return ", ".join(k) if isinstance(k, list) else k
     sidx = []
     for p in posts:
-        sidx.append({"t": "p", "ti": p["title"], "tx": p["description"], "k": kw(p) + " " + CATEGORIES[p["category"]][0],
+        sidx.append({"t": "p", "ti": p["title"], "tx": p["description"], "k": kw(p) + " " + CATEGORIES[p["category"]][0] + (" 게임 업데이트 패치노트" if p.get("game") else ""),
                      "u": f"p/{p['slug']}.html", "d": p["updated"], "c": CATEGORIES[p["category"]][0]})
     for it in issues:
         u = issue_home(it, issues.index(it))
@@ -1173,7 +1222,7 @@ def build(src=None, out=None, data=None):
     # sitemap / rss / robots
     urls = [(f"{SITE_URL}/", posts[0]["updated"] if posts else "")] + \
            [(f"{SITE_URL}/p/{p['slug']}.html", p["updated"]) for p in posts] + \
-           [(f"{SITE_URL}/category/{c}.html", "") for c in CATEGORIES] + [(f"{SITE_URL}/category/issues.html", iss_up), (f"{SITE_URL}/about.html", today)] + \
+           [(f"{SITE_URL}/category/{c}.html", "") for c in CATEGORIES] + [(f"{SITE_URL}/category/game-updates.html", max((p["updated"] for p in posts if p.get("game")), default="")), (f"{SITE_URL}/category/issues.html", iss_up), (f"{SITE_URL}/about.html", today)] + \
            [(f"{SITE_URL}/archive/issues-{ym}.html", max(i["date"] for i in its)) for ym, its in months.items()]
     sm = "".join(f"<url><loc>{u}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>\n" for u, d in urls)
     (out / "sitemap.xml").write_text(
