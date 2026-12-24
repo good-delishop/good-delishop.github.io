@@ -83,7 +83,10 @@ def main():
     if a.text:
         t = text(get(a.text))
         i = t.rfind("목록으로 돌아가기")   # FC온라인 상단 메뉴 제거
-        print(t[max(i, 0):][:a.max])
+        t = t[max(i, 0):]
+        print(t[:a.max])
+        if len(t) > a.max:
+            print(f"... (뒤에 {len(t) - a.max}자 더 있음: --max {len(t)} 로 다시 읽기)")
         return
     used = "".join(f.read_text(encoding="utf-8") for f in (Path(__file__).parent.parent / "content/posts").glob("*.html"))
 
