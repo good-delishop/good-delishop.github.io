@@ -779,6 +779,36 @@
    "venue": "제천체육관",
    "tv": "",
    "url": "https://www.news1.kr/sports/volleyball/6395208"
+  },
+  {
+   "sport": "esports",
+   "date": "2027-01-11",
+   "time": "19:00",
+   "comp": "VCT 퍼시픽 킥오프",
+   "match": "젠지 vs QT DIG∞",
+   "venue": "방콕 센트럴월드 라이브",
+   "tv": "유튜브 VCT KR·SOOP·치지직",
+   "url": "https://valorantesports.com/ko-KR/event/117285994907820018"
+  },
+  {
+   "sport": "esports",
+   "date": "2027-01-13",
+   "time": "19:00",
+   "comp": "VCT 퍼시픽 킥오프",
+   "match": "T1 vs 젠지·QT DIG∞ 승자",
+   "venue": "방콕 센트럴월드 라이브",
+   "tv": "유튜브 VCT KR·SOOP·치지직",
+   "url": "https://valorantesports.com/ko-KR/event/117285994907820018"
+  },
+  {
+   "sport": "esports",
+   "date": "2027-01-13",
+   "time": "22:00",
+   "comp": "VCT 퍼시픽 킥오프",
+   "match": "바렐 vs 제타·크레이지 라쿤 승자",
+   "venue": "방콕 센트럴월드 라이브",
+   "tv": "유튜브 VCT KR·SOOP·치지직",
+   "url": "https://valorantesports.com/ko-KR/event/117285994907820018"
   }
  ]
 }
