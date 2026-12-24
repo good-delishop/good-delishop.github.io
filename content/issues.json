@@ -1,325 +1,403 @@
 {
-  "updated": "2026-12-23",
-  "items": [
-    {
-      "date": "2026-12-23",
-      "sport": "baseball",
-      "title": "프로야구 FA 총액 998억 원, 역대 최고 기록",
-      "summary": "FA 22명 중 15명이 계약하면서 총액이 998억 원으로 집계됐습니다. 종전 최고였던 2022년의 989억 원을 넘어섰습니다. 아직 7명이 남아 있어 사상 첫 1000억 원 돌파도 가능합니다.",
-      "source": "뉴시스",
-      "url": "https://www.newsis.com/view/NISX20261222_0003919990",
-      "related": "kbo-fa-status-2026-12",
-      "kw": [
-        "프로야구 FA"
-      ]
-    },
-    {
-      "date": "2026-12-22",
-      "sport": "soccer",
-      "title": "이강인, 2년 연속 KFA 올해의 선수",
-      "summary": "아틀레티코 마드리드 이강인이 2026 대한축구협회 어워즈에서 남자 올해의 선수로 뽑혔습니다. 합산 41.7점으로 엄지성(25.0점)과 손흥민(16.7점)을 앞섰습니다. 여자 올해의 선수는 김혜리입니다.",
-      "source": "연합뉴스",
-      "url": "https://www.yna.co.kr/view/AKR20261222136400007",
-      "related": "korean-players-europe-2026-27",
-      "kw": [
-        "이강인",
-        "올해의 선수"
-      ]
-    },
-    {
-      "date": "2026-12-22",
-      "sport": "volleyball",
-      "title": "V-리그 올스타 40명 확정, 페이즈·최정민 1위",
-      "summary": "한국배구연맹이 2027년 1월 17일 제천체육관에서 열리는 올스타전 출전 선수 40명을 발표했습니다. 남자부는 OK저축은행 페이즈(45.67점), 여자부는 IBK기업은행 최정민(45.44점)이 투표 1위입니다. 한선수와 신영석은 통산 15번째로 출전합니다.",
-      "source": "뉴스1",
-      "url": "https://www.news1.kr/sports/volleyball/6395208",
-      "related": "v-league-allstar-2027",
-      "kw": [
-        "배구 올스타전",
-        "최정민",
-        "페이즈"
-      ]
-    },
-    {
-      "date": "2026-12-22",
-      "sport": "esports",
-      "title": "LCK, 디플러스 기아 슬롯 매각 직접 주도 추진",
-      "summary": "LCK가 디플러스 기아 운영사의 선수·코치 미지급금 등 계약 의무 불이행을 확인했다고 밝혔습니다. 계약은 당장 해지하지 않고, 리그가 슬롯 매각을 주도하는 방안을 협의 중입니다. 새 인수자를 찾을 때 기존 선수단 승계를 최우선으로 고려합니다.",
-      "source": "LoL e스포츠",
-      "url": "https://lolesports.com/ko-kr/news/lck-statement-on-dplus-kia",
-      "related": "lck-2027-roster",
-      "kw": [
-        "디플러스 기아",
-        "LCK"
-      ]
-    },
-    {
-      "date": "2026-12-22",
-      "sport": "basketball",
-      "title": "삼성, 연장 끝 현대모비스 꺾고 공동 선두",
-      "summary": "서울 삼성이 잠실 홈에서 울산 현대모비스를 연장 끝에 99-96으로 이겼습니다. 4쿼터에 15점 차까지 뒤졌지만 종료 직전 칸터의 3점슛으로 동점을 만들었습니다. 15승 8패가 된 삼성은 안양 정관장과 공동 1위입니다.",
-      "source": "중부매일",
-      "url": "https://www.jbnews.com/news/articleView.html?idxno=1518792",
-      "related": "kbl-vleague-christmas-schedule-2026",
-      "kw": [
-        "서울 삼성",
-        "KBL 순위"
-      ]
-    },
-    {
-      "date": "2026-12-22",
-      "sport": "soccer",
-      "title": "정상빈, 세인트루이스와 결별… 자유계약 신분",
-      "summary": "미국 MLS 세인트루이스 시티가 구단 공식 SNS로 공격수 정상빈과의 작별을 알렸습니다. 2026시즌으로 계약이 끝나 이적료 없이 새 팀과 계약할 수 있습니다. 다음 행선지는 아직 정해지지 않았습니다.",
-      "source": "이투데이",
-      "url": "https://www.etoday.co.kr/news/view/2664370",
-      "related": "",
-      "kw": [
-        "정상빈"
-      ]
-    },
-    {
-      "date": "2026-12-21",
-      "sport": "soccer",
-      "title": "황희찬 2경기 연속골, 샬케 시즌 첫 홈 승리",
-      "summary": "샬케04 황희찬이 묀헨글라트바흐와의 홈 경기에서 선제골을 넣으며 2경기 연속 득점했습니다. 샬케는 2-1로 이겨 시즌 첫 홈 승리와 2연승을 거뒀습니다. 옌스 카스트로프와의 코리안 더비에서도 웃었습니다.",
-      "source": "스타뉴스",
-      "url": "https://www.starnewskorea.com/sports/2026/12/21/2026122108115447083",
-      "related": "korean-players-europe-2026-27",
-      "kw": [
-        "황희찬",
-        "황희찬 샬케"
-      ]
-    },
-    {
-      "date": "2026-12-21",
-      "sport": "baseball",
-      "title": "두산, 박동원·배정대 영입 후 외부 FA 시장 철수",
-      "summary": "두산이 포수 박동원과 외야수 배정대를 데려온 뒤 외부 FA 영입을 마무리한다고 밝혔습니다. 내부 FA 투수 박치국과는 협상을 이어갑니다.",
-      "source": "스포츠경향",
-      "url": "https://sports.khan.co.kr/article/202612211639003",
-      "related": "kbo-fa-status-2026-12",
-      "kw": [
-        "두산 FA",
-        "박치국"
-      ]
-    },
-    {
-      "date": "2026-12-21",
-      "sport": "basketball",
-      "title": "여자농구 신한은행, 하나은행 72-47 꺾고 단독 선두",
-      "summary": "신한은행이 하나은행을 25점 차로 이기고 여자프로농구 단독 선두에 올랐습니다. 새 아시아쿼터 선수 델라로사가 데뷔전에서 12점 6리바운드를 올렸습니다.",
-      "source": "뉴스핌",
-      "url": "https://www.newspim.com/news/view/20261221001207",
-      "related": "",
-      "kw": [
-        "신한은행 농구단",
-        "여자농구"
-      ]
-    },
-    {
-      "date": "2026-12-21",
-      "sport": "etc",
-      "title": "스노보드 최가온, 체육기자연맹 올해의 선수상",
-      "summary": "밀라노 코르티나 동계올림픽 스노보드 하프파이프 금메달리스트 최가온이 한국체육기자연맹이 뽑은 올해의 선수상을 받았습니다. 새 시즌 목표로는 세계선수권 무대를 꼽았습니다.",
-      "source": "KBS 뉴스",
-      "url": "https://news.kbs.co.kr/news/view.do?ncd=8744638",
-      "related": "",
-      "kw": [
-        "최가온",
-        "스노보드 최가온"
-      ]
-    },
-    {
-      "date": "2026-12-21",
-      "sport": "baseball",
-      "title": "두산, FA 포수 박동원 영입… 4년 최대 50억 원",
-      "summary": "두산 베어스가 LG에서 FA로 풀린 포수 박동원과 4년 최대 50억 원(계약금 26억·연봉 12억·인센티브 12억)에 계약했습니다. 양의지와 함께 베테랑 포수 2명을 갖추게 됐습니다.",
-      "source": "뉴시스",
-      "url": "https://www.newsis.com/view/NISX20261221_0003917572",
-      "related": "kbo-fa-status-2026-12",
-      "kw": [
-        "박동원",
-        "두산"
-      ]
-    },
-    {
-      "date": "2026-12-21",
-      "sport": "baseball",
-      "title": "배정대, 사인 앤드 트레이드로 두산행… 김기연·천현재 KT로",
-      "summary": "KT와 3년 최대 14억 원에 FA 계약한 외야수 배정대가 곧바로 두산으로 옮겼습니다. 두산은 대가로 포수 김기연과 외야수 천현재를 KT에 보냈습니다. 이로써 FA 22명 중 15명이 계약을 마쳤습니다.",
-      "source": "오마이스타",
-      "url": "https://star.ohmynews.com/NWS_Web/OhmyStar/at_pg.aspx?CNTN_CD=A0003296146",
-      "related": "kbo-fa-status-2026-12",
-      "kw": [
-        "배정대",
-        "사인 앤드 트레이드"
-      ]
-    },
-    {
-      "date": "2026-12-21",
-      "sport": "soccer",
-      "title": "FC서울 유망주 정하원, 덴마크 미트윌란 이적 합의",
-      "summary": "FC서울이 고교생 준프로 선수 정하원의 덴마크 미트윌란 이적에 합의했다고 발표했습니다. FIFA 규정상 만 18세가 되는 2027년 4월에 정식 합류하며, 미트윌란에는 조규성이 뛰고 있습니다.",
-      "source": "뉴스핌",
-      "url": "https://www.newspim.com/news/view/20261221001110",
-      "related": "midtjylland-korean-players",
-      "kw": [
-        "정하원",
-        "미트윌란"
-      ]
-    },
-    {
-      "date": "2026-12-20",
-      "sport": "soccer",
-      "title": "레인저스 김민수, 하츠전 득점으로 2경기 연속골",
-      "summary": "스코틀랜드 레인저스의 20세 미드필더 김민수가 하츠와의 리그 경기에서 후반 골을 넣어 2경기 연속골을 기록했습니다. 레인저스는 4-1로 크게 이겼고, 김민수는 12월에만 3골을 넣었습니다.",
-      "source": "더파노라마",
-      "url": "https://www.ftimes.kr/news/articleView.html?idxno=41799",
-      "related": "korean-players-europe-2026-27",
-      "kw": [
-        "김민수 레인저스",
-        "김민수 축구선수"
-      ]
-    },
-    {
-      "date": "2026-12-20",
-      "sport": "volleyball",
-      "title": "삼성화재, OK저축은행 3-0 완파하고 남자부 3위로",
-      "summary": "삼성화재가 홈에서 OK저축은행을 세트 점수 3-0으로 꺾고 승점 23으로 3위에 올랐습니다. 남자부는 현대캐피탈(26점)·한국전력(24점)·삼성화재(23점)가 촘촘한 선두 경쟁 중입니다.",
-      "source": "뉴스1",
-      "url": "https://www.news1.kr/sports/volleyball/6392835",
-      "related": "kbl-vleague-christmas-schedule-2026",
-      "kw": [
-        "삼성화재",
-        "V리그"
-      ]
-    },
-    {
-      "date": "2026-12-20",
-      "sport": "basketball",
-      "title": "프로농구 선두 정관장, 2위 삼성과 0.5경기 차",
-      "summary": "선두 정관장이 20일 한국가스공사에 92-99로 지고, 2위 삼성은 KT를 꺾으면서 두 팀 격차가 0.5경기로 좁혀졌습니다. 두 팀은 12월 31일 '농구영신' 경기에서 맞붙습니다.",
-      "source": "연합뉴스(네이트)",
-      "url": "https://m.news.nate.com/view/20261220n12861",
-      "related": "kbl-vleague-christmas-schedule-2026",
-      "kw": [
-        "정관장",
-        "KBL 순위"
-      ]
-    },
-    {
-      "date": "2026-12-20",
-      "sport": "baseball",
-      "title": "키움, FA 외야수 김호령과 4년 최대 55억 원 계약",
-      "summary": "키움 히어로즈가 FA 외야수 김호령과 4년 최대 55억 원에 계약했다고 발표했습니다. 이로써 이번 FA 시장 계약 완료 선수는 22명 중 13명이 됐습니다.",
-      "source": "연합뉴스(네이트)",
-      "url": "https://sports.news.nate.com/view/20261220n15070",
-      "related": "kbo-fa-status-2026-12",
-      "kw": [
-        "김호령",
-        "키움"
-      ]
-    },
-    {
-      "date": "2026-12-18",
-      "sport": "soccer",
-      "title": "모레노 감독 정식 취임 \"목표는 아시안컵 우승\"",
-      "summary": "12월 2일 정식 사령탑이 된 로베르트 모레노 감독이 18일 취임 기자회견을 열고 아시안컵 우승을 목표로 밝혔습니다. 주장은 계속 손흥민이 맡고, 선수 선발은 그때의 경기력을 기준으로 하겠다고 했습니다.",
-      "source": "재경일보",
-      "url": "https://news.jkn.co.kr/post/1176051",
-      "related": "asian-cup-2027-korea-schedule",
-      "kw": [
-        "모레노 감독",
-        "아시안컵"
-      ]
-    },
-    {
-      "date": "2026-12-18",
-      "sport": "baseball",
-      "title": "KT, 내부 FA 6명 중 1명만 계약… 사인 앤드 트레이드도 검토",
-      "summary": "KT 위즈는 내부 FA 6명 가운데 김상수와만 계약을 마쳤습니다. 구단은 남은 선수들과 협상을 이어가면서 사인 앤드 트레이드 가능성도 열어뒀고, 크리스마스 전후가 분수령으로 꼽힙니다.",
-      "source": "스타뉴스",
-      "url": "https://www.starnewskorea.com/sports/2026/12/18/2026121810291468432",
-      "related": "kbo-fa-status-2026-12",
-      "kw": [
-        "KT FA"
-      ]
-    },
-    {
-      "date": "2026-12-13",
-      "sport": "baseball",
-      "title": "프로야구 FA 누적 계약 총액, 역대 최초 1000억 원 돌파 눈앞",
-      "summary": "이번 스토브리그 FA 계약 총액이 KBO 역대 최초로 1000억 원 돌파를 앞두고 있습니다. 아직 계약하지 않은 선수들이 남아 있어 최종 규모는 더 커질 전망입니다.",
-      "source": "네이트 스포츠",
-      "url": "https://m.news.nate.com/view/20261213n13436",
-      "related": "kbo-fa-status-2026-12",
-      "kw": [
-        "FA 총액"
-      ]
-    },
-    {
-      "date": "2026-12-10",
-      "sport": "soccer",
-      "title": "벤투 전 대표팀 감독, 전북 현대 사령탑으로",
-      "summary": "2022 카타르 월드컵 16강을 이끈 파울루 벤투 감독이 전북 현대의 새 감독으로 선임됐습니다. 계약 기간은 2028년까지 2년이며, 내년 1월 입국해 2027시즌을 준비합니다.",
-      "source": "뉴스1",
-      "url": "https://www.news1.kr/sports/soccer/6382945",
-      "related": "",
-      "kw": [
-        "벤투",
-        "전북"
-      ]
-    },
-    {
-      "date": "2026-12-04",
-      "sport": "esports",
-      "title": "2027 LCK 10개 팀 주전 로스터 모두 확정",
-      "summary": "키움 DRX가 해태·루시드·스카웃·바이퍼·듀로 5명을 한꺼번에 발표하면서 LCK 10개 팀의 2027 주전 구성이 모두 끝났습니다. 제우스 T1 복귀, 데프트 농심 합류 등 큰 이동이 많았습니다.",
-      "source": "인사이트",
-      "url": "https://www.insight.co.kr/news/582783",
-      "related": "lck-2027-roster",
-      "kw": [
-        "LCK 로스터"
-      ]
-    },
-    {
-      "date": "2026-11-25",
-      "sport": "esports",
-      "title": "제우스, T1 복귀… 2029년까지 3년 계약",
-      "summary": "T1이 탑 라이너 제우스(최우제)의 복귀를 공식 발표했습니다. 계약 기간은 3년이며, 오너·페이커·페이즈·케리아와 다시 호흡을 맞춥니다.",
-      "source": "인벤",
-      "url": "https://www.inven.co.kr/webzine/news/?news=323842&site=lol",
-      "related": "lck-2027-roster",
-      "kw": [
-        "제우스",
-        "T1"
-      ]
-    },
-    {
-      "date": "2026-11-15",
-      "sport": "esports",
-      "title": "2026 롤드컵 결승, BLG가 젠지 3:1로 꺾고 우승",
-      "summary": "미국 뉴욕에서 열린 2026 롤드컵 결승에서 LPL의 BLG가 젠지를 3:1로 이기고 처음 우승했습니다. 젠지는 1세트를 먼저 따냈지만 이후 세 세트를 내줬습니다.",
-      "source": "엑스포츠뉴스",
-      "url": "https://www.xportsnews.com/article/2219665",
-      "related": "lck-2027-roster",
-      "kw": [
-        "롤드컵",
-        "젠지"
-      ]
-    },
-    {
-      "date": "2026-11-03",
-      "sport": "soccer",
-      "title": "아시안컵, 2027년 12월로 연기… 사우디 정세 영향",
-      "summary": "AFC가 2027년 1월 열릴 예정이던 사우디아라비아 아시안컵을 2027년 12월 23일~2028년 1월 21일로 연기했습니다. 바뀐 일정은 FIFA 최종 승인을 받을 예정이며, 새 경기 시간표는 아직 발표되지 않았습니다.",
-      "source": "SBS(네이트)",
-      "url": "https://m.news.nate.com/view/20261103n26434",
-      "related": "asian-cup-2027-korea-schedule",
-      "kw": [
-        "아시안컵 연기"
-      ]
-    }
-  ]
+ "updated": "2026-12-24",
+ "items": [
+  {
+   "date": "2026-12-24",
+   "sport": "soccer",
+   "title": "황희찬 분데스리가 첫 골, 12월 이달의 골 후보",
+   "summary": "샬케 황희찬이 함부르크전에서 넣은 분데스리가 데뷔골이 12월 이달의 골 후보 10개에 포함됐습니다. 황희찬은 이어진 묀헨글라트바흐전에서도 선제골을 넣어 2경기 연속 득점했습니다.",
+   "source": "마이데일리",
+   "url": "https://www.mydaily.co.kr/page/view/2026122400341511740",
+   "related": "korean-players-europe-2026-27",
+   "kw": [
+    "황희찬",
+    "황희찬 샬케"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "sport": "baseball",
+   "title": "NC 김주원, 10년 310억 원… 프로야구 역대 최고액",
+   "summary": "NC가 유격수 김주원과 연봉 252억 원, 옵션 58억 원을 합친 10년 310억 원 비FA 다년계약을 발표했습니다. 구자욱의 308억 원을 20일 만에 넘었습니다. 2027·2028시즌 뒤 메이저리그에 도전할 기회도 보장받았습니다.",
+   "source": "동아일보",
+   "url": "https://www.donga.com/news/Sports/article/all/20261224/135258561/2",
+   "related": "kim-joowon-non-fa-contract",
+   "kw": [
+    "김주원",
+    "NC"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "sport": "baseball",
+   "title": "한화, 새 외국인 타자 페어차일드와 80만 달러 계약",
+   "summary": "한화가 요나탄 페라자와 헤어지고 외야수 스튜어트 페어차일드를 총액 80만 달러에 영입했습니다. 올해 WBC에 대만 대표로 나와 한국전에서 홈런을 친 선수로, 수비 범위가 넓은 중견수입니다.",
+   "source": "연합뉴스",
+   "url": "https://www.yna.co.kr/amp/view/AKR20261223077600007",
+   "related": "",
+   "kw": [
+    "페어차일드",
+    "한화"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "sport": "basketball",
+   "title": "정관장, 리드 보내고 에르난데스 영입",
+   "summary": "프로농구 정관장이 데이본 리드와 결별하고 키 208cm의 드완 에르난데스를 데려왔습니다. 에르난데스는 DB와 KCC에서 뛴 경험이 있고, 지난 시즌 KCC의 챔피언결정전 우승을 함께했습니다.",
+   "source": "연합뉴스",
+   "url": "https://www.yna.co.kr/view/AKR20261223173800007",
+   "related": "kbl-vleague-christmas-schedule-2026",
+   "kw": [
+    "에르난데스",
+    "정관장"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "sport": "volleyball",
+   "title": "여자배구 샐러리캡 27억으로 축소… 선수들 반대 목소리",
+   "summary": "한국배구연맹이 2027-2028시즌부터 두 시즌 동안 여자부 샐러리캡을 30억 원에서 27억 원으로 줄이기로 했습니다. FA 제도도 함께 바뀌어 강소휘 등 선수들이 공개적으로 반대 의견을 냈습니다.",
+   "source": "스포츠동아",
+   "url": "https://sports.donga.com/sports/article/all/20261223/135254267/1",
+   "related": "",
+   "kw": [
+    "여자배구",
+    "강소휘"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "sport": "soccer",
+   "title": "김민재, 선발 7경기 무패로 전반기 마무리",
+   "summary": "바이에른 뮌헨 김민재가 분데스리가 전반기 14경기 중 9경기에 나섰고, 이 가운데 7경기에 선발로 뛰었습니다. 선발로 나온 경기에서 팀은 5승 2무로 한 번도 지지 않았습니다.",
+   "source": "스포츠경향",
+   "url": "https://sports.khan.co.kr/article/202612231329003",
+   "related": "korean-players-europe-2026-27",
+   "kw": [
+    "김민재",
+    "바이에른 뮌헨"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "sport": "baseball",
+   "title": "프로야구 FA 총액 998억 원, 역대 최고 기록",
+   "summary": "FA 22명 중 15명이 계약하면서 총액이 998억 원으로 집계됐습니다. 종전 최고였던 2022년의 989억 원을 넘어섰습니다. 아직 7명이 남아 있어 사상 첫 1000억 원 돌파도 가능합니다.",
+   "source": "뉴시스",
+   "url": "https://www.newsis.com/view/NISX20261222_0003919990",
+   "related": "kbo-fa-status-2026-12",
+   "kw": [
+    "프로야구 FA"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "sport": "soccer",
+   "title": "이강인, 2년 연속 KFA 올해의 선수",
+   "summary": "아틀레티코 마드리드 이강인이 2026 대한축구협회 어워즈에서 남자 올해의 선수로 뽑혔습니다. 합산 41.7점으로 엄지성(25.0점)과 손흥민(16.7점)을 앞섰습니다. 여자 올해의 선수는 김혜리입니다.",
+   "source": "연합뉴스",
+   "url": "https://www.yna.co.kr/view/AKR20261222136400007",
+   "related": "korean-players-europe-2026-27",
+   "kw": [
+    "이강인",
+    "올해의 선수"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "sport": "volleyball",
+   "title": "V-리그 올스타 40명 확정, 페이즈·최정민 1위",
+   "summary": "한국배구연맹이 2027년 1월 17일 제천체육관에서 열리는 올스타전 출전 선수 40명을 발표했습니다. 남자부는 OK저축은행 페이즈(45.67점), 여자부는 IBK기업은행 최정민(45.44점)이 투표 1위입니다. 한선수와 신영석은 통산 15번째로 출전합니다.",
+   "source": "뉴스1",
+   "url": "https://www.news1.kr/sports/volleyball/6395208",
+   "related": "v-league-allstar-2027",
+   "kw": [
+    "배구 올스타전",
+    "최정민",
+    "페이즈"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "sport": "esports",
+   "title": "LCK, 디플러스 기아 슬롯 매각 직접 주도 추진",
+   "summary": "LCK가 디플러스 기아 운영사의 선수·코치 미지급금 등 계약 의무 불이행을 확인했다고 밝혔습니다. 계약은 당장 해지하지 않고, 리그가 슬롯 매각을 주도하는 방안을 협의 중입니다. 새 인수자를 찾을 때 기존 선수단 승계를 최우선으로 고려합니다.",
+   "source": "LoL e스포츠",
+   "url": "https://lolesports.com/ko-kr/news/lck-statement-on-dplus-kia",
+   "related": "lck-2027-roster",
+   "kw": [
+    "디플러스 기아",
+    "LCK"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "sport": "basketball",
+   "title": "삼성, 연장 끝 현대모비스 꺾고 공동 선두",
+   "summary": "서울 삼성이 잠실 홈에서 울산 현대모비스를 연장 끝에 99-96으로 이겼습니다. 4쿼터에 15점 차까지 뒤졌지만 종료 직전 칸터의 3점슛으로 동점을 만들었습니다. 15승 8패가 된 삼성은 안양 정관장과 공동 1위입니다.",
+   "source": "중부매일",
+   "url": "https://www.jbnews.com/news/articleView.html?idxno=1518792",
+   "related": "kbl-vleague-christmas-schedule-2026",
+   "kw": [
+    "서울 삼성",
+    "KBL 순위"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "sport": "soccer",
+   "title": "정상빈, 세인트루이스와 결별… 자유계약 신분",
+   "summary": "미국 MLS 세인트루이스 시티가 구단 공식 SNS로 공격수 정상빈과의 작별을 알렸습니다. 2026시즌으로 계약이 끝나 이적료 없이 새 팀과 계약할 수 있습니다. 다음 행선지는 아직 정해지지 않았습니다.",
+   "source": "이투데이",
+   "url": "https://www.etoday.co.kr/news/view/2664370",
+   "related": "",
+   "kw": [
+    "정상빈"
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "sport": "soccer",
+   "title": "황희찬 2경기 연속골, 샬케 시즌 첫 홈 승리",
+   "summary": "샬케04 황희찬이 묀헨글라트바흐와의 홈 경기에서 선제골을 넣으며 2경기 연속 득점했습니다. 샬케는 2-1로 이겨 시즌 첫 홈 승리와 2연승을 거뒀습니다. 옌스 카스트로프와의 코리안 더비에서도 웃었습니다.",
+   "source": "스타뉴스",
+   "url": "https://www.starnewskorea.com/sports/2026/12/21/2026122108115447083",
+   "related": "korean-players-europe-2026-27",
+   "kw": [
+    "황희찬",
+    "황희찬 샬케"
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "sport": "baseball",
+   "title": "두산, 박동원·배정대 영입 후 외부 FA 시장 철수",
+   "summary": "두산이 포수 박동원과 외야수 배정대를 데려온 뒤 외부 FA 영입을 마무리한다고 밝혔습니다. 내부 FA 투수 박치국과는 협상을 이어갑니다.",
+   "source": "스포츠경향",
+   "url": "https://sports.khan.co.kr/article/202612211639003",
+   "related": "kbo-fa-status-2026-12",
+   "kw": [
+    "두산 FA",
+    "박치국"
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "sport": "basketball",
+   "title": "여자농구 신한은행, 하나은행 72-47 꺾고 단독 선두",
+   "summary": "신한은행이 하나은행을 25점 차로 이기고 여자프로농구 단독 선두에 올랐습니다. 새 아시아쿼터 선수 델라로사가 데뷔전에서 12점 6리바운드를 올렸습니다.",
+   "source": "뉴스핌",
+   "url": "https://www.newspim.com/news/view/20261221001207",
+   "related": "",
+   "kw": [
+    "신한은행 농구단",
+    "여자농구"
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "sport": "etc",
+   "title": "스노보드 최가온, 체육기자연맹 올해의 선수상",
+   "summary": "밀라노 코르티나 동계올림픽 스노보드 하프파이프 금메달리스트 최가온이 한국체육기자연맹이 뽑은 올해의 선수상을 받았습니다. 새 시즌 목표로는 세계선수권 무대를 꼽았습니다.",
+   "source": "KBS 뉴스",
+   "url": "https://news.kbs.co.kr/news/view.do?ncd=8744638",
+   "related": "",
+   "kw": [
+    "최가온",
+    "스노보드 최가온"
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "sport": "baseball",
+   "title": "두산, FA 포수 박동원 영입… 4년 최대 50억 원",
+   "summary": "두산 베어스가 LG에서 FA로 풀린 포수 박동원과 4년 최대 50억 원(계약금 26억·연봉 12억·인센티브 12억)에 계약했습니다. 양의지와 함께 베테랑 포수 2명을 갖추게 됐습니다.",
+   "source": "뉴시스",
+   "url": "https://www.newsis.com/view/NISX20261221_0003917572",
+   "related": "kbo-fa-status-2026-12",
+   "kw": [
+    "박동원",
+    "두산"
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "sport": "baseball",
+   "title": "배정대, 사인 앤드 트레이드로 두산행… 김기연·천현재 KT로",
+   "summary": "KT와 3년 최대 14억 원에 FA 계약한 외야수 배정대가 곧바로 두산으로 옮겼습니다. 두산은 대가로 포수 김기연과 외야수 천현재를 KT에 보냈습니다. 이로써 FA 22명 중 15명이 계약을 마쳤습니다.",
+   "source": "오마이스타",
+   "url": "https://star.ohmynews.com/NWS_Web/OhmyStar/at_pg.aspx?CNTN_CD=A0003296146",
+   "related": "kbo-fa-status-2026-12",
+   "kw": [
+    "배정대",
+    "사인 앤드 트레이드"
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "sport": "soccer",
+   "title": "FC서울 유망주 정하원, 덴마크 미트윌란 이적 합의",
+   "summary": "FC서울이 고교생 준프로 선수 정하원의 덴마크 미트윌란 이적에 합의했다고 발표했습니다. FIFA 규정상 만 18세가 되는 2027년 4월에 정식 합류하며, 미트윌란에는 조규성이 뛰고 있습니다.",
+   "source": "뉴스핌",
+   "url": "https://www.newspim.com/news/view/20261221001110",
+   "related": "midtjylland-korean-players",
+   "kw": [
+    "정하원",
+    "미트윌란"
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "sport": "soccer",
+   "title": "레인저스 김민수, 하츠전 득점으로 2경기 연속골",
+   "summary": "스코틀랜드 레인저스의 20세 미드필더 김민수가 하츠와의 리그 경기에서 후반 골을 넣어 2경기 연속골을 기록했습니다. 레인저스는 4-1로 크게 이겼고, 김민수는 12월에만 3골을 넣었습니다.",
+   "source": "더파노라마",
+   "url": "https://www.ftimes.kr/news/articleView.html?idxno=41799",
+   "related": "korean-players-europe-2026-27",
+   "kw": [
+    "김민수 레인저스",
+    "김민수 축구선수"
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "sport": "volleyball",
+   "title": "삼성화재, OK저축은행 3-0 완파하고 남자부 3위로",
+   "summary": "삼성화재가 홈에서 OK저축은행을 세트 점수 3-0으로 꺾고 승점 23으로 3위에 올랐습니다. 남자부는 현대캐피탈(26점)·한국전력(24점)·삼성화재(23점)가 촘촘한 선두 경쟁 중입니다.",
+   "source": "뉴스1",
+   "url": "https://www.news1.kr/sports/volleyball/6392835",
+   "related": "kbl-vleague-christmas-schedule-2026",
+   "kw": [
+    "삼성화재",
+    "V리그"
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "sport": "basketball",
+   "title": "프로농구 선두 정관장, 2위 삼성과 0.5경기 차",
+   "summary": "선두 정관장이 20일 한국가스공사에 92-99로 지고, 2위 삼성은 KT를 꺾으면서 두 팀 격차가 0.5경기로 좁혀졌습니다. 두 팀은 12월 31일 '농구영신' 경기에서 맞붙습니다.",
+   "source": "연합뉴스(네이트)",
+   "url": "https://m.news.nate.com/view/20261220n12861",
+   "related": "kbl-vleague-christmas-schedule-2026",
+   "kw": [
+    "정관장",
+    "KBL 순위"
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "sport": "baseball",
+   "title": "키움, FA 외야수 김호령과 4년 최대 55억 원 계약",
+   "summary": "키움 히어로즈가 FA 외야수 김호령과 4년 최대 55억 원에 계약했다고 발표했습니다. 이로써 이번 FA 시장 계약 완료 선수는 22명 중 13명이 됐습니다.",
+   "source": "연합뉴스(네이트)",
+   "url": "https://sports.news.nate.com/view/20261220n15070",
+   "related": "kbo-fa-status-2026-12",
+   "kw": [
+    "김호령",
+    "키움"
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "sport": "soccer",
+   "title": "모레노 감독 정식 취임 \"목표는 아시안컵 우승\"",
+   "summary": "12월 2일 정식 사령탑이 된 로베르트 모레노 감독이 18일 취임 기자회견을 열고 아시안컵 우승을 목표로 밝혔습니다. 주장은 계속 손흥민이 맡고, 선수 선발은 그때의 경기력을 기준으로 하겠다고 했습니다.",
+   "source": "재경일보",
+   "url": "https://news.jkn.co.kr/post/1176051",
+   "related": "asian-cup-2027-korea-schedule",
+   "kw": [
+    "모레노 감독",
+    "아시안컵"
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "sport": "baseball",
+   "title": "KT, 내부 FA 6명 중 1명만 계약… 사인 앤드 트레이드도 검토",
+   "summary": "KT 위즈는 내부 FA 6명 가운데 김상수와만 계약을 마쳤습니다. 구단은 남은 선수들과 협상을 이어가면서 사인 앤드 트레이드 가능성도 열어뒀고, 크리스마스 전후가 분수령으로 꼽힙니다.",
+   "source": "스타뉴스",
+   "url": "https://www.starnewskorea.com/sports/2026/12/18/2026121810291468432",
+   "related": "kbo-fa-status-2026-12",
+   "kw": [
+    "KT FA"
+   ]
+  },
+  {
+   "date": "2026-12-13",
+   "sport": "baseball",
+   "title": "프로야구 FA 누적 계약 총액, 역대 최초 1000억 원 돌파 눈앞",
+   "summary": "이번 스토브리그 FA 계약 총액이 KBO 역대 최초로 1000억 원 돌파를 앞두고 있습니다. 아직 계약하지 않은 선수들이 남아 있어 최종 규모는 더 커질 전망입니다.",
+   "source": "네이트 스포츠",
+   "url": "https://m.news.nate.com/view/20261213n13436",
+   "related": "kbo-fa-status-2026-12",
+   "kw": [
+    "FA 총액"
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "sport": "soccer",
+   "title": "벤투 전 대표팀 감독, 전북 현대 사령탑으로",
+   "summary": "2022 카타르 월드컵 16강을 이끈 파울루 벤투 감독이 전북 현대의 새 감독으로 선임됐습니다. 계약 기간은 2028년까지 2년이며, 내년 1월 입국해 2027시즌을 준비합니다.",
+   "source": "뉴스1",
+   "url": "https://www.news1.kr/sports/soccer/6382945",
+   "related": "",
+   "kw": [
+    "벤투",
+    "전북"
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "sport": "esports",
+   "title": "2027 LCK 10개 팀 주전 로스터 모두 확정",
+   "summary": "키움 DRX가 해태·루시드·스카웃·바이퍼·듀로 5명을 한꺼번에 발표하면서 LCK 10개 팀의 2027 주전 구성이 모두 끝났습니다. 제우스 T1 복귀, 데프트 농심 합류 등 큰 이동이 많았습니다.",
+   "source": "인사이트",
+   "url": "https://www.insight.co.kr/news/582783",
+   "related": "lck-2027-roster",
+   "kw": [
+    "LCK 로스터"
+   ]
+  },
+  {
+   "date": "2026-11-25",
+   "sport": "esports",
+   "title": "제우스, T1 복귀… 2029년까지 3년 계약",
+   "summary": "T1이 탑 라이너 제우스(최우제)의 복귀를 공식 발표했습니다. 계약 기간은 3년이며, 오너·페이커·페이즈·케리아와 다시 호흡을 맞춥니다.",
+   "source": "인벤",
+   "url": "https://www.inven.co.kr/webzine/news/?news=323842&site=lol",
+   "related": "lck-2027-roster",
+   "kw": [
+    "제우스",
+    "T1"
+   ]
+  },
+  {
+   "date": "2026-11-15",
+   "sport": "esports",
+   "title": "2026 롤드컵 결승, BLG가 젠지 3:1로 꺾고 우승",
+   "summary": "미국 뉴욕에서 열린 2026 롤드컵 결승에서 LPL의 BLG가 젠지를 3:1로 이기고 처음 우승했습니다. 젠지는 1세트를 먼저 따냈지만 이후 세 세트를 내줬습니다.",
+   "source": "엑스포츠뉴스",
+   "url": "https://www.xportsnews.com/article/2219665",
+   "related": "lck-2027-roster",
+   "kw": [
+    "롤드컵",
+    "젠지"
+   ]
+  },
+  {
+   "date": "2026-11-03",
+   "sport": "soccer",
+   "title": "아시안컵, 2027년 12월로 연기… 사우디 정세 영향",
+   "summary": "AFC가 2027년 1월 열릴 예정이던 사우디아라비아 아시안컵을 2027년 12월 23일~2028년 1월 21일로 연기했습니다. 바뀐 일정은 FIFA 최종 승인을 받을 예정이며, 새 경기 시간표는 아직 발표되지 않았습니다.",
+   "source": "SBS(네이트)",
+   "url": "https://m.news.nate.com/view/20261103n26434",
+   "related": "asian-cup-2027-korea-schedule",
+   "kw": [
+    "아시안컵 연기"
+   ]
+  }
+ ]
 }
