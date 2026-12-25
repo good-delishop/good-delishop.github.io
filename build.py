@@ -90,6 +90,13 @@ def wrap(draw, text, font, width):
     return lines
 
 
+def img_v(p):
+    """그림 내용이 바뀌면 주소 끝 번호도 바뀌어, 방문자 기기에 옛 그림이 남지 않게 한다."""
+    import hashlib
+    f = Path(__file__).parent / "images" / f"{p['slug']}.png"
+    return hashlib.md5(f.read_bytes()).hexdigest()[:6] if f.exists() else "0"
+
+
 def post_color(p):
     return GAME_COLOR if p.get("game") in GAMES else CATEGORIES[p["category"]][1]
 
@@ -267,7 +274,7 @@ header .wrap{position:relative}
 .sbtn{position:absolute;top:0;right:max(4px,env(safe-area-inset-right));width:48px;height:var(--hd);display:flex;align-items:center;justify-content:center;color:var(--main)}
 .sbtn.on{color:var(--accent)}
 .sbtn svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round}
-@media(min-width:1060px){:root{--hd:60px;--top:61px}header .wrap{max-width:1040px;display:flex;align-items:center;gap:20px}.chips{padding:0}.sbtn{position:static;flex-shrink:0;margin-left:auto;margin-right:-10px}}
+@media(min-width:1060px){header .wrap{max-width:1040px;display:flex;align-items:center;gap:20px}.chips{padding:0}.sbtn{position:static;flex-shrink:0;margin-left:auto;margin-right:-10px}}
 .sbox{position:sticky;top:var(--top);z-index:5;background:var(--page);padding:6px 0 10px}
 .sbox form{background:#fff;display:flex;align-items:center;gap:8px;border:2px solid var(--main);border-radius:14px;padding:0 6px 0 14px}
 .sbox input{flex:1;min-width:0;border:0;outline:0;font-size:17px;height:50px;background:none;font-family:inherit;color:var(--main)}
@@ -473,6 +480,7 @@ footer{background:var(--bg);color:var(--mute);font-size:13px;padding:24px 0 calc
  .feat div{display:flex;flex-direction:column;justify-content:center;padding:20px 24px}
  .totop{right:32px;bottom:32px}
 }
+@media(min-width:1060px){:root{--top:57px}}
 """
 
 SEARCH_JS = r"""
@@ -693,7 +701,7 @@ def card(p, r="../", tag="h3"):
 <span class="nb" data-pub="{p['date']}" data-up="{p['updated']}" hidden></span><span class="tag" style="--c:{color}">{name}</span>
 <{tag}>{esc(p['title'])}</{tag}><p class="desc">{esc(p['description'])}</p>
 <span class="meta"><span data-ago="{p['updated']}">{p['updated']}</span> 업데이트<span class="vs" data-vs="{p['slug']}" hidden></span></span></div>
-<img src="{r}images/{p['slug']}.png" alt="" loading="lazy" width="1200" height="630"></a>"""
+<img src="{r}images/{p['slug']}.png?v={img_v(p)}" alt="" loading="lazy" width="1200" height="630"></a>"""
 
 
 def feat(p, r=""):
@@ -701,7 +709,7 @@ def feat(p, r=""):
     ups = max(len(p.get("history") or []) - 1, 0)
     extra = f'<span class="fx"><span data-since="{p["date"]}">{p["date"]} 첫 작성</span>{f" · 업데이트 {ups}회" if ups else ""}</span>'
     return f"""<a class="feat" href="{r}p/{p['slug']}.html">
-<img src="{r}images/{p['slug']}.png" alt="{esc(p['title'])}" width="1200" height="630" fetchpriority="high">
+<img src="{r}images/{p['slug']}.png?v={img_v(p)}" alt="{esc(p['title'])}" width="1200" height="630" fetchpriority="high">
 <div><span><span class="nb" data-pub="{p['date']}" data-up="{p['updated']}" hidden></span><span class="tag" style="--c:{color}">{name}</span></span>
 <h2>{esc(p['title'])}</h2><p class="desc">{esc(p['description'])}</p>
 {extra}<span class="meta"><span data-ago="{p['updated']}">{p['updated']}</span> 업데이트<span class="vs" data-vs="{p['slug']}" hidden></span></span></div></a>"""
@@ -884,8 +892,9 @@ def build(src=None, out=None, data=None):
     (out / "category").mkdir(parents=True, exist_ok=True)
 
     # 글 페이지
-    for p in posts:
+    for p in posts:   # 그림을 먼저 다 만들어야 주소 끝 번호가 맞는다
         make_thumb(p, out / "images" / f"{p['slug']}.png")
+    for p in posts:
         name, color = CATEGORIES[p["category"]]
         summary = "".join(f"<li>{esc(s)}</li>" for s in p["summary"])
         sources = "".join(
@@ -925,7 +934,7 @@ def build(src=None, out=None, data=None):
                 + '</div><p class="rxm meta" aria-live="polite"></p></section>')
         nextc = ""
         if nxt:
-            nextc = ('<a class="nextp" href="' + nxt["slug"] + '.html"><img src="../images/' + nxt["slug"] + '.png" alt="" loading="lazy" width="1200" height="630">'
+            nextc = ('<a class="nextp" href="' + nxt["slug"] + '.html"><img src="../images/' + nxt["slug"] + '.png?v=' + img_v(nxt) + '" alt="" loading="lazy" width="1200" height="630">'
                      '<span class="nl">다음 글 ›</span><b>' + esc(nxt["title"]) + '</b><small>' + CATEGORIES[nxt["category"]][0] + ' · ' + esc(nxt["description"][:60]) + '…</small></a>')
         offb = ""
         if p.get("official"):
@@ -961,7 +970,7 @@ def build(src=None, out=None, data=None):
 <span class="nb" data-pub="{p['date']}" data-up="{p['updated']}" hidden></span><span class="tag" style="--c:{color}">{post_label(p)}</span>
 <h1>{esc(p['title'])}</h1>
 <p class="meta">작성 {p['date']} · 최종 업데이트 {p['updated']}<span class="vc" hidden> · 조회 <b></b></span></p>
-<img class="hero" src="../images/{p['slug']}.png" alt="{esc(p['title'])}" width="1200" height="630" fetchpriority="high">
+<img class="hero" src="../images/{p['slug']}.png?v={img_v(p)}" alt="{esc(p['title'])}" width="1200" height="630" fetchpriority="high">
 <div class="summary"><strong>📌 핵심 요약</strong><ul>{summary}</ul></div>
 {offb}
 {toc}
