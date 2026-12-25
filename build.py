@@ -26,11 +26,11 @@ NAVER_VERIFY = ["3ff8b90195df2abaaee8038f89f2a0743b3accb4", "8ac5b70d9f7ae8b140f
 SITE_START = "2026-12-21"   # 사이트 개설일 (사이트 소개·푸터에 표시)
 API_URL = "https://sports-site-api.good-delishop.workers.dev"   # 조회수·댓글 서버(Cloudflare Worker) 주소. 비우면 조회수·댓글 기능을 숨김
 CATEGORIES = {      # id: (이름, 대표색)
-    "soccer": ("축구", "#1b7a43"),
-    "baseball": ("야구", "#1f4e9c"),
-    "basket-volley": ("농구·배구", "#c2541b"),
-    "esports": ("e스포츠", "#7048e8"),
-    "schedule": ("경기 일정", "#5b3c9e"),
+    "soccer": ("축구", "#3c7355"),
+    "baseball": ("야구", "#40659a"),
+    "basket-volley": ("농구·배구", "#a05c37"),
+    "esports": ("e스포츠", "#6d5ca6"),
+    "schedule": ("경기 일정", "#5f6a86"),
 }
 GAMES = {           # 게임 업데이트 요약 글(game: 값): id: (이름, 공식 공지 목록 주소)
     "lol": ("롤", "https://www.leagueoflegends.com/ko-kr/news/tags/patch-notes/"),
@@ -38,13 +38,14 @@ GAMES = {           # 게임 업데이트 요약 글(game: 값): id: (이름, �
     "pubg": ("배틀그라운드", "https://pubg.com/ko/news?category=patch_notes"),
     "fconline": ("FC온라인", "https://fconline.nexon.com/news/notice/list"),
 }
+GAME_COLOR = "#7a5a8e"
 SPORTS = {          # 이슈·일정용 종목: id: (이름, 대표색)
-    "soccer": ("축구", "#1b7a43"),
-    "baseball": ("야구", "#1f4e9c"),
-    "basketball": ("농구", "#c2541b"),
-    "volleyball": ("배구", "#0e7c86"),
-    "esports": ("e스포츠", "#7048e8"),
-    "etc": ("기타", "#555b66"),
+    "soccer": ("축구", "#3c7355"),
+    "baseball": ("야구", "#40659a"),
+    "basketball": ("농구", "#a05c37"),
+    "volleyball": ("배구", "#37727a"),
+    "esports": ("e스포츠", "#6d5ca6"),
+    "etc": ("기타", "#5d646d"),
 }
 # ────────────────────────────────────────────────────
 
@@ -89,21 +90,27 @@ def wrap(draw, text, font, width):
     return lines
 
 
+def post_color(p):
+    return GAME_COLOR if p.get("game") in GAMES else CATEGORIES[p["category"]][1]
+
+
 def post_label(p):
     """글 분류 표시: 게임 업데이트 글은 '롤 업데이트'처럼 게임 이름으로"""
     return f"{GAMES[p['game']][0]} 업데이트" if p.get("game") in GAMES else CATEGORIES[p["category"]][0]
 
 
 def make_thumb(post, out):
-    name, color = post_label(post), CATEGORIES[post["category"]][1]
+    """은은한 바탕 + 진한 글자 (밝은 휴대폰 화면에서도 눈이 편하게)"""
+    name, color = post_label(post), post_color(post)
     W, H = 1200, 630
     base = tuple(int(color[i:i + 2], 16) for i in (1, 3, 5))
     img = Image.new("RGB", (W, H), base)
     d = ImageDraw.Draw(img)
     for y in range(H):  # 세로 그라데이션
-        t = y / H
-        d.line([(0, y), (W, y)], fill=tuple(int(c * (1 - 0.35 * t)) for c in base))
-    d.ellipse([W - 360, -180, W + 180, 360], fill=tuple(min(255, c + 25) for c in base))
+        k = 0.13 + 0.10 * y / H
+        d.line([(0, y), (W, y)], fill=tuple(int(255 - (255 - c) * k) for c in base))
+    d.ellipse([W - 360, -180, W + 180, 360], fill=tuple(int(255 - (255 - c) * 0.27) for c in base))
+    dark = tuple(int(c * 0.62) for c in base)
     f_tag = ImageFont.truetype(FONT, 34, index=6)
     f_title = ImageFont.truetype(FONT, 72, index=14)
     f_sub = ImageFont.truetype(FONT, 34, index=2)
@@ -113,55 +120,55 @@ def make_thumb(post, out):
     d.text((85, 78), tag, font=f_tag, fill=color)
     y = 190
     for line in wrap(d, post.get("thumb", post["title"]), f_title, W - 160)[:3]:
-        d.text((70, y), line, font=f_title, fill="white")
+        d.text((70, y), line, font=f_title, fill=dark)
         y += 92
-    d.text((70, H - 80), f"{SITE_NAME}  ·  {post['updated']} 기준", font=f_sub, fill=(235, 235, 235))
+    d.text((70, H - 80), f"{SITE_NAME}  ·  {post['updated']} 기준", font=f_sub, fill=base)
     out.parent.mkdir(parents=True, exist_ok=True)
     img.save(out, optimize=True)
 
 
 # ───────── 공통 레이아웃 ─────────
 CSS = """
-:root{--main:#14213d;--accent:#e63946;--text:#1d1d1f;--sub:#5f6368;--line:#e6e8eb;--bg:#f5f6f8;--hd:52px}
+:root{--main:#34496b;--accent:#b84a52;--text:#30353c;--text2:#434a53;--sub:#5d646d;--mute:#666c75;--link:#3a639c;--line:#e8e5df;--bg:#f3f1ec;--page:#fbfaf7;--card:#fff;--tint:#faf1ef;--hd:52px;--top:101px}
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:110px}
-body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--text);font-size:16px;line-height:1.75;word-break:keep-all;overflow-wrap:break-word;background:#fff;-webkit-tap-highlight-color:rgba(0,0,0,.06)}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--top) + 12px)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--text);font-size:16px;line-height:1.75;word-break:keep-all;overflow-wrap:break-word;background:var(--page);-webkit-tap-highlight-color:rgba(0,0,0,.06)}
 a{color:inherit}
 img{max-width:100%;display:block}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 /* 상단: 로고 + 카테고리 칩 (모바일에서도 항상 보임) */
-header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:10;background:rgba(251,250,247,.96);backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid var(--line)}
 .top{display:flex;align-items:center;gap:4px;height:var(--hd)}
 .burger{width:44px;height:44px;margin-left:-10px;border:0;background:none;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer}
 .burger i{display:block;width:20px;height:2px;border-radius:2px;background:var(--main)}
-.dim{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
-.drawer{position:fixed;top:0;bottom:0;left:0;width:min(82vw,300px);background:#fff;z-index:50;transform:translateX(-102%);transition:transform .25s ease;display:flex;flex-direction:column;padding:calc(8px + env(safe-area-inset-top)) 0 calc(16px + env(safe-area-inset-bottom));padding-left:env(safe-area-inset-left);box-shadow:4px 0 24px rgba(0,0,0,.12);overflow-y:auto;visibility:hidden}
-body.menu .drawer{transform:none;visibility:visible}
+.dim{position:fixed;inset:0;background:rgba(40,44,52,.38);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(82vw,300px);background:#fff;z-index:50;transform:translateX(-102%);transition:transform .25s ease,visibility 0s .25s;display:flex;flex-direction:column;padding:calc(8px + env(safe-area-inset-top)) 0 calc(16px + env(safe-area-inset-bottom));padding-left:env(safe-area-inset-left);box-shadow:4px 0 24px rgba(0,0,0,.12);overflow-y:auto;visibility:hidden}
+body.menu .drawer{transform:none;visibility:visible;transition:transform .25s ease}
 body.menu .dim{opacity:1;pointer-events:auto}
 body.menu{overflow:hidden}
 .drawer .dh{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 8px 20px;border-bottom:1px solid var(--line)}
 .drawer .x{width:44px;height:44px;border:0;background:none;font-size:22px;color:var(--sub);cursor:pointer}
-.drawer .lbl{font-size:12px;font-weight:700;color:#8a8f98;padding:18px 20px 6px}
+.drawer .lbl{font-size:12px;font-weight:700;color:var(--mute);padding:18px 20px 6px}
 .drawer a.m{display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:0 20px;text-decoration:none;font-size:16px;font-weight:600}
-.drawer a.m.on{color:var(--accent);background:#fff5f5}
-.drawer a.m small{font-size:13px;color:#8a8f98;font-weight:500}
+.drawer a.m.on{color:var(--accent);background:var(--tint)}
+.drawer a.m small{font-size:13px;color:var(--mute);font-weight:500}
 .drawer .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:10px}
-.drawer .ft{margin-top:auto;padding:20px;font-size:12px;color:#8a8f98}
-.drawer .ft a{color:#8a8f98;display:inline-block;padding:6px 0}
+.drawer .ft{margin-top:auto;padding:20px;font-size:12px;color:var(--mute)}
+.drawer .ft a{color:var(--mute);display:inline-block;padding:6px 0}
 .logo{font-weight:800;font-size:19px;text-decoration:none;color:var(--main);padding:8px 0}
 .logo span{color:var(--accent)}
 .logo{display:flex;align-items:center;gap:7px}
 .logo img{width:24px;height:24px;border-radius:6px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .chips::-webkit-scrollbar{display:none}
-.chips a{flex:0 0 auto;display:flex;align-items:center;min-height:36px;padding:0 14px;border-radius:18px;background:var(--bg);color:var(--sub);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+.chips a{flex:0 0 auto;display:flex;align-items:center;min-height:38px;padding:0 14px;border-radius:18px;background:var(--bg);color:var(--sub);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
 .chips a.on{background:var(--main);color:#fff}
 main{padding:20px 0 48px}
 .intro{margin:4px 0 18px}
 .intro h1{font-size:clamp(20px,5.2vw,26px);color:var(--main);line-height:1.35}
 .intro p{color:var(--sub);font-size:14px;margin-top:4px}
 /* 글 목록: 첫 글은 크게, 나머지는 한 손 스크롤용 리스트 */
-.feat{display:block;text-decoration:none;border-radius:14px;overflow:hidden;border:1px solid var(--line);margin-bottom:8px}
+.feat{background:var(--card);display:block;text-decoration:none;border-radius:14px;overflow:hidden;border:1px solid var(--line);margin-bottom:8px}
 .feat img{width:100%;height:auto;aspect-ratio:1200/630}
 .feat div{padding:14px 16px 16px}
 .feat h2{font-size:clamp(18px,4.8vw,22px);line-height:1.4;margin:6px 0 6px}
@@ -172,14 +179,14 @@ main{padding:20px 0 48px}
 .row h2,.row h3{font-size:16px;line-height:1.45;margin:4px 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .row img{width:112px;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:8px;flex-shrink:0;margin-top:4px}
 .desc{font-size:14px;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.tag{display:inline-block;font-size:12px;font-weight:700;line-height:1;padding:5px 9px;border-radius:20px;color:#fff}
-.meta{font-size:13px;color:#8a8f98}
+.tag{display:inline-block;font-size:12px;font-weight:700;line-height:1;padding:5px 9px;border-radius:20px;color:var(--c,var(--main));background:#eeece7;background:color-mix(in srgb,var(--c,#34496b) 11%,#fff)}
+.meta{font-size:13px;color:var(--mute)}
 /* 글 본문 */
-.crumb{font-size:13px;color:#8a8f98;margin-bottom:10px}
+.crumb{font-size:13px;color:var(--mute);margin-bottom:10px}
 .crumb a{text-decoration:none}
 article h1{font-size:clamp(22px,6vw,30px);line-height:1.38;margin:8px 0 8px;letter-spacing:-.3px}
 article .hero{width:100%;height:auto;aspect-ratio:1200/630;border-radius:12px;margin:16px 0}
-.summary{background:#fff5f5;border:1px solid #ffd6d9;border-radius:12px;padding:14px 16px;margin:4px 0 18px}
+.summary{background:var(--tint);border:1px solid #eedbd7;border-radius:12px;padding:14px 16px;margin:4px 0 18px}
 .summary strong{display:block;margin-bottom:4px;color:var(--accent)}
 .summary ul{padding-left:18px}
 .summary li{margin:3px 0}
@@ -196,7 +203,7 @@ article .hero{width:100%;height:auto;aspect-ratio:1200/630;border-radius:12px;ma
 .body p{margin:0 0 14px}
 .body ul,.body ol{margin:0 0 16px;padding-left:22px}
 .body li{margin:4px 0}
-.body a{color:#1a5fd0}
+.body a{color:var(--link)}
 .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 20px}
 .body table{width:100%;border-collapse:collapse;font-size:15px}
 .body th,.body td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
@@ -206,44 +213,44 @@ article .hero{width:100%;height:auto;aspect-ratio:1200/630;border-radius:12px;ma
 .sources ul{padding-left:18px}
 .sources li{margin:6px 0}
 .sources a{overflow-wrap:anywhere}
-.notice{font-size:13px;color:#8a8f98;margin-top:10px}
+.notice{font-size:13px;color:var(--mute);margin-top:10px}
 .actions{display:flex;gap:10px;margin:24px 0 0}
 .actions button,.actions a{flex:1;min-height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:15px;font-weight:700;color:var(--main);display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
 .actions .pri{background:var(--main);color:#fff;border-color:var(--main)}
 .related{margin-top:36px}
 /* 체류: 읽기 진행·함께 읽기·다음 글·관련 경기·공감 */
-.rp{position:fixed;left:0;right:0;top:0;height:3px;z-index:40;pointer-events:none}
+.rp{position:fixed;left:0;right:0;top:0;height:3px;z-index:11;pointer-events:none}
 .rp i{display:block;height:100%;width:0;background:var(--accent);transition:width .1s linear}
-.offb{display:block;margin:14px 0 18px;padding:13px 16px;border:1px solid #cfd9ee;border-radius:12px;background:#f4f7fd;text-decoration:none;color:#1a5fd0}
-.offb:hover{background:#eaf0fb}
+.offb{display:block;margin:14px 0 18px;padding:13px 16px;border:1px solid #d9e0ea;border-radius:12px;background:#f3f6fa;text-decoration:none;color:var(--link)}
+.offb:hover{background:#eaeff6}
 .offb span{display:block;font-size:15px;font-weight:700;line-height:1.45}
-.offb small{display:block;font-size:12.5px;color:#5f6775;margin-top:2px}
-.inrel{margin:22px 0;padding:14px 16px 6px;border-left:4px solid var(--accent);background:#fafbfc;border-radius:0 12px 12px 0}
+.offb small{display:block;font-size:12.5px;color:var(--sub);margin-top:2px}
+.inrel{margin:22px 0;padding:14px 16px 6px;border-left:4px solid var(--accent);background:#f7f5f0;border-radius:0 12px 12px 0}
 .inrel strong{display:block;font-size:14px;color:var(--main);margin-bottom:4px}
 .inrel a{display:block;text-decoration:none;padding:9px 0;border-top:1px solid var(--line)}
 .inrel a:first-of-type{border-top:0}
-.inrel a>span{display:block;font-size:15px;font-weight:700;color:#1a5fd0;line-height:1.45}
-.inrel small{display:block;font-size:12px;color:#8a8f98;margin-top:2px}
+.inrel a>span{display:block;font-size:15px;font-weight:700;color:var(--link);line-height:1.45}
+.inrel small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
 .pgm{margin:26px 0 8px}
 .pgm .sh2 h2{font-size:17px}
-.rx{margin:26px 0;padding:16px;border:1px solid var(--line);border-radius:14px;text-align:center}
+.rx{background:var(--card);margin:26px 0;padding:16px;border:1px solid var(--line);border-radius:14px;text-align:center}
 .rxq{font-weight:700;font-size:16px;color:var(--main);margin-bottom:10px}
 .rxb{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.rxb button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 2px;min-height:76px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-family:inherit;color:#3c4043}
+.rxb button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 2px;min-height:76px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-family:inherit;color:var(--text2)}
 .rxb i{font-style:normal;font-size:22px;line-height:1.2}
 .rxb span{font-size:12px;white-space:nowrap}
-.rxb b{font-size:13px;color:#8a8f98}
-.rxb button[aria-pressed=true]{border-color:var(--accent);background:#fff5f5;color:var(--accent)}
+.rxb b{font-size:13px;color:var(--mute)}
+.rxb button[aria-pressed=true]{border-color:var(--accent);background:var(--tint);color:var(--accent)}
 .rxb button[aria-pressed=true] b{color:var(--accent)}
 .rxm{margin-top:8px;min-height:18px}
-.nextp{display:block;margin-top:22px;text-decoration:none;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.nextp{background:var(--card);display:block;margin-top:22px;text-decoration:none;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .nextp img{width:100%;height:auto;aspect-ratio:1200/630;display:block}
 .nextp .nl{display:block;padding:12px 16px 0;font-size:13px;font-weight:800;color:var(--accent)}
 .nextp b{display:block;padding:4px 16px 0;font-size:17px;line-height:1.45;color:var(--main)}
-.nextp small{display:block;padding:4px 16px 14px;font-size:13px;color:#5b616b}
+.nextp small{display:block;padding:4px 16px 14px;font-size:13px;color:var(--sub)}
 @media(min-width:720px){.nextp{display:grid;grid-template-columns:240px 1fr;grid-template-rows:auto auto 1fr;column-gap:4px}.nextp img{grid-row:1/4;height:100%;object-fit:cover}}
 .riss a{display:block;text-decoration:none;color:inherit}
-.riss a:hover{color:#1a5fd0}
+.riss a:hover{color:var(--link)}
 /* 이슈 상세 */
 .idt h1{margin:10px 0 6px}
 .idt .summary p{margin:6px 0 0;font-size:16px;line-height:1.75}
@@ -252,62 +259,63 @@ article .hero{width:100%;height:auto;aspect-ratio:1200/630;border-radius:12px;ma
 .ibtn b{display:block;font-size:16px;line-height:1.45}
 .ibtn b::after{content:" ›"}
 .isrc{margin:20px 0 4px;font-size:13px}
-.isrc a{color:#8a8f98;text-decoration:none}
+.isrc a{color:var(--mute);text-decoration:none}
 .nextp.nimg{display:block}
 .nextp.nimg .nl{padding-top:14px}
 /* 검색 */
 header .wrap{position:relative}
 .sbtn{position:absolute;top:0;right:max(4px,env(safe-area-inset-right));width:48px;height:var(--hd);display:flex;align-items:center;justify-content:center;color:var(--main)}
+.sbtn.on{color:var(--accent)}
 .sbtn svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round}
-@media(min-width:720px){.sbtn{position:static;flex-shrink:0;margin-left:auto;margin-right:-10px}}
-.sbox{position:sticky;top:calc(var(--hd) + 1px);z-index:5;background:#fff;padding:6px 0 10px}
-.sbox form{display:flex;align-items:center;gap:8px;border:2px solid var(--main);border-radius:14px;padding:0 6px 0 14px}
+@media(min-width:1060px){:root{--hd:60px;--top:61px}header .wrap{max-width:1040px;display:flex;align-items:center;gap:20px}.chips{padding:0}.sbtn{position:static;flex-shrink:0;margin-left:auto;margin-right:-10px}}
+.sbox{position:sticky;top:var(--top);z-index:5;background:var(--page);padding:6px 0 10px}
+.sbox form{background:#fff;display:flex;align-items:center;gap:8px;border:2px solid var(--main);border-radius:14px;padding:0 6px 0 14px}
 .sbox input{flex:1;min-width:0;border:0;outline:0;font-size:17px;height:50px;background:none;font-family:inherit;color:var(--main)}
 .sbox input::-webkit-search-cancel-button{display:none}
-.sbox .clr{width:40px;height:40px;border:0;background:none;font-size:20px;color:#8a8f98;cursor:pointer}
+.sbox .clr{width:40px;height:40px;border:0;background:none;font-size:20px;color:var(--mute);cursor:pointer}
 .skw{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
-.skw button{border:1px solid var(--line);background:#fff;border-radius:18px;padding:0 14px;min-height:36px;font-size:14px;color:#3c4043;cursor:pointer;font-family:inherit}
-.hot{border:1px solid var(--line);border-radius:14px;padding:14px 14px 10px;margin:8px 0 4px}
+.skw button{border:1px solid var(--line);background:#fff;border-radius:18px;padding:0 14px;min-height:36px;font-size:14px;color:var(--text2);cursor:pointer;font-family:inherit}
+.hot{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 10px;margin:8px 0 4px}
 .hh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
 .hh strong{font-size:16px;color:var(--main)}
-.hh small{font-size:12px;color:#8a8f98;white-space:nowrap}
+.hh small{font-size:12px;color:var(--mute);white-space:nowrap}
 .hot ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
-.hot li button{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;border:0;border-bottom:1px solid #f1f2f4;background:none;font-size:15px;font-weight:600;color:#2b2f36;text-align:left;cursor:pointer;font-family:inherit;padding:0}
+.hot li button{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;border:0;border-bottom:1px solid #efece6;background:none;font-size:15px;font-weight:600;color:var(--text2);text-align:left;cursor:pointer;font-family:inherit;padding:0}
 .hot li b{width:24px;color:var(--accent);font-size:15px;text-align:center;flex-shrink:0}
-.hot li:nth-child(n+4) b{color:#8a8f98}
-.hn{font-size:12px;color:#8a8f98;margin-top:8px}
-.skl{font-size:13px;font-weight:700;color:#8a8f98;margin:16px 0 0}
+.hot li:nth-child(n+4) b{color:var(--mute)}
+.hn{font-size:12px;color:var(--mute);margin-top:8px}
+.skl{font-size:13px;font-weight:700;color:var(--mute);margin:16px 0 0}
 .sres h2{font-size:16px;margin:18px 0 4px;color:var(--main)}
-.sres h2 small{color:#8a8f98;font-weight:500;margin-left:4px}
+.sres h2 small{color:var(--mute);font-weight:500;margin-left:4px}
 .sr{padding:13px 0;border-bottom:1px solid var(--line)}
 .srm{display:block;text-decoration:none}
-.sro{display:inline-flex;align-items:center;min-height:32px;margin-top:2px;font-size:13px;color:#8a8f98;text-decoration:none}
+.sro{display:inline-flex;align-items:center;min-height:32px;margin-top:2px;font-size:13px;color:var(--mute);text-decoration:none}
 .iss{scroll-margin-top:120px}
 .iss:target{animation:hl 2.4s ease-out}
-@keyframes hl{0%,40%{background:#fff3c4}100%{background:transparent}}
-.iss .lk a.ext{color:#8a8f98;font-size:13px}
+@keyframes hl{0%,40%{background:#f7ebc3}100%{background:transparent}}
+.iss .lk a.ext{color:var(--mute);font-size:13px}
 .sr b{display:block;font-size:16px;line-height:1.45;color:var(--main)}
-.sr span{display:block;font-size:14px;color:#5b616b;line-height:1.55;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.sr small{display:block;font-size:12px;color:#8a8f98;margin-top:4px}
-.sr mark{background:#fff0b3;color:inherit;border-radius:3px}
-.snone{padding:30px 0;text-align:center;color:#8a8f98;font-size:15px;line-height:1.7}
+.sr span{display:block;font-size:14px;color:var(--sub);line-height:1.55;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sr small{display:block;font-size:12px;color:var(--mute);margin-top:4px}
+.sr mark{background:#f7ebc3;color:inherit;border-radius:3px}
+.snone{padding:30px 0;text-align:center;color:var(--mute);font-size:15px;line-height:1.7}
 /* 섹션 머리·많이 본 글·하단 탭 */
 .sh2{display:flex;align-items:baseline;gap:8px;margin-bottom:2px}
 .sh2 .no{font-size:15px;font-weight:800;color:var(--accent);letter-spacing:.3px}
 .sh2 .no.new{font-size:13px}
 .sh2 h2{font-size:19px;color:var(--main);flex:1}
 .sh2 a{font-size:14px;color:var(--sub);text-decoration:none;min-height:36px;display:flex;align-items:center}
-.shs{font-size:13px;color:#8a8f98;margin:0 0 10px}
-.fx{display:block;font-size:13px;color:#5b616b;margin-bottom:4px}
-.pop{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.shs{font-size:13px;color:var(--mute);margin:0 0 10px}
+.fx{display:block;font-size:13px;color:var(--sub);margin-bottom:4px}
+.pop{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .pr{display:flex;align-items:center;gap:12px;padding:13px 14px;text-decoration:none;border-top:1px solid var(--line);min-height:52px}
 .pr:first-child{border-top:0}
 .pr[hidden],.popsec[hidden]{display:none}
 .pr b{font-size:17px;color:var(--accent);width:18px;text-align:center}
 .pr span{flex:1;font-size:15px;font-weight:600;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.pr small{font-size:12px;color:#8a8f98;white-space:nowrap}
+.pr small{font-size:12px;color:var(--mute);white-space:nowrap}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);backdrop-filter:blur(8px)}
-.tabbar a,.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;font-size:11px;font-weight:600;color:#6b7079;text-decoration:none;background:none;border:0;font-family:inherit;cursor:pointer}
+.tabbar a,.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;font-size:11px;font-weight:600;color:var(--mute);text-decoration:none;background:none;border:0;font-family:inherit;cursor:pointer}
 .tabbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tabbar .on{color:var(--main)}
 .tabbar .on svg{stroke-width:2.3}
@@ -316,17 +324,20 @@ body.hastab .totop{bottom:calc(72px + env(safe-area-inset-bottom))}
 @media(min-width:900px){.tabbar{display:none}body.hastab{padding-bottom:0}body.hastab .totop{bottom:32px}}
 /* NEW·UP 표시 */
 .nb{display:inline-block;vertical-align:middle;font-size:11px;font-weight:800;line-height:1;letter-spacing:.4px;padding:5px 7px;border-radius:6px;background:var(--accent);color:#fff;margin-right:6px}
-.nb.up{background:#1a5fd0}
+.nb.up{background:var(--link)}
 .nb[hidden],.vs[hidden],.vc[hidden]{display:none}
 .iss .hd .nb{margin-right:0}
+.tabs button[hidden],.subh[hidden],.day[hidden],.g[hidden],.iss[hidden],.empty[hidden]{display:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* 업데이트 이력·결과·소개 */
 .hist{margin-top:20px;background:var(--bg);border-radius:12px;padding:14px 16px;font-size:14px}
 .hist strong{display:block;margin-bottom:6px}
 .hist ol{list-style:none;padding:0;margin:0;border-left:2px solid var(--line)}
-.hist li{position:relative;padding:4px 0 4px 14px;color:#3c4043;line-height:1.6}
+.hist li{position:relative;padding:4px 0 4px 14px;color:var(--text2);line-height:1.6}
 .hist li::before{content:"";position:absolute;left:-5px;top:12px;width:8px;height:8px;border-radius:50%;background:var(--main)}
 .hist time{font-weight:700;color:var(--main);margin-right:6px;white-space:nowrap}
-.g.res .tm{font-size:13px;color:#8a8f98;font-weight:700}
+.g.res .tm{font-size:13px;color:var(--mute);font-weight:700}
 .g.res .mt b{color:var(--accent)}
 .g.res .sc{display:inline-block;margin:0 4px;font-variant-numeric:tabular-nums}
 .subh{font-size:17px;color:var(--main);margin:28px 0 10px}
@@ -337,7 +348,7 @@ body.hastab .totop{bottom:calc(72px + env(safe-area-inset-bottom))}
 @media(min-width:720px){.stats{grid-template-columns:repeat(4,1fr)}}
 .log{list-style:none;padding:0;margin:0}
 .log li{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.6}
-.log time{display:block;font-size:13px;color:#8a8f98}
+.log time{display:block;font-size:13px;color:var(--mute)}
 .log a{text-decoration:none;font-weight:700}
 .arch{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
 .arch a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:20px;text-decoration:none;font-size:14px}
@@ -355,18 +366,18 @@ body.hastab .totop{bottom:calc(72px + env(safe-area-inset-bottom))}
 .cf button{min-height:44px;padding:0 22px;border:0;border-radius:10px;background:var(--main);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
 .cf button:disabled{opacity:.5;cursor:default}
 .hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
-.cn{font-size:12px;color:#8a8f98;margin:8px 2px 0;line-height:1.6}
-.cn a{color:#6b7280}
+.cn{font-size:12px;color:var(--mute);margin:8px 2px 0;line-height:1.6}
+.cn a{color:var(--mute)}
 .msg{font-size:14px;color:var(--accent);margin:8px 2px 0}
 .msg:empty{display:none}
-.msg.ok{color:#1b7a43}
+.msg.ok{color:#3c7355}
 .cl{list-style:none;margin:14px 0 0;padding:0}
 .cl li{padding:14px 0;border-bottom:1px solid var(--line)}
 .cl li:last-child{border-bottom:0}
 .cl .ch{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:14px;margin-bottom:4px}
-.cl .ip{color:#8a8f98;font-size:12px}
-.cl .tm{margin-left:auto;font-size:12px;color:#8a8f98}
-.cl p{font-size:15px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;color:#2b2f33}
+.cl .ip{color:var(--mute);font-size:12px}
+.cl .tm{margin-left:auto;font-size:12px;color:var(--mute)}
+.cl p{font-size:15px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text2)}
 .cempty{padding:18px 0 4px;text-align:center}
 .cmt.off{display:none}
 .related>h2{font-size:18px;margin-bottom:2px}
@@ -374,7 +385,7 @@ body.hastab .totop{bottom:calc(72px + env(safe-area-inset-bottom))}
 .totop.show{opacity:.92;pointer-events:auto}
 .toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;font-size:14px;padding:10px 16px;border-radius:20px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30}
 .toast.show{opacity:1}
-footer{background:var(--bg);color:#8a8f98;font-size:13px;padding:24px 0 calc(24px + env(safe-area-inset-bottom));text-align:center}
+footer{background:var(--bg);color:var(--mute);font-size:13px;padding:24px 0 calc(24px + env(safe-area-inset-bottom));text-align:center}
 /* 종목 탭 */
 .tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 14px;padding:2px 0}
 .tabs::-webkit-scrollbar{display:none}
@@ -389,33 +400,32 @@ footer{background:var(--bg);color:#8a8f98;font-size:13px;padding:24px 0 calc(24p
 .g .bd{flex:1;min-width:0}
 .g .cp{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .g .mt{font-size:16px;font-weight:700;line-height:1.45;margin:2px 0}
-.g .vn{font-size:13px;color:#8a8f98}
-.g .vn a{color:#1a5fd0;text-decoration:none}
-.empty{padding:28px 16px;text-align:center;color:#8a8f98;background:var(--bg);border-radius:12px;font-size:14px}
+.g .vn{font-size:13px;color:var(--mute)}
+.g .vn a{color:var(--link);text-decoration:none}
+.empty{padding:28px 16px;text-align:center;color:var(--mute);background:var(--bg);border-radius:12px;font-size:14px}
 /* 스포츠 이슈 */
-.iss{padding:16px 0;border-bottom:1px solid var(--line)}
-.iss:last-child{border-bottom:0}
+.iss{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:10px}
 .iss .hd{display:flex;align-items:center;gap:8px;margin-bottom:4px}
 .iss h2,.iss h3{font-size:17px;line-height:1.45;margin:2px 0 6px}
-.iss p{font-size:15px;color:#3c4043;line-height:1.7}
+.iss p{font-size:15px;color:var(--text2);line-height:1.7}
 .iss .lk{display:flex;gap:14px;margin-top:8px;font-size:14px}
-.iss .lk a{color:#1a5fd0;text-decoration:none;min-height:36px;display:inline-flex;align-items:center;position:relative;z-index:1}
+.iss .lk a{color:var(--link);text-decoration:none;min-height:36px;display:inline-flex;align-items:center;position:relative;z-index:1}
 .iss .lk{flex-wrap:wrap;align-items:center}
-.iss .lk a.more{background:#eef3fd;border-radius:18px;padding:0 14px;font-weight:700}
-.iss.link{position:relative;margin:0 -10px;padding:16px 10px;border-radius:12px;transition:background .15s}
-.iss.link:active,.iss.link:hover{background:#f6f7f9}
+.iss .lk a.more{background:#edf1f7;border-radius:18px;padding:0 14px;font-weight:700}
+.iss.link{position:relative;transition:background .15s}
+.iss.link:active,.iss.link:hover{background:#f5f3ee}
 .iss a.go{color:inherit;text-decoration:none}
 .iss a.go::after{content:"";position:absolute;inset:0}
-.riss{margin-top:22px;padding:16px;border:1px solid var(--line);border-radius:12px}
+.riss{background:var(--card);margin-top:22px;padding:16px;border:1px solid var(--line);border-radius:12px}
 .riss strong{display:block;font-size:15px;margin-bottom:6px}
 .riss li{list-style:none;padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.55}
 .riss li:first-child{border-top:0}
-.riss time{display:block;font-size:12px;color:#8a8f98}
+.riss time{display:block;font-size:12px;color:var(--mute)}
 .sec{margin:8px 0 26px}
 .sec .sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
 .sec .sh h2{font-size:18px;color:var(--main)}
 .sec .sh a{font-size:14px;color:var(--sub);text-decoration:none;min-height:36px;display:flex;align-items:center}
-.lead{font-size:13px;color:#8a8f98;margin:-8px 0 14px}
+.lead{font-size:13px;color:var(--mute);margin:-8px 0 14px}
 /* 작은 휴대폰: 표를 카드형으로 세로 배치 (좌우 스크롤 없이 읽기) */
 @media(max-width:600px){
  .stack,.stack tbody,.stack tr,.stack td{display:block;width:100%}
@@ -432,11 +442,29 @@ footer{background:var(--bg);color:#8a8f98;font-size:13px;padding:24px 0 calc(24p
  .row img{width:88px}
  .body{font-size:16px}
 }
+/* 메인: 짧은 이슈 줄 */
+.mis{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.mi{display:block;padding:12px 14px;text-decoration:none;border-top:1px solid var(--line)}
+.mi:first-child{border-top:0}
+.mi:active,.mi:hover,.pr:active,.row:active{background:#f5f3ee}
+.mi .hd{display:flex;align-items:center;gap:8px}.mi .hd .nb{margin-right:0}
+.mi h3{font-size:16px;line-height:1.45;margin:5px 0 2px}
+.mi p{font-size:14px;line-height:1.55;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.allb{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:14px;font-weight:700;color:var(--main);text-decoration:none}
+@media(max-width:719px){
+ main{padding-top:14px}
+ .intro.home{margin:0 0 12px}
+ .intro.home h1{font-size:18px}
+ .intro.home p{font-size:13px;margin-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .sec .shs{display:none}
+ .sh2{margin-bottom:8px}
+ .feat div{padding:12px 14px 13px}
+ .feat .fx,.slim .desc{display:none}
+ .slim .row{padding:13px 0}
+}
 /* 태블릿·PC */
 @media(min-width:720px){
- :root{--hd:60px}
- header .in{display:flex;align-items:center;gap:20px}
- .chips{padding:0}
+ :root{--hd:56px;--top:105px}
  main{padding:32px 0 64px}
  .row img{width:200px;border-radius:10px}
  .row h2,.row h3{font-size:18px}
@@ -451,7 +479,7 @@ SEARCH_JS = r"""
 (function(){var q=document.getElementById('q'),res=document.getElementById('sres'),skw=document.getElementById('skw'),clr=document.querySelector('.sbox .clr'),data=null;
 function n(s){return (s||'').toLowerCase().replace(/[\s·\-_.,()'"‘’“”…]/g,'')}
 function esc(s){return (s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function hl(s,ws){var h=esc(s);ws.forEach(function(w){if(w.length<1)return;var re=new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');h=h.replace(re,function(m){return '<mark>'+m+'</mark>'})});return h}
+function hl(s,ws){var w=ws.filter(Boolean).map(function(x){return x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')});if(!w.length)return esc(s);return (s||'').split(new RegExp('('+w.join('|')+')','gi')).map(function(t,i){return i%2?'<mark>'+esc(t)+'</mark>':esc(t)}).join('')}
 var WD='일월화수목금토';function kd(d){var x=new Date(d+'T00:00:00');return (x.getMonth()+1)+'월 '+x.getDate()+'일 ('+WD[x.getDay()]+')'}
 function run(){var v=q.value.trim();clr.hidden=!v;skw.hidden=!!v;
  try{history.replaceState(null,'',v?'?q='+encodeURIComponent(v):location.pathname)}catch(e){}
@@ -481,15 +509,26 @@ if(!p)setTimeout(function(){q.focus()},50);
 
 JS = """
 (function(){
-var on=document.querySelector('.chips .on');if(on){var c=on.parentNode,d=on.getBoundingClientRect().right-c.getBoundingClientRect().right;if(d>0)c.scrollLeft=d+24;}
+var on=document.querySelector('.chips .on');if(on){var c=on.parentNode;c.scrollLeft=on.offsetLeft-c.offsetLeft-(c.clientWidth-on.offsetWidth)/2;}
 var rp=document.querySelector('.rp i'),ab=document.querySelector('article .body');
 if(rp&&ab){var upd=function(){var r=ab.getBoundingClientRect(),h=r.height-innerHeight*0.6,v=h>0?Math.min(1,Math.max(0,-r.top/h)):1;rp.style.width=(v*100)+'%'};addEventListener('scroll',upd,{passive:true});upd()}
 var b=document.querySelector('.burger'),dr=document.getElementById('drawer');
 var mb=document.querySelector('[data-menu]');if(mb)mb.addEventListener('click',function(){b.click()});
-function setMenu(o){document.body.classList.toggle('menu',o);if(b)b.setAttribute('aria-expanded',o);if(o&&dr)dr.querySelector('.x').focus()}
-if(b)b.onclick=function(){setMenu(true)};
-document.querySelectorAll('[data-close]').forEach(function(e){e.onclick=function(){setMenu(false)}});
-addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+function setMenu(o){var was=document.body.classList.contains('menu');document.body.classList.toggle('menu',o);if(b)b.setAttribute('aria-expanded',o);if(o&&dr)dr.querySelector('.x').focus({preventScroll:true});else if(was&&b)b.focus({preventScroll:true})}
+/* 메뉴가 열렸을 때 휴대폰 '뒤로'를 누르면 페이지를 떠나지 않고 메뉴만 닫는다 */
+function openMenu(){if(document.body.classList.contains('menu'))return;history.pushState({menu:1},'');setMenu(true)}
+function closeMenu(){if(!document.body.classList.contains('menu'))return;setMenu(false);if(history.state&&history.state.menu)history.back()}
+if(b)b.onclick=openMenu;
+addEventListener('popstate',function(){setMenu(false)});
+addEventListener('pageshow',function(e){if(e.persisted)setMenu(false)});
+if(dr)dr.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();
+ var u=new URL(a.href),same=u.pathname.replace(/index\.html$/,'')===location.pathname.replace(/index\.html$/,'');
+ if(same){closeMenu();scrollTo({top:0,behavior:'smooth'})}else{setMenu(false);location.replace(a.href)}});
+document.querySelectorAll('[data-close]').forEach(function(e){e.onclick=closeMenu});
+addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()});
+var today=new Date();today.setHours(0,0,0,0);
+document.querySelectorAll('[data-date]').forEach(function(e){if(new Date(e.dataset.date+'T00:00:00')<today)e.remove()});
+document.querySelectorAll('.day').forEach(function(d){if(!d.querySelector('[data-s]'))d.remove()});
 document.querySelectorAll('.tabs').forEach(function(tb){
  var box=document.getElementById(tb.dataset.for);
  tb.querySelectorAll('button').forEach(function(btn){btn.onclick=function(){
@@ -497,18 +536,20 @@ document.querySelectorAll('.tabs').forEach(function(tb){
   var f=btn.dataset.f;
   box.querySelectorAll('[data-s]').forEach(function(it){it.hidden=!(f==='all'||it.dataset.s===f)});
   box.querySelectorAll('.day').forEach(function(d){d.hidden=!d.querySelector('[data-s]:not([hidden])')});
+  box.querySelectorAll('.subh').forEach(function(h){h.hidden=!box.querySelector('.g.res:not([hidden])')});
   var em=box.querySelector('.empty');if(em)em.hidden=!!box.querySelector('[data-s]:not([hidden])');
- }});
+  try{sessionStorage.setItem('tab:'+location.pathname,f)}catch(e){}
+ };
+ var k=btn.dataset.f,c=box.querySelectorAll(k==='all'?'[data-s]':'[data-s="'+k+'"]').length,r=box.querySelectorAll('.g.res'+(k==='all'?'':'[data-s="'+k+'"]')).length;btn.querySelector('small').textContent=c-r;if(!c&&k!=='all')btn.hidden=true});
+ try{var nv=performance.getEntriesByType('navigation')[0],sv=sessionStorage.getItem('tab:'+location.pathname);
+  if(nv&&nv.type==='back_forward'&&sv&&sv!=='all'){var sb=tb.querySelector('[data-f="'+sv+'"]:not([hidden])');if(sb)sb.click()}}catch(e){}
 });
-var today=new Date();today.setHours(0,0,0,0);
 var age=function(d){return Math.round((today-new Date(d+'T00:00:00'))/864e5)};
 document.querySelectorAll('[data-ago]').forEach(function(e){var a=age(e.getAttribute('data-ago'));if(a<0||isNaN(a))return;e.title=e.getAttribute('data-ago');e.textContent=a==0?'오늘':a==1?'어제':a<7?a+'일 전':e.textContent});
 document.querySelectorAll('[data-since]').forEach(function(e){var a=age(e.getAttribute('data-since'));if(a>=0)e.textContent='첫 작성 후 '+(a+1)+'일째'});
 document.querySelectorAll('[data-pub]').forEach(function(e){var a=age(e.getAttribute('data-pub')),u=e.getAttribute('data-up');
  if(a>=0&&a<=1){e.textContent='NEW';e.hidden=false;e.setAttribute('aria-label','새로 올라옴')}
  else if(u&&age(u)>=0&&age(u)<=1){e.textContent='UP';e.className+=' up';e.hidden=false;e.setAttribute('aria-label','최근 업데이트')}});
-document.querySelectorAll('[data-date]').forEach(function(e){if(new Date(e.dataset.date+'T00:00:00')<today)e.remove()});
-document.querySelectorAll('.day').forEach(function(d){if(!d.querySelector('[data-s]'))d.remove()});
 var t=document.querySelector('.totop');
 if(t){addEventListener('scroll',function(){t.classList.toggle('show',scrollY>600)},{passive:true});
 t.onclick=function(){scrollTo({top:0,behavior:'smooth'})}}
@@ -520,7 +561,7 @@ if(api&&/^https?:/.test(location.protocol)){
  var num=function(n){return Number(n).toLocaleString('ko-KR')};
  var own=0;try{var sw=new URLSearchParams(location.search).get('stats');
   if(sw==='off'||sw==='on'){sw==='off'?localStorage.setItem('nostat','1'):localStorage.removeItem('nostat');
-   var tb=document.createElement('p');tb.setAttribute('role','status');tb.style.cssText='position:fixed;left:16px;right:16px;top:120px;z-index:60;max-width:420px;margin:0 auto;padding:14px 16px;border-radius:12px;background:#17213f;color:#fff;font-size:15px;text-align:center';
+   var tb=document.createElement('p');tb.setAttribute('role','status');tb.style.cssText='position:fixed;left:16px;right:16px;top:120px;z-index:60;max-width:420px;margin:0 auto;padding:14px 16px;border-radius:12px;background:#34496b;color:#fff;font-size:15px;text-align:center';
    tb.textContent=sw==='off'?'이 기기의 접속은 방문 집계에서 빠져요.':'이 기기의 접속을 다시 집계해요.';document.body.appendChild(tb);setTimeout(function(){tb.remove()},5000)}
   own=localStorage.getItem('nostat')?1:0}catch(e){}
  if(!own){var rh='';try{rh=document.referrer?new URL(document.referrer).hostname:''}catch(e){}
@@ -563,10 +604,10 @@ if(api&&/^https?:/.test(location.protocol)){
 }
 var s=document.querySelector('[data-share]'),toast=document.querySelector('.toast');
 function msg(m){if(!toast)return;toast.textContent=m;toast.classList.add('show');setTimeout(function(){toast.classList.remove('show')},1800)}
-if(s)s.onclick=function(){var d={title:document.title,url:location.href};
+if(s)s.onclick=function(){var cn=document.querySelector('link[rel=canonical]'),su=cn?cn.href:location.href,d={title:document.title,url:su};
  if(navigator.share){navigator.share(d).catch(function(){})}
- else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){msg('링크가 복사되었습니다')})}
- else{prompt('아래 링크를 복사하세요',location.href)}};
+ else if(navigator.clipboard){navigator.clipboard.writeText(su).then(function(){msg('링크가 복사되었습니다')})}
+ else{prompt('아래 링크를 복사하세요',su)}};
 })();
 """
 
@@ -577,11 +618,12 @@ def page(title, desc, path, body, cat=None, og_image=None, jsonld=None, ptype="w
     t_home = on if cat is None and path == "" else ""
     t_iss, t_sch, t_esp = (on if cat == k else "" for k in ("issues", "schedule", "esports"))
     url = f"{SITE_URL}/{path}".rstrip("/") + ("/" if path == "" else "")
-    navs = [("issues", "스포츠 이슈", "#e63946", COUNTS.get("_issues", 0)),
-            ("schedule", "경기 일정", "#5b3c9e", COUNTS.get("_games", 0))] + \
-           [(cid, n, c, COUNTS.get(cid, 0)) for cid, (n, c) in CATEGORIES.items() if cid != "schedule"]
-    chips = f'<a href="{r}index.html"{" class=on" if cat is None and path == "" else ""}>전체</a>' + "".join(
-        f'<a href="{r}category/{cid}.html"{" class=on" if cid == cat else ""}>{n}</a>' for cid, n, _, _ in navs)
+    navs = [("issues", "스포츠 이슈", "#b84a52", COUNTS.get("_issues", 0)),
+            ("schedule", "경기 일정", "#5f6a86", COUNTS.get("_games", 0))] + \
+           [(cid, n, c, COUNTS.get(cid, 0)) for cid, (n, c) in CATEGORIES.items() if cid != "schedule"] + \
+           [("game-updates", "게임 업데이트", GAME_COLOR, COUNTS.get("_gup", 0))]
+    chips = f'<a href="{r}index.html"{on if cat is None and path == "" else ""}>전체</a>' + "".join(
+        f'<a href="{r}category/{cid}.html"{on if cid == cat else ""}>{n}</a>' for cid, n, _, _ in navs)
     menu = "".join(
         f'<a class="m{" on" if cid == cat else ""}" href="{r}category/{cid}.html"><span><i class="dot" style="background:{c}"></i>{n}</span><small>{cnt}</small></a>'
         for cid, n, c, cnt in navs)
@@ -599,7 +641,7 @@ def page(title, desc, path, body, cat=None, og_image=None, jsonld=None, ptype="w
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 {verify}
-<meta name="theme-color" content="#14213d">
+<meta name="theme-color" content="#fbfaf7">
 <link rel="icon" href="{r}favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="{r}favicon-32.png">
 <link rel="apple-touch-icon" href="{r}apple-touch-icon.png">
@@ -626,7 +668,6 @@ def page(title, desc, path, body, cat=None, og_image=None, jsonld=None, ptype="w
 <p class="lbl">메뉴</p>
 <a class="m{" on" if cat is None and path == "" else ""}" href="{r}index.html"><span>홈 (전체 글)</span><small>{COUNTS.get("_posts", 0)}</small></a>
 {menu}
-<a class="m" href="{r}category/game-updates.html"><span><i class="dot" style="background:#7048e8"></i>게임 업데이트</span><small>{COUNTS.get("_gup", 0)}</small></a>
 <p class="ft">{SITE_NAME} · 관리자 good-delishop<br>{SITE_START.replace("-", ".")} 개설 · 매일 업데이트<br><a href="{r}about.html">사이트 소개</a> · <a href="{r}privacy.html">개인정보 처리방침</a></p>
 </nav>
 <main><div class="wrap">
@@ -647,21 +688,21 @@ def page(title, desc, path, body, cat=None, og_image=None, jsonld=None, ptype="w
 
 
 def card(p, r="../", tag="h3"):
-    name, color = post_label(p), CATEGORIES[p["category"]][1]
+    name, color = post_label(p), post_color(p)
     return f"""<a class="row" href="{r}p/{p['slug']}.html"><div class="tx">
-<span class="nb" data-pub="{p['date']}" data-up="{p['updated']}" hidden></span><span class="tag" style="background:{color}">{name}</span>
+<span class="nb" data-pub="{p['date']}" data-up="{p['updated']}" hidden></span><span class="tag" style="--c:{color}">{name}</span>
 <{tag}>{esc(p['title'])}</{tag}><p class="desc">{esc(p['description'])}</p>
 <span class="meta"><span data-ago="{p['updated']}">{p['updated']}</span> 업데이트<span class="vs" data-vs="{p['slug']}" hidden></span></span></div>
 <img src="{r}images/{p['slug']}.png" alt="" loading="lazy" width="1200" height="630"></a>"""
 
 
 def feat(p, r=""):
-    name, color = post_label(p), CATEGORIES[p["category"]][1]
+    name, color = post_label(p), post_color(p)
     ups = max(len(p.get("history") or []) - 1, 0)
     extra = f'<span class="fx"><span data-since="{p["date"]}">{p["date"]} 첫 작성</span>{f" · 업데이트 {ups}회" if ups else ""}</span>'
     return f"""<a class="feat" href="{r}p/{p['slug']}.html">
 <img src="{r}images/{p['slug']}.png" alt="{esc(p['title'])}" width="1200" height="630" fetchpriority="high">
-<div><span><span class="nb" data-pub="{p['date']}" data-up="{p['updated']}" hidden></span><span class="tag" style="background:{color}">{name}</span></span>
+<div><span><span class="nb" data-pub="{p['date']}" data-up="{p['updated']}" hidden></span><span class="tag" style="--c:{color}">{name}</span></span>
 <h2>{esc(p['title'])}</h2><p class="desc">{esc(p['description'])}</p>
 {extra}<span class="meta"><span data-ago="{p['updated']}">{p['updated']}</span> 업데이트<span class="vs" data-vs="{p['slug']}" hidden></span></span></div></a>"""
 
@@ -684,7 +725,7 @@ def load_json(data_dir, name, key):
 
 def sport_tag(sid):
     n, c = SPORTS.get(sid, SPORTS["etc"])
-    return f'<span class="tag" style="background:{c}">{n}</span>'
+    return f'<span class="tag" style="--c:{c}">{n}</span>'
 
 
 def tabs(box_id, items):
@@ -717,6 +758,12 @@ def issue_html(it, r="../", tag="h2", show_date=True):
     return f"""<div class="iss link" id="{iid(it)}" data-s="{esc(it.get('sport', 'etc'))}">
 <div class="hd"><span class="nb" data-pub="{esc(it['date'])}" hidden></span>{sport_tag(it.get('sport', 'etc'))}{f'<span class="meta">{kdate(it["date"])}</span>' if show_date else ""}</div>
 <{tag}>{ttl}</{tag}><p>{esc(it['summary'])}</p><div class="lk">{rel}{src}</div></div>"""
+
+
+def issue_mini(it, r=""):
+    """메인용 짧은 이슈 줄: 한 화면에 여러 소식이 보이도록 제목 + 두 줄 요약만."""
+    return f"""<a class="mi" href="{r}{issue_home(it, 0)}"><span class="hd"><span class="nb" data-pub="{esc(it['date'])}" hidden></span>{sport_tag(it.get('sport', 'etc'))}<span class="meta" data-ago="{it['date']}">{kdate(it['date'])}</span></span>
+<h3>{esc(it['title'])}</h3><p>{esc(it['summary'])}</p></a>"""
 
 
 def games_html(games, today):
@@ -831,7 +878,8 @@ def build(src=None, out=None, data=None):
     COUNTS["_gup"] = len([p for p in posts if p.get("game")])
     COUNTS["_games"] = len(games)
     for p in posts:
-        COUNTS[p["category"]] = COUNTS.get(p["category"], 0) + 1
+        if not p.get("game"):
+            COUNTS[p["category"]] = COUNTS.get(p["category"], 0) + 1
     (out / "p").mkdir(parents=True, exist_ok=True)
     (out / "category").mkdir(parents=True, exist_ok=True)
 
@@ -883,7 +931,7 @@ def build(src=None, out=None, data=None):
         if p.get("official"):
             ou, _, ot = p["official"].partition(" ")
             offb = f'<a class="offb" href="{esc(ou)}" rel="nofollow noopener" target="_blank"><span>📄 {esc(ot)}</span><small>공식 홈페이지에서 전체 내용 보기 ↗</small></a>'
-        crumb = '<a href="../category/game-updates.html">게임 업데이트</a>' if p.get("game") else ""
+        crumb = '<a href="../category/game-updates.html">게임 업데이트</a>' if p.get("game") else f'<a href="../category/{p["category"]}.html">{name}</a>'
         toc = ""
         if len(heads) >= 3:
             items = "".join(f'<li><a href="#s{i}">{esc(h)}</a></li>' for i, h in enumerate(heads, 1))
@@ -909,8 +957,8 @@ def build(src=None, out=None, data=None):
 </form>
 <ul class="cl"></ul><p class="cempty meta">아직 댓글이 없어요. 첫 댓글을 남겨 보세요.</p></section>"""
         body = f"""<div class="rp" aria-hidden="true"><i></i></div><article data-slug="{p['slug']}">
-<p class="crumb"><a href="../index.html">홈</a> › <a href="../category/{p['category']}.html">{name}</a>{" › " + crumb if crumb else ""}</p>
-<span class="nb" data-pub="{p['date']}" data-up="{p['updated']}" hidden></span><span class="tag" style="background:{color}">{post_label(p)}</span>
+<p class="crumb"><a href="../index.html">홈</a> › {crumb}</p>
+<span class="nb" data-pub="{p['date']}" data-up="{p['updated']}" hidden></span><span class="tag" style="--c:{color}">{post_label(p)}</span>
 <h1>{esc(p['title'])}</h1>
 <p class="meta">작성 {p['date']} · 최종 업데이트 {p['updated']}<span class="vc" hidden> · 조회 <b></b></span></p>
 <img class="hero" src="../images/{p['slug']}.png" alt="{esc(p['title'])}" width="1200" height="630" fetchpriority="high">
@@ -939,11 +987,11 @@ def build(src=None, out=None, data=None):
               "keywords": p.get("keywords", "")}
         (out / "p" / f"{p['slug']}.html").write_text(
             page(f"{p['title']} | {SITE_NAME}", p["description"], f"p/{p['slug']}.html", body,
-                 cat=p["category"], og_image=f"images/{p['slug']}.png", jsonld=ld, ptype="article"),
+                 cat="game-updates" if p.get("game") else p["category"], og_image=f"images/{p['slug']}.png", jsonld=ld, ptype="article"),
             encoding="utf-8")
 
     # 메인
-    intro = f'<div class="intro"><h1>{SITE_NAME}</h1><p>{SITE_DESC}</p></div>'
+    intro = f'<div class="intro home"><h1>{SITE_NAME}</h1><p>{SITE_DESC}</p></div>'
     home_secs = ""
     top = next((p for p in posts if not p.get("game")), posts[0] if posts else None)   # 메인 대표 글은 스포츠 글로
     if posts:
@@ -952,16 +1000,16 @@ def build(src=None, out=None, data=None):
     if issues:
         home_secs += ('<section class="sec"><div class="sh2"><span class="no">01</span><h2>오늘의 스포츠 이슈</h2><a href="category/issues.html">전체 ›</a></div>'
                       '<p class="shs">최근 보도된 소식을 짧게 정리했어요 · 카드를 누르면 자세히</p>'
-                      + "".join(issue_html(i, "", "h3") for i in issues[:3]) + "</section>")
+                      + '<div class="mis">' + "".join(issue_mini(i) for i in issues[:5]) + '</div><a class="allb" href="category/issues.html">스포츠 이슈 전체 보기 ›</a></section>')
     if games:
         nxt, _ = games_html(games[:4], today)
         home_secs += ('<section class="sec"><div class="sh2"><span class="no">02</span><h2>다가오는 경기</h2><a href="category/schedule.html">전체 ›</a></div>'
-                      '<p class="shs">한국시간 기준, 가까운 경기부터 보여 드려요</p>' + nxt + "</section>")
+                      '<p class="shs">한국시간 기준, 가까운 경기부터 보여 드려요</p>' + nxt + '<a class="allb" href="category/schedule.html">경기 일정 전체 보기 ›</a></section>')
     pop = "".join(f'<a class="pr" href="p/{p["slug"]}.html" data-pop="{p["slug"]}" hidden><b></b><span>{esc(p["title"])}</span><small></small></a>' for p in posts)
     home_secs += ('<section class="sec popsec" hidden><div class="sh2"><span class="no">03</span><h2>많이 본 글</h2></div>'
                   '<p class="shs">방문자들이 많이 읽은 글이에요 (중복 방문 제외)</p><div class="pop">' + pop + '</div></section>')
     home_secs += ('<section class="sec"><div class="sh2"><span class="no">04</span><h2>전체 정리 글</h2></div>'
-                  '<p class="shs">최근 업데이트 순</p><div class="list">' + "".join(card(p, "", "h3") for p in posts if p is not top) + "</div></section>")
+                  '<p class="shs">최근 업데이트 순</p><div class="list slim">' + "".join(card(p, "", "h3") for p in posts if p is not top) + "</div></section>")
     (out / "index.html").write_text(
         page(HOME_TITLE, SITE_DESC, "",
              intro + home_secs,
@@ -1058,9 +1106,9 @@ def build(src=None, out=None, data=None):
         if cid == "esports":
             gup = [p for p in items if p.get("game")]
             rest = [p for p in items if not p.get("game")]
-            inner = (('<section class="sec"><div class="sh2"><h2>🎮 게임 업데이트 요약</h2><a href="game-updates.html">전체 ›</a></div>'
-                      '<p class="shs">긴 패치노트에서 꼭 알아야 할 것만 골랐어요</p><div class="list">' + "".join(card(p) for p in gup[:3]) + '</div></section>') if gup else "") \
-                + '<section class="sec"><div class="sh2"><h2>🏆 대회·로스터</h2></div><div class="list">' + "".join(card(p) for p in rest) + '</div></section>'
+            inner = '<section class="sec"><div class="list">' + "".join(card(p, "../", "h2") for p in rest) + '</div></section>' \
+                + (('<section class="sec"><div class="sh2"><h2>🎮 게임 업데이트 요약</h2><a href="game-updates.html">전체 ›</a></div>'
+                    '<p class="shs">긴 패치노트에서 꼭 알아야 할 것만 골랐어요</p><div class="list">' + "".join(card(p) for p in gup[:3]) + '</div></section>') if gup else "")
             (out / "category" / "esports.html").write_text(
                 page(f"{CAT_SEO[cid][0]} | {SITE_NAME}", CAT_SEO[cid][1], "category/esports.html",
                      f'<div class="intro"><h1>{name} 소식</h1><p>{CAT_SEO[cid][1]}</p></div>{inner}', cat=cid), encoding="utf-8")
@@ -1074,8 +1122,8 @@ def build(src=None, out=None, data=None):
             gd = "롤, 발로란트, 배틀그라운드, FC온라인 패치노트에서 밸런스 조정, 이벤트, 버그 수정 등 꼭 알아야 할 내용만 짧게 정리합니다."
             (out / "category" / "game-updates.html").write_text(
                 page(f"{gt} | {SITE_NAME}", gd, "category/game-updates.html",
-                     f'<p class="crumb"><a href="../index.html">홈</a> › <a href="esports.html">e스포츠</a></p><div class="intro"><h1>게임 업데이트 요약</h1><p>{gd}</p></div>{secs}',
-                     cat="esports"), encoding="utf-8")
+                     f'<div class="intro"><h1>게임 업데이트 요약</h1><p>{gd}</p></div>{secs}',
+                     cat="game-updates"), encoding="utf-8")
             continue
         inner = "".join(card(p, "../", "h2") for p in items) or '<p class="meta">곧 새 글이 올라옵니다.</p>'
         (out / "category" / f"{cid}.html").write_text(
@@ -1206,7 +1254,7 @@ def build(src=None, out=None, data=None):
     for k in ["FA", "LCK", "아시안컵", "농구영신", "V리그", "손흥민", "T1"]:
         if k not in sugg:
             sugg.append(k)
-    sbody = ('<div class="sbox"><form role="search" action="search.html"><input type="search" name="q" id="q" placeholder="팀·선수·대회 이름으로 찾기" '
+    sbody = ('<h1 class="vh">검색</h1><div class="sbox"><form role="search" action="search.html"><input type="search" name="q" id="q" placeholder="팀·선수·대회 이름으로 찾기" '
              'aria-label="검색어" autocomplete="off" enterkeyhint="search"><button type="button" class="clr" aria-label="검색어 지우기" hidden>✕</button></form></div>'
              '<div id="skw">'
              + (f'<div class="hot"><div class="hh"><strong>🔥 오늘의 이슈 키워드</strong><small>{kdate(today)} 업데이트</small></div><ol>'
@@ -1218,6 +1266,13 @@ def build(src=None, out=None, data=None):
     (out / "search.html").write_text(
         page(f"검색 | {SITE_NAME}", f"{SITE_NAME}의 정리 글·스포츠 이슈·경기 일정을 검색합니다.", "search.html", sbody, cat="search", noindex=True),
         encoding="utf-8")
+
+    # 없는 주소로 들어왔을 때 (어느 깊이에서 열려도 링크가 맞도록 base 지정)
+    nf = page(f"페이지를 찾을 수 없어요 | {SITE_NAME}", "주소가 바뀌었거나 없는 페이지입니다.", "404.html",
+              '<div class="intro"><h1>페이지를 찾을 수 없어요</h1><p>주소가 바뀌었거나 지워진 페이지예요. 아래에서 다시 찾아보세요.</p></div>'
+              '<div class="actions"><a class="pri" href="index.html">홈으로 가기</a><a href="search.html">검색하기</a></div>'
+              '<section class="related"><h2>최근 정리 글</h2><div class="list">' + "".join(card(p, "") for p in posts[:4]) + "</div></section>", noindex=True)
+    (out / "404.html").write_text(nf.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n<base href="/">', 1), encoding="utf-8")
 
     # sitemap / rss / robots
     urls = [(f"{SITE_URL}/", posts[0]["updated"] if posts else "")] + \
@@ -1246,6 +1301,8 @@ def build(src=None, out=None, data=None):
         encoding="utf-8")
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
     print(f"완료: 글 {len(posts)}개, 이슈 {len(issues)}개, 예정 경기 {len(games)}개")
+    import subprocess, sys
+    subprocess.run([sys.executable, str(Path(__file__).parent / "tools" / "site_check.py")])   # 끊어진 링크·메뉴 표시 오류 자동 점검
 
 
 def preview_drafts():
