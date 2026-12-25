@@ -1336,7 +1336,7 @@ def preview_drafts():
             shutil.copy(ROOT / icon, out / icon)
     for page_file in [out / "index.html", *(out / "p").glob("*.html")]:
         t = page_file.read_text(encoding="utf-8")
-        t = re.sub(r'src="(?:\.\./)?(images/[^"]+)"',
+        t = re.sub(r'src="(?:\.\./)?(images/[^"?]+)(?:\?[^"]*)?"',
                    lambda m: 'src="data:image/png;base64,' + base64.b64encode((out / m.group(1)).read_bytes()).decode() + '"', t)
         page_file.write_text(t, encoding="utf-8")
     print(f"초안 미리보기: {out / 'index.html'}")
