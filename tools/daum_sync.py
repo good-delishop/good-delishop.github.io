@@ -84,7 +84,7 @@ def main():
             idx[(d, norm(g["homeTeamName"]), norm(g["awayTeamName"]))] = g
         ours = set()
         for x in games:
-            if x.get("comp") != comp:
+            if x.get("comp", "").split(" (")[0] != comp:  # "(크리스마스)" 같은 꼬리표가 있어도 같은 리그로 본다
                 continue
             h, _, w = x["match"].partition(" vs ")
             key = (x["date"], norm(h), norm(w))
