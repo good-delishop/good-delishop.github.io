@@ -449,6 +449,16 @@ footer{background:var(--bg);color:var(--mute);font-size:13px;padding:24px 0 calc
  .row img{width:88px}
  .body{font-size:16px}
 }
+/* 시즌 인사·장식 (움직임 없음) */
+.sz svg,.szl svg{width:20px;height:20px;fill:#b98a2f;display:block}
+.sz{margin-left:2px;flex-shrink:0}
+.szl{display:flex;align-items:center;gap:10px;margin:0 0 16px;padding:11px 14px;min-height:56px;border:1px solid #ecdfc3;border-radius:12px;background:#fcf6e8;text-decoration:none}
+.szl svg{width:22px;height:22px;flex-shrink:0}
+.szl span{flex:1;min-width:0;line-height:1.45}
+.szl b{display:block;font-size:15px;color:var(--main)}
+.szl small{display:block;font-size:13px;color:var(--sub)}
+.szl i{font-style:normal;font-size:20px;color:var(--mute)}
+.sz[hidden],.szl[hidden]{display:none}
 /* 메인: 짧은 이슈 줄 */
 .mis{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .mi{display:block;padding:12px 14px;text-decoration:none;border-top:1px solid var(--line)}
@@ -620,6 +630,30 @@ if(s)s.onclick=function(){var cn=document.querySelector('link[rel=canonical]'),s
 """
 
 
+SEASON_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3l1.9 5.6L17.5 10.500l-5.600 1.900L10 18l-1.900-5.600L2.500 10.500l5.600-1.900z"/><path d="M18.500 14l.9 2.600 2.600.9-2.600.9-.9 2.600-.9-2.600-2.600-.9 2.600-.9z"/></svg>'
+SEASON_JS = """<script>(function(){var d=new Date(Date.now()+324e5).toISOString().slice(0,10);document.querySelectorAll('[data-from]').forEach(function(e){e.hidden=!(d>=e.getAttribute('data-from')&&d<=e.getAttribute('data-to'))})})()</script>"""
+
+
+def season_items():
+    """아직 끝나지 않은 시즌 인사 (content/season.json). 날짜 판단은 방문 시점의 한국시간으로 화면에서 한 번 더 한다."""
+    f = Path(__file__).parent / "content" / "season.json"
+    if not f.exists():
+        return []
+    today = datetime.now().strftime("%Y-%m-%d")
+    return [x for x in json.loads(f.read_text(encoding="utf-8"))["items"] if x["to"] >= today]
+
+
+def season_deco():
+    it = season_items()
+    return "".join(f'<span class="sz" data-from="{x["from"]}" data-to="{x["to"]}" hidden>{SEASON_SVG}</span>' for x in it) + (SEASON_JS if it else "")
+
+
+def season_line():
+    it = season_items()
+    return "".join(f'<a class="szl" href="{esc(x["url"])}" data-from="{x["from"]}" data-to="{x["to"]}" hidden>{SEASON_SVG}'
+                   f'<span><b>{esc(x["title"])}</b><small>{esc(x["text"])}</small></span><i>›</i></a>' for x in it) + (SEASON_JS if it else "")
+
+
 def page(title, desc, path, body, cat=None, og_image=None, jsonld=None, ptype="website", noindex=False):
     r = "../" if "/" in path else ""   # 상대경로(로컬 미리보기·하위 주소 모두 대응)
     on = ' class="on" aria-current="page"'
@@ -668,7 +702,7 @@ def page(title, desc, path, body, cat=None, og_image=None, jsonld=None, ptype="w
 {ld}
 </head>
 <body class="hastab"{f' data-api="{esc(API_URL)}"' if API_URL else ""}>
-<header><div class="wrap in"><div class="top"><button class="burger" type="button" aria-label="카테고리 메뉴 열기" aria-controls="drawer" aria-expanded="false"><i></i><i></i><i></i></button><a class="logo" href="{r}index.html"><img src="{r}favicon-32.png" alt="" width="24" height="24">스포츠 <span>한눈정리</span></a></div>
+<header><div class="wrap in"><div class="top"><button class="burger" type="button" aria-label="카테고리 메뉴 열기" aria-controls="drawer" aria-expanded="false"><i></i><i></i><i></i></button><a class="logo" href="{r}index.html"><img src="{r}favicon-32.png" alt="" width="24" height="24">스포츠 <span>한눈정리</span></a>{season_deco()}</div>
 <nav class="chips" aria-label="카테고리">{chips}</nav><a class="sbtn{' on' if cat == 'search' else ''}" href="{r}search.html" aria-label="검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg></a></div></header>
 <div class="dim" data-close></div>
 <nav class="drawer" id="drawer" aria-label="전체 메뉴">
@@ -1000,7 +1034,7 @@ def build(src=None, out=None, data=None):
             encoding="utf-8")
 
     # 메인
-    intro = f'<div class="intro home"><h1>{SITE_NAME}</h1><p>{SITE_DESC}</p></div>'
+    intro = f'<div class="intro home"><h1>{SITE_NAME}</h1><p>{SITE_DESC}</p></div>' + season_line()
     home_secs = ""
     top = next((p for p in posts if not p.get("game")), posts[0] if posts else None)   # 메인 대표 글은 스포츠 글로
     if posts:

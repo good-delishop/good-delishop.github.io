@@ -334,6 +334,16 @@ footer{background:var(--bg);color:var(--mute);font-size:13px;padding:24px 0 calc
  .row img{width:88px}
  .body{font-size:16px}
 }
+/* 시즌 인사·장식 (움직임 없음) */
+.sz svg,.szl svg{width:20px;height:20px;fill:#b98a2f;display:block}
+.sz{margin-left:2px;flex-shrink:0}
+.szl{display:flex;align-items:center;gap:10px;margin:0 0 16px;padding:11px 14px;min-height:56px;border:1px solid #ecdfc3;border-radius:12px;background:#fcf6e8;text-decoration:none}
+.szl svg{width:22px;height:22px;flex-shrink:0}
+.szl span{flex:1;min-width:0;line-height:1.45}
+.szl b{display:block;font-size:15px;color:var(--main)}
+.szl small{display:block;font-size:13px;color:var(--sub)}
+.szl i{font-style:normal;font-size:20px;color:var(--mute)}
+.sz[hidden],.szl[hidden]{display:none}
 /* 메인: 짧은 이슈 줄 */
 .mis{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .mi{display:block;padding:12px 14px;text-decoration:none;border-top:1px solid var(--line)}
@@ -369,7 +379,7 @@ footer{background:var(--bg);color:var(--mute);font-size:13px;padding:24px 0 calc
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "스포츠 한눈정리", "alternateName": "스포츠한눈정리", "url": "https://sportshannun.com/", "description": "오늘의 스포츠 이슈부터 종목별 경기 일정, 이적·FA 계약 현황까지. 축구·야구·농구·배구와 e스포츠(LCK) 소식을 매일 한눈에 정리합니다."}</script>
 </head>
 <body class="hastab" data-api="https://sports-site-api.good-delishop.workers.dev">
-<header><div class="wrap in"><div class="top"><button class="burger" type="button" aria-label="카테고리 메뉴 열기" aria-controls="drawer" aria-expanded="false"><i></i><i></i><i></i></button><a class="logo" href="index.html"><img src="favicon-32.png" alt="" width="24" height="24">스포츠 <span>한눈정리</span></a></div>
+<header><div class="wrap in"><div class="top"><button class="burger" type="button" aria-label="카테고리 메뉴 열기" aria-controls="drawer" aria-expanded="false"><i></i><i></i><i></i></button><a class="logo" href="index.html"><img src="favicon-32.png" alt="" width="24" height="24">스포츠 <span>한눈정리</span></a><span class="sz" data-from="2026-12-27" data-to="2026-12-31" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3l1.9 5.6L17.5 10.500l-5.600 1.900L10 18l-1.900-5.600L2.500 10.500l5.600-1.900z"/><path d="M18.500 14l.9 2.600 2.600.9-2.600.9-.9 2.600-.9-2.600-2.600-.9 2.600-.9z"/></svg></span><span class="sz" data-from="2027-01-01" data-to="2027-01-03" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3l1.9 5.6L17.5 10.500l-5.600 1.900L10 18l-1.900-5.600L2.500 10.500l5.600-1.900z"/><path d="M18.500 14l.9 2.600 2.600.9-2.600.9-.9 2.600-.9-2.600-2.600-.9 2.600-.9z"/></svg></span><script>(function(){var d=new Date(Date.now()+324e5).toISOString().slice(0,10);document.querySelectorAll('[data-from]').forEach(function(e){e.hidden=!(d>=e.getAttribute('data-from')&&d<=e.getAttribute('data-to'))})})()</script></div>
 <nav class="chips" aria-label="카테고리"><a href="index.html" class="on" aria-current="page">전체</a><a href="category/issues.html">스포츠 이슈</a><a href="category/schedule.html">경기 일정</a><a href="category/soccer.html">축구</a><a href="category/baseball.html">야구</a><a href="category/basket-volley.html">농구·배구</a><a href="category/esports.html">e스포츠</a><a href="category/game-updates.html">게임 업데이트</a></nav><a class="sbtn" href="search.html" aria-label="검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg></a></div></header>
 <div class="dim" data-close></div>
 <nav class="drawer" id="drawer" aria-label="전체 메뉴">
@@ -380,7 +390,7 @@ footer{background:var(--bg);color:var(--mute);font-size:13px;padding:24px 0 calc
 <p class="ft">스포츠 한눈정리 · 관리자 good-delishop<br>2026.12.21 개설 · 매일 업데이트<br><a href="about.html">사이트 소개</a> · <a href="privacy.html">개인정보 처리방침</a></p>
 </nav>
 <main><div class="wrap">
-<div class="intro home"><h1>스포츠 한눈정리</h1><p>오늘의 스포츠 이슈부터 종목별 경기 일정, 이적·FA 계약 현황까지. 축구·야구·농구·배구와 e스포츠(LCK) 소식을 매일 한눈에 정리합니다.</p></div><section class="sec"><div class="sh2"><span class="no new">NEW</span><h2>새로 올라온 정리 글</h2></div><p class="shs">가장 최근에 작성·업데이트한 글이에요</p><a class="feat" href="p/pubg-esports-2027-schedule.html">
+<div class="intro home"><h1>스포츠 한눈정리</h1><p>오늘의 스포츠 이슈부터 종목별 경기 일정, 이적·FA 계약 현황까지. 축구·야구·농구·배구와 e스포츠(LCK) 소식을 매일 한눈에 정리합니다.</p></div><a class="szl" href="p/kbl-vleague-christmas-schedule-2026.html" data-from="2026-12-27" data-to="2026-12-31" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3l1.9 5.6L17.5 10.500l-5.600 1.900L10 18l-1.900-5.600L2.500 10.500l5.600-1.900z"/><path d="M18.500 14l.9 2.600 2.600.9-2.600.9-.9 2.600-.9-2.600-2.600-.9 2.600-.9z"/></svg><span><b>올해 마지막 밤은 농구영신</b><small>12월 31일 밤 9시 30분 정관장-삼성, 연말 경기 일정 보기</small></span><i>›</i></a><a class="szl" href="category/schedule.html" data-from="2027-01-01" data-to="2027-01-03" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3l1.9 5.6L17.5 10.500l-5.600 1.900L10 18l-1.900-5.600L2.500 10.500l5.600-1.900z"/><path d="M18.500 14l.9 2.600 2.600.9-2.600.9-.9 2.600-.9-2.600-2.600-.9 2.600-.9z"/></svg><span><b>새해 복 많이 받으세요</b><small>2027년 새해 첫 경기 일정 보기</small></span><i>›</i></a><script>(function(){var d=new Date(Date.now()+324e5).toISOString().slice(0,10);document.querySelectorAll('[data-from]').forEach(function(e){e.hidden=!(d>=e.getAttribute('data-from')&&d<=e.getAttribute('data-to'))})})()</script><section class="sec"><div class="sh2"><span class="no new">NEW</span><h2>새로 올라온 정리 글</h2></div><p class="shs">가장 최근에 작성·업데이트한 글이에요</p><a class="feat" href="p/pubg-esports-2027-schedule.html">
 <img src="images/pubg-esports-2027-schedule.png?v=3b52eb" alt="배그 대회 일정 2027: PKL·PGS·PGC 시기와 한국 프로팀 8곳 명단" width="1200" height="630" fetchpriority="high">
 <div><span><span class="nb" data-pub="2026-12-27" data-up="2026-12-27" hidden></span><span class="tag" style="--c:#6d5ca6">e스포츠</span></span>
 <h2>배그 대회 일정 2027: PKL·PGS·PGC 시기와 한국 프로팀 8곳 명단</h2><p class="desc">2027년 배틀그라운드 대회 일정을 공식 발표 기준으로 정리했습니다. 한국 리그 PKL과 PGS·PNC·PGC 시기, 한국 프로팀 8곳 명단, 달라진 진출 방식까지.</p>

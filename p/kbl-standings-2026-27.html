@@ -334,6 +334,16 @@ footer{background:var(--bg);color:var(--mute);font-size:13px;padding:24px 0 calc
  .row img{width:88px}
  .body{font-size:16px}
 }
+/* 시즌 인사·장식 (움직임 없음) */
+.sz svg,.szl svg{width:20px;height:20px;fill:#b98a2f;display:block}
+.sz{margin-left:2px;flex-shrink:0}
+.szl{display:flex;align-items:center;gap:10px;margin:0 0 16px;padding:11px 14px;min-height:56px;border:1px solid #ecdfc3;border-radius:12px;background:#fcf6e8;text-decoration:none}
+.szl svg{width:22px;height:22px;flex-shrink:0}
+.szl span{flex:1;min-width:0;line-height:1.45}
+.szl b{display:block;font-size:15px;color:var(--main)}
+.szl small{display:block;font-size:13px;color:var(--sub)}
+.szl i{font-style:normal;font-size:20px;color:var(--mute)}
+.sz[hidden],.szl[hidden]{display:none}
 /* 메인: 짧은 이슈 줄 */
 .mis{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .mi{display:block;padding:12px 14px;text-decoration:none;border-top:1px solid var(--line)}
@@ -369,7 +379,7 @@ footer{background:var(--bg);color:var(--mute);font-size:13px;padding:24px 0 calc
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "프로농구 순위 2026-27: KBL 순위표·경기 수와 6강 플레이오프 방식", "description": "2026-27 프로농구 순위를 12월 26일 경기까지 반영해 10개 팀 표로 정리했습니다. 팀별 경기 수와 승률, 승차 보는 법, 6강 플레이오프 방식까지.", "datePublished": "2026-12-26", "dateModified": "2026-12-27", "image": "https://sportshannun.com/images/kbl-standings-2026-27.png", "mainEntityOfPage": "https://sportshannun.com/p/kbl-standings-2026-27.html", "author": {"@type": "Organization", "name": "스포츠 한눈정리"}, "keywords": "프로농구 순위, 2026 KBL 순위, KBL 순위 경기수, 남자프로농구 순위, 프로농구 순위표, 프로농구 6강 플레이오프"}</script>
 </head>
 <body class="hastab" data-api="https://sports-site-api.good-delishop.workers.dev">
-<header><div class="wrap in"><div class="top"><button class="burger" type="button" aria-label="카테고리 메뉴 열기" aria-controls="drawer" aria-expanded="false"><i></i><i></i><i></i></button><a class="logo" href="../index.html"><img src="../favicon-32.png" alt="" width="24" height="24">스포츠 <span>한눈정리</span></a></div>
+<header><div class="wrap in"><div class="top"><button class="burger" type="button" aria-label="카테고리 메뉴 열기" aria-controls="drawer" aria-expanded="false"><i></i><i></i><i></i></button><a class="logo" href="../index.html"><img src="../favicon-32.png" alt="" width="24" height="24">스포츠 <span>한눈정리</span></a><span class="sz" data-from="2026-12-27" data-to="2026-12-31" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3l1.9 5.6L17.5 10.500l-5.600 1.900L10 18l-1.900-5.600L2.500 10.500l5.600-1.900z"/><path d="M18.500 14l.9 2.600 2.600.9-2.600.9-.9 2.600-.9-2.600-2.600-.9 2.600-.9z"/></svg></span><span class="sz" data-from="2027-01-01" data-to="2027-01-03" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3l1.9 5.6L17.5 10.500l-5.600 1.900L10 18l-1.900-5.600L2.500 10.500l5.600-1.900z"/><path d="M18.500 14l.9 2.600 2.600.9-2.600.9-.9 2.600-.9-2.600-2.600-.9 2.600-.9z"/></svg></span><script>(function(){var d=new Date(Date.now()+324e5).toISOString().slice(0,10);document.querySelectorAll('[data-from]').forEach(function(e){e.hidden=!(d>=e.getAttribute('data-from')&&d<=e.getAttribute('data-to'))})})()</script></div>
 <nav class="chips" aria-label="카테고리"><a href="../index.html">전체</a><a href="../category/issues.html">스포츠 이슈</a><a href="../category/schedule.html">경기 일정</a><a href="../category/soccer.html">축구</a><a href="../category/baseball.html">야구</a><a href="../category/basket-volley.html" class="on" aria-current="page">농구·배구</a><a href="../category/esports.html">e스포츠</a><a href="../category/game-updates.html">게임 업데이트</a></nav><a class="sbtn" href="../search.html" aria-label="검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg></a></div></header>
 <div class="dim" data-close></div>
 <nav class="drawer" id="drawer" aria-label="전체 메뉴">
