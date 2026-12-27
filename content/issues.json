@@ -1,6 +1,84 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "items": [
+  {
+   "date": "2026-12-26",
+   "sport": "volleyball",
+   "title": "한국전력, 현대캐피탈에 역전승… 남자부 1위로",
+   "summary": "한국전력이 천안에서 현대캐피탈을 3-1로 꺾고 3연승을 달렸습니다. 승점 29로 대한항공을 2점 차로 밀어내고 1위에 올랐습니다. 우스만이 양 팀에서 가장 많은 27점을 올렸습니다.",
+   "source": "연합뉴스",
+   "url": "https://www.yna.co.kr/view/AKR20261226040300007",
+   "related": "v-league-standings-2026-27",
+   "kw": [
+    "한국전력 배구",
+    "남자배구 순위"
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "sport": "volleyball",
+   "title": "한국도로공사 4연승, 시즌 최다 관중 앞에서 완승",
+   "summary": "한국도로공사가 김천에서 IBK기업은행을 3-0으로 이겨 승점 33으로 여자부 선두를 지켰습니다. 강소휘와 김세빈이 15점씩 올렸습니다. 관중 4,423명은 이번 시즌 남녀부를 통틀어 가장 많은 기록입니다.",
+   "source": "중부매일",
+   "url": "https://www.jbnews.com/news/articleView.html?idxno=1518931",
+   "related": "v-league-standings-2026-27",
+   "kw": [
+    "한국도로공사 배구",
+    "여자배구 순위"
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "sport": "basketball",
+   "title": "정관장, DB 꺾고 단독 선두… KT는 3연패 탈출",
+   "summary": "정관장이 원주에서 DB를 76-71로 이기고 17승 8패로 단독 1위가 됐습니다. 변준형이 20점, 토마스가 18점 14리바운드를 기록했습니다. KT는 KCC를 87-78로 꺾고 3연패에서 벗어났습니다.",
+   "source": "연합뉴스TV",
+   "url": "https://www.yonhapnewstv.co.kr/news/AKR202612261857398rZ",
+   "related": "kbl-standings-2026-27",
+   "kw": [
+    "프로농구 순위",
+    "정관장"
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "sport": "basketball",
+   "title": "DB 이정현, 연속 출전 기록 767경기에서 마감",
+   "summary": "이정현이 12월 26일 정관장전에 나서지 않아 KBL 역대 최다 연속 경기 출전 기록이 767경기로 끝났습니다. 2010년 10월 15일 데뷔전부터 16년 2개월 동안 이어 온 기록입니다. 역대 2위는 이재도의 508경기입니다.",
+   "source": "노컷뉴스",
+   "url": "https://www.nocutnews.co.kr/news/6627371",
+   "related": "kbl-standings-2026-27",
+   "kw": [
+    "이정현 농구",
+    "원주 DB"
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "sport": "soccer",
+   "title": "전북, 인천 미드필더 서재민 영입",
+   "summary": "전북 현대가 12월 26일 인천에서 뛴 중앙 미드필더 서재민(23) 영입을 발표했습니다. 서재민은 올해 K리그1 37경기에서 1골 2도움을 기록했고, 이달의 영플레이어상을 두 차례 받았습니다.",
+   "source": "연합뉴스TV",
+   "url": "https://www.yonhapnewstv.co.kr/news/AKR20261226153738Mpl",
+   "related": "",
+   "kw": [
+    "서재민",
+    "전북 현대"
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "sport": "esports",
+   "title": "배틀그라운드 2027 한국 프로팀 8곳 확정",
+   "summary": "배틀그라운드 이스포츠가 2027년 한국 프로팀으로 DN 수퍼스와 T1 등 8개 팀을 발표했습니다. 이 팀들은 1년에 네 번 열리는 한국 리그 PKL 참가 시드를 받습니다. 첫 페이즈는 3월 말 시작합니다.",
+   "source": "배틀그라운드 이스포츠",
+   "url": "https://pubgesports.com/ko/news/11549",
+   "related": "pubg-esports-2027-schedule",
+   "kw": [
+    "배그 프로팀",
+    "배그 대회 일정"
+   ]
+  },
   {
    "date": "2026-12-26",
    "sport": "soccer",
