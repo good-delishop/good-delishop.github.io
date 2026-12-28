@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "games": [
   {
    "sport": "basketball",
@@ -361,7 +361,8 @@
    "match": "대구 한국가스공사 vs 서울 삼성",
    "venue": "대구체육관",
    "tv": "",
-   "url": "https://www.kbl.or.kr/match/schedule"
+   "url": "https://www.kbl.or.kr/match/schedule",
+   "result": "75:63"
   },
   {
    "sport": "basketball",
@@ -371,7 +372,8 @@
    "match": "서울 SK vs 울산 현대모비스",
    "venue": "잠실학생체육관",
    "tv": "",
-   "url": "https://sports.daum.net/schedule/kbl?date=202612"
+   "url": "https://sports.daum.net/schedule/kbl?date=202612",
+   "result": "79:86"
   },
   {
    "sport": "volleyball",
@@ -381,7 +383,8 @@
    "match": "삼성화재 vs 우리카드",
    "venue": "대전충무체육관",
    "tv": "",
-   "url": "https://sports.daum.net/schedule/vl?date=202612"
+   "url": "https://sports.daum.net/schedule/vl?date=202612",
+   "result": "3:1"
   },
   {
    "sport": "volleyball",
@@ -391,7 +394,8 @@
    "match": "SOOP vs 현대건설",
    "venue": "숲 스타디움",
    "tv": "",
-   "url": "https://sports.daum.net/schedule/wvl?date=202612"
+   "url": "https://sports.daum.net/schedule/wvl?date=202612",
+   "result": "3:2"
   },
   {
    "sport": "basketball",
@@ -401,7 +405,8 @@
    "match": "창원 LG vs 고양 소노",
    "venue": "창원체육관",
    "tv": "",
-   "url": "https://sports.daum.net/schedule/kbl?date=202612"
+   "url": "https://sports.daum.net/schedule/kbl?date=202612",
+   "result": "66:80"
   },
   {
    "sport": "basketball",
@@ -882,6 +887,16 @@
    "venue": "방콕 센트럴월드 라이브",
    "tv": "유튜브 VCT KR·SOOP·치지직",
    "url": "https://valorantesports.com/ko-KR/event/117285994907820018"
+  },
+  {
+   "sport": "basketball",
+   "date": "2027-01-11",
+   "time": "19:00",
+   "comp": "KBL 정규리그",
+   "match": "수원 KT vs 대구 한국가스공사",
+   "venue": "수원 KT 소닉붐 아레나",
+   "tv": "",
+   "url": "https://sports.daum.net/schedule/kbl?date=202701"
   },
   {
    "sport": "esports",

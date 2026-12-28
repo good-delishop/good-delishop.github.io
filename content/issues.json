@@ -1,6 +1,110 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "items": [
+  {
+   "date": "2026-12-28",
+   "sport": "esports",
+   "title": "스타크래프트 팀 대항전 ASTL, 1월 17일 시작",
+   "summary": "SOOP과 구글플레이가 스타크래프트 팀 대항전 ASTL 시즌1을 새로 엽니다. 6개 팀이 1월 17일부터 26일까지 조별리그를 치르고, 결승은 2월 20일입니다. 참가 신청은 1월 3일까지입니다.",
+   "source": "전자신문",
+   "url": "https://www.etnews.com/20261228000040",
+   "related": "",
+   "kw": [
+    "스타크래프트",
+    "ASTL"
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "sport": "basketball",
+   "title": "베즐리 26.5m 버저비터, 프로농구 최장거리 신기록",
+   "summary": "현대모비스 다리우스 베즐리가 SK전 3쿼터 끝에 자기 골대 밑에서 던진 26.5m 슛을 넣었습니다. 2001년 조동현의 25m를 넘은 KBL 최장거리 기록입니다. 현대모비스는 86-79로 이겼습니다.",
+   "source": "일간스포츠",
+   "url": "https://isplus.com/article/view/isp202612280011",
+   "related": "kbl-standings-2026-27",
+   "kw": [
+    "베즐리",
+    "버저비터"
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "sport": "baseball",
+   "title": "LG, 박동원 보상선수로 두산 박지훈 지명",
+   "summary": "LG가 FA로 두산에 간 포수 박동원의 보상선수로 내야수 박지훈을 골랐습니다. 박지훈은 올해 114경기에서 타율 0.270을 기록했고, 여러 수비 위치를 맡을 수 있습니다. LG는 보상금 5억 원도 받습니다.",
+   "source": "데일리안",
+   "url": "https://m.dailian.co.kr/news/view/1732367/",
+   "related": "kbo-fa-status-2026-12",
+   "kw": [
+    "박지훈",
+    "박동원 보상선수"
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "sport": "baseball",
+   "title": "프로야구 외국인 선수 37명 확정, 세 자리 남았다",
+   "summary": "2027시즌 외국인 선수 40자리 중 37명의 계약이 끝났습니다. 22명이 재계약했고 15명은 새로 왔습니다. 두산이 2명, NC가 1명을 더 찾고 있습니다.",
+   "source": "세계일보",
+   "url": "https://www.segye.com/newsView/20261227507516",
+   "related": "kbo-foreign-players-2027",
+   "kw": [
+    "KBO 외국인 선수",
+    "프로야구 용병"
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "sport": "soccer",
+   "title": "김민수 3경기 연속골, 레인저스 선두 유지",
+   "summary": "레인저스 김민수가 킬마녹과의 스코틀랜드 리그 경기에서 후반 25분 골을 넣었습니다. 리그컵 결승부터 3경기 연속 득점입니다. 팀은 4-1로 이겨 선두를 지켰습니다.",
+   "source": "MBC",
+   "url": "https://imnews.imbc.com/news/2026/sports/article/10003390_36946.html",
+   "related": "korean-players-europe-2026-27",
+   "kw": [
+    "김민수",
+    "레인저스"
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "sport": "volleyball",
+   "title": "삼성화재, 우리카드 잡고 남자부 3위로",
+   "summary": "삼성화재가 대전에서 우리카드에 3-1로 역전승했습니다. 왕빈이 빠졌지만 호키가 33점을 올렸습니다. 현대캐피탈과 승점 26으로 같고 세트 득실률에서 앞서 3위입니다.",
+   "source": "스포츠경향",
+   "url": "https://sports.khan.co.kr/article/202612271703003",
+   "related": "v-league-standings-2026-27",
+   "kw": [
+    "삼성화재 배구",
+    "남자배구 순위"
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "sport": "volleyball",
+   "title": "SOOP, 두 세트 내주고 역전… 4연패 탈출",
+   "summary": "SOOP이 광주에서 현대건설에 3-2로 역전승했습니다. 오드리아나가 팀에서 가장 많은 21점을 넣었습니다. 현대건설 조던은 이번 시즌 여자부 한 경기 최다인 39점을 올렸습니다.",
+   "source": "동아일보",
+   "url": "https://www.donga.com/news/Sports/article/all/20261227/135273130/2",
+   "related": "v-league-standings-2026-27",
+   "kw": [
+    "SOOP 배구",
+    "여자배구 순위"
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "sport": "basketball",
+   "title": "가스공사, 삼성 꺾고 단독 3위로",
+   "summary": "한국가스공사가 대구에서 삼성을 75-63으로 이기고 단독 3위에 올랐습니다. 신인 이주영이 19점을 넣었습니다. 2위 삼성은 1위 정관장과 1경기 차로 벌어졌습니다.",
+   "source": "KBS",
+   "url": "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8749117",
+   "related": "kbl-standings-2026-27",
+   "kw": [
+    "이주영",
+    "프로농구 순위"
+   ]
+  },
   {
    "date": "2026-12-26",
    "sport": "volleyball",
