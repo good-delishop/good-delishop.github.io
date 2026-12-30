@@ -1,6 +1,110 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "items": [
+  {
+   "date": "2026-12-30",
+   "sport": "soccer",
+   "title": "엄지성 1골 1도움, 4경기 연속 공격포인트",
+   "summary": "스완지시티 엄지성이 퀸스파크 레인저스전에서 1골 1도움을 올렸습니다. 경기는 2-2로 비겼습니다. 같은 날 스토크시티 배준호는 브리스틀 시티전 결승골로 시즌 첫 골을 넣었습니다.",
+   "source": "연합뉴스",
+   "url": "https://www.yna.co.kr/view/AKR20261230023500007",
+   "related": "korean-players-europe-2026-27",
+   "kw": [
+    "엄지성",
+    "배준호"
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "sport": "soccer",
+   "title": "포항, 전남 공격수 정지용 영입",
+   "summary": "포항이 멜빈 불 감독 체제에서 빠른 공격수 정지용을 데려왔습니다. 정지용은 전남에서 두 시즌 동안 K리그2 61경기 9골 8도움을 기록했습니다.",
+   "source": "포포투",
+   "url": "https://www.fourfourtwo.co.kr/news/articleView.html?idxno=103019",
+   "related": "k-league-transfer-2027",
+   "kw": [
+    "정지용",
+    "포항"
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "sport": "esports",
+   "title": "배틀그라운드 지역 리그, 2027년 11개로 확대",
+   "summary": "크래프톤이 배틀그라운드 지역 리그를 7개에서 11개로 늘립니다. 한국 리그 PKL도 그중 하나이며, 국제대회 PGS 참가 팀은 24개에서 32개로 많아집니다.",
+   "source": "국민일보",
+   "url": "https://www.kmib.co.kr/article/20261229501926",
+   "related": "pubg-esports-2027-schedule",
+   "kw": [
+    "배그 대회",
+    "PKL"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "sport": "basketball",
+   "title": "KCC, EASL 4연승으로 플레이오프 확정",
+   "summary": "부산 KCC가 마카오 원정에서 호우촌을 96-92로 꺾고 동아시아슈퍼리그 플레이오프 진출을 확정했습니다. 숀 롱이 28점 19리바운드, 루이스 킹이 27점을 올렸습니다.",
+   "source": "연합뉴스",
+   "url": "https://www.yna.co.kr/view/AKR20261229183100007",
+   "related": "kbl-standings-2026-27",
+   "kw": [
+    "KCC",
+    "EASL"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "sport": "basketball",
+   "title": "정관장, 종료 직전 LG에 76-74 역전승",
+   "summary": "선두 안양 정관장이 변준형의 동점 3점슛과 라숀 토마스의 결승 득점으로 LG를 잡았습니다. 3연승으로 18승 8패가 됐고, LG는 3연패에 빠졌습니다.",
+   "source": "연합뉴스",
+   "url": "https://www.yna.co.kr/view/AKR20261229180900007",
+   "related": "kbl-standings-2026-27",
+   "kw": [
+    "정관장",
+    "프로농구 순위"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "sport": "volleyball",
+   "title": "GS칼텍스 선두와 1점 차, KB손보는 첫 2연승",
+   "summary": "GS칼텍스가 흥국생명을 3-0으로 이기고 승점 32로 1위 한국도로공사를 1점 차로 쫓았습니다. 남자부 최하위 KB손해보험은 대한항공을 3-1로 꺾고 시즌 첫 2연승을 했습니다.",
+   "source": "연합뉴스",
+   "url": "https://www.yna.co.kr/view/AKR20261229179251007",
+   "related": "v-league-standings-2026-27",
+   "kw": [
+    "GS칼텍스",
+    "KB손해보험"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "sport": "soccer",
+   "title": "현영민 축구협회 전력강화위원장 사임",
+   "summary": "대한축구협회 현영민 전력강화위원장이 일신상의 이유로 물러났습니다. 박충균 부위원장이 대행을 맡고, 위원회는 7명으로 새로 꾸려졌습니다.",
+   "source": "MBC",
+   "url": "https://imnews.imbc.com/news/2026/sports/article/10003992_36946.html",
+   "related": "asian-cup-2027-korea-schedule",
+   "kw": [
+    "현영민",
+    "축구 대표팀"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "sport": "baseball",
+   "title": "CJ ENM, 2031년까지 KBO리그 온라인 중계",
+   "summary": "CJ ENM이 2027년부터 5년간 KBO리그 유무선 중계권 계약을 맺었습니다. 시범경기부터 포스트시즌, 올스타전까지 포함되며 계약 금액은 공개되지 않았습니다.",
+   "source": "뉴스핌",
+   "url": "https://www.newspim.com/news/view/20261229000178",
+   "related": "",
+   "kw": [
+    "KBO 중계",
+    "티빙"
+   ]
+  },
   {
    "date": "2026-12-29",
    "sport": "soccer",
@@ -21,7 +125,7 @@
    "summary": "올해 임대로 뛴 미드필더 정호연이 수원 삼성 선수가 됩니다. 정호연은 K리그2 27경기에서 1골 2도움을 올려 수원의 우승과 K리그1 복귀를 도왔습니다. 이적료는 공개되지 않았습니다.",
    "source": "뉴스핌",
    "url": "https://www.newspim.com/news/view/20261229000079",
-   "related": "",
+   "related": "k-league-transfer-2027",
    "kw": [
     "정호연",
     "수원 삼성"
@@ -267,7 +371,7 @@
    "summary": "전북 현대가 12월 26일 인천에서 뛴 중앙 미드필더 서재민(23) 영입을 발표했습니다. 서재민은 올해 K리그1 37경기에서 1골 2도움을 기록했고, 이달의 영플레이어상을 두 차례 받았습니다.",
    "source": "연합뉴스TV",
    "url": "https://www.yonhapnewstv.co.kr/news/AKR20261226153738Mpl",
-   "related": "",
+   "related": "k-league-transfer-2027",
    "kw": [
     "서재민",
     "전북 현대"

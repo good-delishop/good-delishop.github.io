@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "games": [
   {
    "sport": "basketball",
@@ -427,7 +427,8 @@
    "match": "안양 정관장 vs 창원 LG",
    "venue": "안양 정관장 아레나",
    "tv": "",
-   "url": "https://www.kbl.or.kr/match/schedule"
+   "url": "https://www.kbl.or.kr/match/schedule",
+   "result": "76:74"
   },
   {
    "sport": "volleyball",
@@ -437,7 +438,8 @@
    "match": "KB손해보험 vs 대한항공",
    "venue": "평택이충문화체육관",
    "tv": "",
-   "url": "https://sports.daum.net/schedule/vl?date=202612"
+   "url": "https://sports.daum.net/schedule/vl?date=202612",
+   "result": "3:1"
   },
   {
    "sport": "volleyball",
@@ -447,7 +449,8 @@
    "match": "GS칼텍스 vs 흥국생명",
    "venue": "서울장충체육관",
    "tv": "",
-   "url": "https://sports.daum.net/schedule/wvl?date=202612"
+   "url": "https://sports.daum.net/schedule/wvl?date=202612",
+   "result": "3:0"
   },
   {
    "sport": "basketball",
@@ -860,6 +863,16 @@
    "url": "https://sports.daum.net/schedule/vl?date=202701"
   },
   {
+   "sport": "basketball",
+   "date": "2027-01-10",
+   "time": "14:00",
+   "comp": "WKBL 올스타전",
+   "match": "팀 무스 vs 팀 베니",
+   "venue": "청주체육관",
+   "tv": "",
+   "url": "https://jumpball.co.kr/news/newsview.php?ncode=1065586326854362"
+  },
+  {
    "sport": "volleyball",
    "date": "2027-01-10",
    "time": "16:00",
@@ -940,6 +953,16 @@
    "url": "https://valorantesports.com/ko-KR/event/117285994907820018"
   },
   {
+   "sport": "basketball",
+   "date": "2027-01-13",
+   "time": "19:00",
+   "comp": "KBL 정규리그",
+   "match": "고양 소노 vs 수원 KT",
+   "venue": "고양소노아레나",
+   "tv": "",
+   "url": "https://sports.daum.net/schedule/kbl?date=202701"
+  },
+  {
    "sport": "esports",
    "date": "2027-01-13",
    "time": "22:00",
@@ -958,16 +981,6 @@
    "venue": "제천체육관",
    "tv": "",
    "url": "https://www.news1.kr/sports/volleyball/6395208"
-  },
-  {
-   "sport": "basketball",
-   "date": "2027-01-10",
-   "time": "14:00",
-   "comp": "WKBL 올스타전",
-   "match": "팀 무스 vs 팀 베니",
-   "venue": "청주체육관",
-   "tv": "",
-   "url": "https://jumpball.co.kr/news/newsview.php?ncode=1065586326854362"
   }
  ]
 }
