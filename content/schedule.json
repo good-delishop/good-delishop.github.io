@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "games": [
   {
    "sport": "basketball",
@@ -460,7 +460,8 @@
    "match": "울산 현대모비스 vs 대구 한국가스공사",
    "venue": "울산동천체육관",
    "tv": "",
-   "url": "https://sports.daum.net/schedule/kbl?date=202612"
+   "url": "https://sports.daum.net/schedule/kbl?date=202612",
+   "result": "81:89"
   },
   {
    "sport": "volleyball",
@@ -470,7 +471,8 @@
    "match": "한국전력 vs OK저축은행",
    "venue": "수원체육관",
    "tv": "",
-   "url": "https://sports.daum.net/schedule/vl?date=202612"
+   "url": "https://sports.daum.net/schedule/vl?date=202612",
+   "result": "3:0"
   },
   {
    "sport": "volleyball",
@@ -480,7 +482,8 @@
    "match": "IBK기업은행 vs 정관장",
    "venue": "화성종합실내체육관",
    "tv": "",
-   "url": "https://sports.daum.net/schedule/wvl?date=202612"
+   "url": "https://sports.daum.net/schedule/wvl?date=202612",
+   "result": "3:1"
   },
   {
    "sport": "volleyball",
@@ -971,6 +974,16 @@
    "venue": "방콕 센트럴월드 라이브",
    "tv": "유튜브 VCT KR·SOOP·치지직",
    "url": "https://valorantesports.com/ko-KR/event/117285994907820018"
+  },
+  {
+   "sport": "basketball",
+   "date": "2027-01-14",
+   "time": "19:00",
+   "comp": "KBL 정규리그",
+   "match": "안양 정관장 vs 서울 SK",
+   "venue": "안양 정관장 아레나",
+   "tv": "",
+   "url": "https://sports.daum.net/schedule/kbl?date=202701"
   },
   {
    "sport": "volleyball",
