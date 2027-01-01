@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "games": [
   {
    "sport": "basketball",
@@ -493,7 +493,8 @@
    "match": "우리카드 vs 현대캐피탈",
    "venue": "서울장충체육관",
    "tv": "",
-   "url": "https://sports.daum.net/schedule/vl?date=202612"
+   "url": "https://sports.daum.net/schedule/vl?date=202612",
+   "result": "0:3"
   },
   {
    "sport": "volleyball",
@@ -503,7 +504,8 @@
    "match": "현대건설 vs 한국도로공사",
    "venue": "수원체육관",
    "tv": "",
-   "url": "https://sports.daum.net/schedule/wvl?date=202612"
+   "url": "https://sports.daum.net/schedule/wvl?date=202612",
+   "result": "2:3"
   },
   {
    "sport": "basketball",
@@ -513,7 +515,8 @@
    "match": "수원 KT vs 고양 소노",
    "venue": "수원 KT 소닉붐 아레나",
    "tv": "",
-   "url": "https://sports.daum.net/schedule/kbl?date=202612"
+   "url": "https://sports.daum.net/schedule/kbl?date=202612",
+   "result": "92:90"
   },
   {
    "sport": "basketball",
@@ -523,7 +526,8 @@
    "match": "안양 정관장 vs 서울 삼성",
    "venue": "안양 정관장 아레나",
    "tv": "",
-   "url": "https://www.kbl.or.kr/match/schedule"
+   "url": "https://www.kbl.or.kr/match/schedule",
+   "result": "100:64"
   },
   {
    "sport": "basketball",
@@ -982,6 +986,16 @@
    "comp": "KBL 정규리그",
    "match": "안양 정관장 vs 서울 SK",
    "venue": "안양 정관장 아레나",
+   "tv": "",
+   "url": "https://sports.daum.net/schedule/kbl?date=202701"
+  },
+  {
+   "sport": "basketball",
+   "date": "2027-01-15",
+   "time": "19:00",
+   "comp": "KBL 정규리그",
+   "match": "대구 한국가스공사 vs 부산 KCC",
+   "venue": "대구체육관",
    "tv": "",
    "url": "https://sports.daum.net/schedule/kbl?date=202701"
   },
