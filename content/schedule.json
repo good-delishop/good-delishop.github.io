@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "games": [
   {
    "sport": "basketball",
@@ -537,7 +537,8 @@
    "match": "원주 DB vs 창원 LG",
    "venue": "원주DB프로미아레나",
    "tv": "",
-   "url": "https://sports.daum.net/schedule/kbl?date=202701"
+   "url": "https://sports.daum.net/schedule/kbl?date=202701",
+   "result": "93:89"
   },
   {
    "sport": "volleyball",
@@ -547,7 +548,8 @@
    "match": "대한항공 vs 삼성화재",
    "venue": "인천계양체육관",
    "tv": "",
-   "url": "https://sports.daum.net/schedule/vl?date=202701"
+   "url": "https://sports.daum.net/schedule/vl?date=202701",
+   "result": "3:0"
   },
   {
    "sport": "volleyball",
@@ -557,7 +559,8 @@
    "match": "GS칼텍스 vs SOOP",
    "venue": "서울장충체육관",
    "tv": "",
-   "url": "https://sports.daum.net/schedule/wvl?date=202701"
+   "url": "https://sports.daum.net/schedule/wvl?date=202701",
+   "result": "2:3"
   },
   {
    "sport": "basketball",
@@ -567,7 +570,8 @@
    "match": "울산 현대모비스 vs 서울 SK",
    "venue": "울산동천체육관",
    "tv": "",
-   "url": "https://sports.daum.net/schedule/kbl?date=202701"
+   "url": "https://sports.daum.net/schedule/kbl?date=202701",
+   "result": "98:73"
   },
   {
    "sport": "basketball",
@@ -996,6 +1000,26 @@
    "comp": "KBL 정규리그",
    "match": "대구 한국가스공사 vs 부산 KCC",
    "venue": "대구체육관",
+   "tv": "",
+   "url": "https://sports.daum.net/schedule/kbl?date=202701"
+  },
+  {
+   "sport": "basketball",
+   "date": "2027-01-16",
+   "time": "14:00",
+   "comp": "KBL 정규리그",
+   "match": "창원 LG vs 안양 정관장",
+   "venue": "창원체육관",
+   "tv": "",
+   "url": "https://sports.daum.net/schedule/kbl?date=202701"
+  },
+  {
+   "sport": "basketball",
+   "date": "2027-01-16",
+   "time": "16:30",
+   "comp": "KBL 정규리그",
+   "match": "수원 KT vs 울산 현대모비스",
+   "venue": "수원 KT 소닉붐 아레나",
    "tv": "",
    "url": "https://sports.daum.net/schedule/kbl?date=202701"
   },
